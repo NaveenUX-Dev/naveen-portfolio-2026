@@ -41,7 +41,7 @@ const node =
   "rounded-md border border-border-strong bg-surface-elevated px-2 py-1 text-sm leading-snug text-text-primary"
 const quietNode =
   "rounded-md border border-dashed border-border-strong px-2 py-1 text-sm leading-snug text-text-secondary"
-const caption = "max-w-[68ch] text-sm leading-relaxed text-text-secondary"
+const caption = "max-w-[56ch] text-sm leading-relaxed text-text-secondary"
 
 function Caption({ children }: { children: React.ReactNode }) {
   return <figcaption className={caption}>{children}</figcaption>
@@ -75,7 +75,7 @@ export function Cascade({ block }: { block: StoryCascade }) {
                   className={cn(
                     node,
                     index === chain.steps.length - 1 &&
-                      "border-accent-olive-strong",
+                      "border-accent-strong",
                   )}
                 >
                   {step}
@@ -119,7 +119,7 @@ export function StateMachine({ block }: { block: StoryStates }) {
                   "min-w-0 wrap-break-word",
                   row && "lg:flex-1",
                   index === last &&
-                    "border-accent-olive-strong bg-accent-olive-strong text-text-inverse dark:text-background",
+                    "border-accent-strong bg-accent-strong text-text-inverse dark:text-background",
                 )}
               >
                 {state.name}
@@ -140,7 +140,7 @@ export function StateMachine({ block }: { block: StoryStates }) {
               <p className="ml-2 flex items-start gap-1 border-l border-dashed border-border-strong pl-2 pt-1 text-sm leading-snug text-text-secondary lg:ml-2 lg:mr-3">
                 <TriangleAlert
                   aria-hidden
-                  className="mt-0.5 size-2 shrink-0 text-accent-amber"
+                  className="mt-0.5 size-2 shrink-0 text-warning"
                   strokeWidth={1.5}
                 />
                 <span>
@@ -157,7 +157,7 @@ export function StateMachine({ block }: { block: StoryStates }) {
         <p className="flex items-center gap-1 text-sm text-text-primary">
           <ArrowRight
             aria-hidden
-            className="size-2 shrink-0 text-accent-olive-strong"
+            className="size-2 shrink-0 text-accent-strong"
             strokeWidth={1.5}
           />
           {block.outcome}
@@ -370,7 +370,7 @@ export function Swimlane({ block }: { block: StorySwimlane }) {
 
 function StateTag({ children }: { children: React.ReactNode }) {
   return (
-    <span className="w-fit rounded-sm bg-accent-olive-strong px-1 py-0.5 text-xs text-text-inverse dark:text-background">
+    <span className="w-fit rounded-sm bg-accent-strong px-1 py-0.5 text-xs text-text-inverse dark:text-background">
       <span className="sr-only">State: </span>
       {children}
     </span>
@@ -411,7 +411,7 @@ export function FanIn({ block }: { block: StoryFanIn }) {
           className="hidden h-px w-4 bg-border-strong lg:block"
         />
 
-        <div className="flex flex-col gap-0.5 rounded-md border border-accent-olive-strong bg-surface-elevated px-3 py-2 lg:w-32">
+        <div className="flex flex-col gap-0.5 rounded-md border border-accent-strong bg-surface-elevated px-3 py-2 lg:w-32">
           <span className="font-serif text-xl leading-snug">
             {block.target.name}
           </span>
@@ -515,7 +515,7 @@ function MatrixValue({ value }: { value: string }) {
       <>
         <Check
           aria-hidden
-          className="inline size-2 text-accent-olive-strong"
+          className="inline size-2 text-success"
           strokeWidth={2}
         />
         <span className="sr-only">Yes</span>
@@ -541,14 +541,14 @@ function MatrixValue({ value }: { value: string }) {
 
 const statusStyle: Record<string, { icon: LucideIcon; tone: string; dot: string }> =
   {
-    Pending: { icon: Clock, tone: "text-accent-amber", dot: "bg-accent-amber" },
+    Pending: { icon: Clock, tone: "text-warning", dot: "bg-warning" },
     Approved: {
       icon: CircleCheck,
-      tone: "text-accent-olive-strong",
-      dot: "bg-accent-olive-strong",
+      tone: "text-success",
+      dot: "bg-success",
     },
-    Rejected: { icon: CircleX, tone: "text-accent-peach", dot: "bg-accent-peach" },
-    Processing: { icon: RefreshCw, tone: "text-accent-blue", dot: "bg-accent-blue" },
+    Rejected: { icon: CircleX, tone: "text-danger", dot: "bg-danger" },
+    Processing: { icon: RefreshCw, tone: "text-accent", dot: "bg-accent" },
   }
 
 const fallbackStatus = {
@@ -623,12 +623,12 @@ const buttonBase =
 
 const buttonState: Record<string, string> = {
   Primary:
-    "bg-accent-olive-strong text-text-inverse shadow-sm dark:text-background",
+    "bg-accent-strong text-text-inverse shadow-sm dark:text-background",
   Secondary:
     "border border-border-strong bg-surface-elevated text-text-primary",
-  Destructive: "bg-accent-peach text-text-primary dark:text-background",
+  Destructive: "bg-danger text-text-inverse dark:text-background",
   Disabled:
-    "bg-accent-olive-strong text-text-inverse opacity-50 dark:text-background",
+    "bg-accent-strong text-text-inverse opacity-50 dark:text-background",
 }
 
 function SpecimenRow({ row }: { row: StorySpecimenRow }) {
@@ -649,8 +649,8 @@ function SpecimenRow({ row }: { row: StorySpecimenRow }) {
                 "flex h-5 items-center rounded-md border bg-background px-2 text-sm",
                 state === "Default" && "border-border-strong text-text-secondary",
                 state === "Focus" &&
-                  "border-accent-olive-strong text-text-primary outline-2 outline-offset-2 outline-accent-olive-strong",
-                state === "Error" && "border-accent-peach text-text-primary",
+                  "border-accent-strong text-text-primary outline-2 outline-offset-2 outline-accent-strong",
+                state === "Error" && "border-danger text-text-primary",
                 state === "Disabled" &&
                   "border-border-subtle text-text-secondary opacity-50",
               )}
@@ -661,7 +661,7 @@ function SpecimenRow({ row }: { row: StorySpecimenRow }) {
               <span className="flex items-center gap-0.5 text-xs text-text-primary">
                 <CircleAlert
                   aria-hidden
-                  className="size-1.5 shrink-0 text-accent-peach"
+                  className="size-1.5 shrink-0 text-danger"
                   strokeWidth={2}
                 />
                 {row.error}
@@ -736,7 +736,7 @@ export function Strata({ block }: { block: StoryStrata }) {
   return (
     <figure className="flex flex-col gap-3">
       <div className="flex flex-col">
-        <p className="rounded-t-md border border-accent-olive-strong bg-surface-elevated px-3 py-2 font-serif text-lg leading-snug">
+        <p className="rounded-t-md border border-accent-strong bg-surface-elevated px-3 py-2 font-serif text-lg leading-snug">
           {block.surface}
         </p>
         <ul className="flex flex-col rounded-b-md border-x border-b border-border-strong">

@@ -25,11 +25,11 @@
   --color-border-subtle: var(--border-subtle);
   --color-border-strong: var(--border-strong);
 
-  --color-accent-olive: var(--accent-olive);
-  --color-accent-olive-strong: var(--accent-olive-strong);
-  --color-accent-blue: var(--accent-blue);
-  --color-accent-amber: var(--accent-amber);
-  --color-accent-peach: var(--accent-peach);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
 
   --radius-sm: var(--radius-sm);
   --radius-md: var(--radius-md);
@@ -53,7 +53,6 @@
 @theme {
   --spacing: 8px;
   --breakpoint-xs: 22.5rem;
-  --tracking-eyebrow: 0.18em;
   --leading-display: 1.08;
   --leading-title: 1.1;
 }
@@ -99,7 +98,7 @@
   }
 
   ::selection {
-    background-color: color-mix(in oklab, var(--accent-amber) 40%, transparent);
+    background-color: color-mix(in oklab, var(--accent) 28%, transparent);
     color: var(--text-primary);
   }
 }

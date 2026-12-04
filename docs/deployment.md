@@ -144,9 +144,9 @@ in AI answers.
 ## Missing facts (not published until confirmed)
 
 - **Project dates** for each case study (HRMS, Dopamint, Megathil).
-- **Measured results:** the résumé lists −35% admin steps, +22% HR task
-  completion and ~25% shorter design cycles. They are not on the site until
-  confirmed as measured, with what was measured and how.
+- **Measured results:** −35% admin steps, +22% HR task completion and ~25%
+  shorter design cycles were confirmed by Naveen on 2026-12-04 and are now
+  published for Shenll HRMS. How they were measured is not yet documented.
 - **Availability, notice period, and work preferences** (remote, hybrid,
   relocation).
 - **HRMS AI features:** the résumé says AI-powered employee experiences were

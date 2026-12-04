@@ -5,14 +5,6 @@ import { cn } from "@/lib/utils"
 import { hasCaseStudy } from "@/content/case-studies"
 import type { Project } from "@/types/project"
 
-/** Static class lookup — Tailwind cannot resolve interpolated class names. */
-const accentWash: Record<Project["accent"], string> = {
-  blue: "from-accent-blue/32 via-surface-elevated to-accent-amber/16",
-  amber: "from-accent-amber/28 via-surface-elevated to-accent-blue/16",
-  peach: "from-accent-peach/28 via-surface-elevated to-accent-blue/18",
-  olive: "from-accent-olive/26 via-surface-elevated to-accent-blue/18",
-}
-
 const rowLayout =
   "group grid grid-cols-1 items-center gap-3 rounded-lg sm:gap-5 " +
   "lg:grid-cols-[58fr_42fr] lg:gap-8"
@@ -45,12 +37,7 @@ function RowContent({
 }) {
   return (
     <>
-      <div
-        className={cn(
-          "relative aspect-[16/10] overflow-hidden rounded-lg border border-border-subtle bg-gradient-to-br",
-          accentWash[project.accent],
-        )}
-      >
+      <div className="relative aspect-[16/10] overflow-hidden rounded-lg border border-border-subtle bg-surface-sunken">
         {project.coverImage ? (
           <>
             <Image
@@ -58,7 +45,7 @@ function RowContent({
               alt={project.coverAlt ?? ""}
               fill
               sizes="(min-width: 1024px) 58vw, 100vw"
-              className="object-cover transition-emphasized group-hover:scale-[1.02]"
+              className="object-cover"
             />
             {project.coverLabel ? (
               <span className="absolute bottom-1 left-1 rounded-full bg-background/85 px-1 py-0.5 text-xs text-text-primary backdrop-blur-sm">
@@ -74,13 +61,24 @@ function RowContent({
       </div>
 
       <div className="flex flex-col gap-1">
-        <h3 className="font-serif text-xl leading-snug sm:text-2xl">
-          {project.title}
-        </h3>
+        <div className="flex flex-col gap-0.5">
+          <h3 className="text-balance font-serif text-xl leading-snug sm:text-2xl">
+            {project.headline ?? project.title}
+          </h3>
+          {project.headline ? (
+            <p className="text-sm text-text-muted">
+              {[project.title, ...project.industries].join(" · ")}
+            </p>
+          ) : null}
+        </div>
 
         <p className="max-w-[44ch] text-base leading-relaxed text-text-secondary">
           {project.description}
         </p>
+
+        {project.proof ? (
+          <p className="text-sm text-text-primary">{project.proof}</p>
+        ) : null}
 
         {published ? (
           <span className="mt-1 inline-flex items-center gap-1 text-sm text-text-primary">

@@ -4,41 +4,44 @@ export const projects: Project[] = [
   {
     slug: "dopamint",
     title: "Dopamint",
+    headline: "Making AI-led crypto actions reviewable before anything moves",
     description:
       "Designing the transition from AI conversation to reviewed financial action, with clear wallet context and a recovery path when funds are insufficient.",
+    proof: "Designed and built the frontend · Product in development",
     statement: "From questions to informed action",
     industries: ["AI", "Fintech"],
     coverImage: "/images/projects/dopamint-swap-review.webp",
     coverAlt:
       "UI concept of the Dopamint swap review: a card inside an AI chat showing the amount to send, the estimated amount to receive and the network, with Cancel and Confirm swap buttons.",
     coverLabel: "UI concept · sample data",
-    accent: "blue",
     featured: true,
   },
   {
     slug: "megathil",
     title: "Megathil",
+    headline: "Turning learning content into measurable career readiness",
     description:
       "An AI-powered career platform connecting skill assessment, personalized learning, interview practice and progress tracking for students and early-career learners.",
+    proof: "Concept to MVP across 4 products · Live at megathil.com",
     statement: "Learn. Prepare. Grow.",
     industries: ["EdTech", "AI"],
     coverImage: "/images/projects/megathil-platform.webp",
     coverAlt:
       "Megathil on a laptop and phone: the web dashboard with a four-step learning path and course recommendations, and the mobile home screen with an AI career coach, continue-learning progress and an upcoming interview.",
-    accent: "peach",
     featured: true,
   },
   {
     slug: "hrms",
     title: "Shenll HRMS",
+    headline: "Designing an HR platform around workflows, not screens",
     description:
-      "Designing an HR platform around workflows, not screens: onboarding, attendance, leave and payroll for a B2B product used by 100+ customers.",
+      "Onboarding, attendance, leave and payroll as one connected system for HR teams and employees.",
+    proof: "In production, 100+ customers · −35% admin steps · +22% HR task completion",
     statement: "Designing complexity out of everyday HR operations",
     industries: ["SaaS", "Enterprise"],
     coverImage: "/images/projects/shenll-hrms-dashboard.webp",
     coverAlt:
       "Shenll HRMS on a laptop: the HR dashboard with workforce totals, candidate summary, a leave request status chart and upcoming holidays, beside the mobile view of leave balances and monthly working hours.",
-    accent: "olive",
     featured: true,
   },
 ]

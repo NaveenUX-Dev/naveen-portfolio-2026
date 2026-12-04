@@ -14,7 +14,7 @@ export function AboutPage() {
         <h1 className="max-w-[18ch] text-4xl leading-title sm:text-5xl lg:text-6xl">
           About {profile.name}
         </h1>
-        <div className="flex max-w-[68ch] flex-col gap-3 text-base leading-relaxed text-text-secondary sm:text-lg">
+        <div className="flex max-w-[52ch] flex-col gap-3 text-base leading-relaxed text-text-secondary sm:text-lg">
           {profile.summary.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
@@ -81,14 +81,14 @@ export function AboutPage() {
       </Section>
 
       <Section id="ai" title="AI in my work">
-        <div className="flex max-w-[68ch] flex-col gap-3 text-base leading-relaxed text-text-secondary">
+        <div className="flex max-w-[56ch] flex-col gap-3 text-base leading-relaxed text-text-secondary">
           <p>{profile.ai.productDesign}</p>
           <p>{profile.ai.tooling}</p>
         </div>
       </Section>
 
       <Section id="faq" title="Questions recruiters ask">
-        <dl className="flex max-w-[68ch] flex-col gap-5">
+        <dl className="flex max-w-[56ch] flex-col gap-5">
           {profile.faq.map((item) => (
             <div key={item.question} className="flex flex-col gap-1 border-t border-border-subtle pt-3">
               <dt className="font-serif text-lg leading-snug text-text-primary">{item.question}</dt>
@@ -108,7 +108,7 @@ export function AboutPage() {
       </Section>
 
       <Section id="education" title="Education and certifications">
-        <ul className="flex max-w-[68ch] flex-col gap-1 text-base leading-relaxed text-text-secondary">
+        <ul className="flex max-w-[56ch] flex-col gap-1 text-base leading-relaxed text-text-secondary">
           {profile.education.map((item) => (
             <li key={item.name}>
               {item.name}, {item.institution}

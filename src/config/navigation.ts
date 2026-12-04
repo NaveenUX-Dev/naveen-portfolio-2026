@@ -1,7 +1,6 @@
 import type { NavItem } from "@/types/global"
 
 export const mainNavigation: NavItem[] = [
-  { label: "Home", href: "/", hideOnMobile: true },
   { label: "Work", href: "/#work" },
   { label: "About", href: "/about" },
   {

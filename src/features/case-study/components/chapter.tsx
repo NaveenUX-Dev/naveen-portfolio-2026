@@ -3,8 +3,8 @@ import { cn } from "@/lib/utils"
 
 interface ChapterProps {
   id: string
-  /** Optional section number shown before the label. */
-  index?: string
+  /** Names the chapter. Visible only when there is no heading; otherwise it
+   *  prefixes the heading for screen readers and is not drawn as a kicker. */
   label: string
   heading?: string
   /** Sits directly under the heading, at reading measure. */
@@ -14,13 +14,12 @@ interface ChapterProps {
 }
 
 /**
- * One chapter of a case study: an anchor target, a numbered rule, an optional
- * heading, and the content. Generic — Dopamint, Megathil and HRMS use
- * the same component (master §44).
+ * One chapter of a case study: an anchor target, a rule, a heading, and the
+ * content. Generic — Dopamint, Megathil and HRMS use the same component
+ * (master §44).
  */
 export function Chapter({
   id,
-  index,
   label,
   heading,
   standfirst,
@@ -30,29 +29,25 @@ export function Chapter({
   return (
     <section
       id={id}
-      aria-labelledby={`${id}-label`}
+      aria-labelledby={`${id}-heading`}
       className={cn("scroll-mt-12 border-t border-border-subtle pt-4", className)}
     >
-      <div className="flex items-center gap-2">
-        {index ? (
-          <span className="text-xs tabular-nums text-text-primary">{index}</span>
-        ) : null}
-        <span
-          id={`${id}-label`}
-          className="text-xs uppercase tracking-eyebrow text-text-muted"
-        >
-          {label}
-        </span>
-      </div>
-
       {heading ? (
-        <h2 className="mt-3 max-w-[22ch] text-xl leading-title xs:text-2xl sm:text-3xl lg:text-4xl">
+        <h2
+          id={`${id}-heading`}
+          className="max-w-[22ch] text-balance text-xl leading-title xs:text-2xl sm:text-3xl lg:text-4xl"
+        >
+          {label !== heading ? <span className="sr-only">{label}: </span> : null}
           {heading}
         </h2>
-      ) : null}
+      ) : (
+        <h2 id={`${id}-heading`} className="font-sans text-sm text-text-secondary">
+          {label}
+        </h2>
+      )}
 
       {standfirst ? (
-        <p className="mt-2 max-w-[68ch] text-base leading-relaxed text-text-secondary">
+        <p className="mt-2 max-w-[56ch] text-base leading-relaxed text-text-secondary">
           {standfirst}
         </p>
       ) : null}
@@ -73,7 +68,7 @@ export function Prose({
   return (
     <div
       className={cn(
-        "flex max-w-[68ch] flex-col gap-3 text-base leading-relaxed text-text-secondary",
+        "flex max-w-[56ch] flex-col gap-3 text-base leading-relaxed text-text-secondary",
         className,
       )}
     >
@@ -85,7 +80,7 @@ export function Prose({
 /** A pulled-out principle or question. */
 export function Callout({ children }: { children: ReactNode }) {
   return (
-    <p className="max-w-[52ch] border-l-2 border-accent-olive-strong pl-3 font-serif text-lg leading-snug text-text-primary sm:text-xl">
+    <p className="max-w-[52ch] border-l-2 border-accent-strong pl-3 font-serif text-lg leading-snug text-text-primary sm:text-xl">
       {children}
     </p>
   )

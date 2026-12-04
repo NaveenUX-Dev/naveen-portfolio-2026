@@ -63,7 +63,7 @@ export function StoryCaseStudyPage({ study }: { study: StoryCaseStudy }) {
             {study.closingNote ? (
               <aside
                 aria-labelledby="closing-note"
-                className="flex max-w-[68ch] flex-col gap-2 rounded-lg border border-border-subtle bg-surface p-3 sm:p-4"
+                className="flex max-w-[52ch] flex-col gap-2 rounded-lg border border-border-subtle bg-surface p-3 sm:p-4"
               >
                 <h2 id="closing-note" className="text-xl leading-snug">
                   {study.closingNote.heading}
@@ -79,7 +79,7 @@ export function StoryCaseStudyPage({ study }: { study: StoryCaseStudy }) {
                 href={`/work/${study.nextProject.slug}`}
                 className="group flex flex-col gap-1 border-t border-border-subtle pt-5 focus-ring"
               >
-                <span className="text-xs uppercase tracking-eyebrow text-text-muted">
+                <span className="text-sm text-text-muted">
                   Next case study
                 </span>
                 <span className="flex items-center gap-2 font-serif text-2xl leading-snug sm:text-3xl">
@@ -112,7 +112,6 @@ function StorySectionView({
   return (
     <Chapter
       id={section.id}
-      index={section.index}
       label={section.label}
       heading={section.heading}
       className={className}
@@ -153,19 +152,18 @@ function DecisionFrame({
 function StoryHero({ study }: { study: StoryCaseStudy }) {
   return (
     <header className="flex flex-col gap-5 sm:gap-6">
-      <p className="text-xs uppercase tracking-eyebrow text-text-muted">
-        {study.eyebrow}
-      </p>
-
-      <h1 className="max-w-[20ch] text-2xl leading-title xs:text-3xl sm:text-5xl lg:text-6xl">
-        {study.title}
-      </h1>
+      <div className="flex flex-col gap-1">
+        <h1 className="max-w-[20ch] text-balance text-2xl leading-title xs:text-3xl sm:text-5xl lg:text-6xl">
+          {study.title}
+        </h1>
+        <p className="text-base text-text-secondary">{study.eyebrow}</p>
+      </div>
 
       <p className="max-w-[52ch] font-serif text-lg leading-snug text-text-primary sm:text-2xl">
         {study.subtitle}
       </p>
 
-      <div className="flex max-w-[68ch] flex-col gap-3 text-base leading-relaxed text-text-secondary sm:text-lg">
+      <div className="flex max-w-[52ch] flex-col gap-3 text-base leading-relaxed text-text-secondary sm:text-lg">
         {study.intro.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}
@@ -189,10 +187,10 @@ function StoryHero({ study }: { study: StoryCaseStudy }) {
             key={fact.label}
             className={cn(
               "flex flex-col gap-0.5",
-              fact.wide && "max-w-[68ch] sm:col-span-2 lg:col-span-3",
+              fact.wide && "max-w-[48ch] sm:col-span-2 lg:col-span-3",
             )}
           >
-            <dt className="text-xs uppercase tracking-eyebrow text-text-muted">
+            <dt className="text-sm text-text-muted">
               {fact.label}
             </dt>
             <dd className="text-sm leading-relaxed text-text-primary">{fact.value}</dd>
@@ -204,7 +202,7 @@ function StoryHero({ study }: { study: StoryCaseStudy }) {
       <section aria-labelledby="key-decisions" className="flex flex-col gap-2">
         <h2
           id="key-decisions"
-          className="font-sans text-xs uppercase tracking-eyebrow text-text-muted"
+          className="font-sans text-sm text-text-secondary"
         >
           {study.keyDecisions.heading}
         </h2>

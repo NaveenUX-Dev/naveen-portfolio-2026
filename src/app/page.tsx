@@ -1,7 +1,7 @@
 import { JsonLd } from "@/components/common/json-ld"
 import { HeroSection } from "@/features/hero/components/hero-section"
 import { FeaturedWork } from "@/features/portfolio/components/featured-work"
-import { ProfileSummary } from "@/features/profile/components/profile-summary"
+import { SpecialismsSection } from "@/features/profile/components/specialisms-section"
 import { pageMetadata } from "@/lib/page-metadata"
 import { homeGraph } from "@/lib/structured-data"
 
@@ -20,7 +20,7 @@ export default function HomePage() {
       <JsonLd data={homeGraph()} />
       <HeroSection />
       <FeaturedWork />
-      <ProfileSummary />
+      <SpecialismsSection />
     </>
   )
 }

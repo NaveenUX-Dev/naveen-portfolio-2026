@@ -85,7 +85,7 @@ export function StoryBlockView({ block }: { block: StoryBlock }) {
                 <th
                   key={column}
                   scope="col"
-                  className="pb-1 pr-3 align-bottom text-xs font-normal uppercase tracking-eyebrow text-text-muted"
+                  className="pb-1 pr-3 align-bottom text-sm font-normal text-text-muted"
                 >
                   {column}
                 </th>
@@ -173,7 +173,7 @@ function AnnotatedFigure({ figure }: { figure: StoryFigure }) {
           <span
             key={annotation.text}
             aria-hidden
-            className="absolute flex size-3 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-accent-amber text-xs font-medium tabular-nums text-text-primary shadow-md dark:text-background"
+            className="absolute flex size-3 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-accent-strong text-xs font-medium tabular-nums text-text-inverse shadow-md dark:text-background"
             style={{ left: `${annotation.x}%`, top: `${annotation.y}%` }}
           >
             {index + 1}
@@ -219,8 +219,8 @@ function AnnotatedFigure({ figure }: { figure: StoryFigure }) {
 /** A vertical process with off-path branches, built in HTML (not an image). */
 function ResponsibilityFlow({ flow }: { flow: StoryFlow }) {
   return (
-    <figure className="flex flex-col gap-3 rounded-lg border border-border-subtle bg-surface p-3 sm:p-4">
-      <p className="text-xs uppercase tracking-eyebrow text-text-muted">
+    <figure className="flex flex-col gap-3">
+      <p className="text-sm text-text-secondary">
         {flow.label}
       </p>
 
@@ -249,7 +249,7 @@ function ResponsibilityFlow({ flow }: { flow: StoryFlow }) {
 
             {step.branch ? (
               <div className="flex flex-wrap items-center gap-2 pl-4">
-                <span className="text-xs uppercase tracking-eyebrow text-text-muted">
+                <span className="text-xs text-text-muted">
                   {step.branch.when}
                 </span>
                 <FlowChain steps={step.branch.path} />

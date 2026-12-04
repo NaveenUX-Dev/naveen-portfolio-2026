@@ -63,7 +63,7 @@ export function ChapterProgress({
   return (
     <div className="sticky top-0 z-40 border-b border-border-subtle bg-background/90 backdrop-blur-md xl:hidden">
       <div className="flex items-center justify-between gap-2 px-3 py-1 sm:px-5">
-        <p className="truncate text-xs uppercase tracking-eyebrow text-text-muted">
+        <p className="truncate text-sm text-text-muted">
           <span className="tabular-nums text-text-primary">{active?.index}</span>{" "}
           {active?.label}
         </p>
@@ -76,7 +76,7 @@ export function ChapterProgress({
         className="h-px w-full bg-border-subtle"
       >
         <div
-          className="h-px bg-accent-olive-strong transition-standard"
+          className="h-px bg-accent-strong transition-standard"
           style={{ width: `${Math.max(progress, 0)}%` }}
         />
       </div>

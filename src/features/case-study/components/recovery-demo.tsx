@@ -20,9 +20,9 @@ const toneIcon: Record<
   RecoveryDemoState["tone"],
   { icon: LucideIcon; className: string }
 > = {
-  warning: { icon: CircleAlert, className: "text-accent-amber" },
-  pending: { icon: Clock, className: "text-accent-blue" },
-  success: { icon: CircleCheck, className: "text-accent-olive-strong" },
+  warning: { icon: CircleAlert, className: "text-warning" },
+  pending: { icon: Clock, className: "text-accent" },
+  success: { icon: CircleCheck, className: "text-success" },
   review: { icon: RefreshCw, className: "text-text-secondary" },
 }
 
@@ -65,9 +65,9 @@ export function RecoveryDemo({ demo }: { demo: RecoveryDemoData }) {
   }
 
   return (
-    <div className="flex flex-col gap-3 rounded-lg border border-border-subtle bg-surface p-3 sm:p-4">
+    <div className="flex flex-col gap-3">
       <div className="flex flex-col gap-1">
-        <p className="text-xs uppercase tracking-eyebrow text-text-muted">
+        <p className="text-sm text-text-muted">
           {demo.label}
         </p>
         <p id={`${id}-label`} className="font-serif text-lg leading-snug">
@@ -167,7 +167,7 @@ function StateCard({
       </dl>
 
       {state.qrPlaceholder ? (
-        <div className="flex size-12 items-center justify-center self-center rounded-md border border-dashed border-border-strong bg-surface text-xs uppercase tracking-eyebrow text-text-secondary">
+        <div className="flex size-12 items-center justify-center self-center rounded-md border border-dashed border-border-strong bg-surface text-xs text-text-secondary">
           <span className="sr-only">Placeholder QR code, not scannable: </span>
           {state.qrPlaceholder}
         </div>

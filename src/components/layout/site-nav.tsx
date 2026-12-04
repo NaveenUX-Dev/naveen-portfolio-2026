@@ -89,7 +89,7 @@ export function SiteNav({ items }: { items: NavItem[] }) {
                   <motion.span
                     layoutId="nav-active-dot"
                     aria-hidden
-                    className="absolute -bottom-0.5 size-0.5 rounded-full bg-accent-olive-strong"
+                    className="absolute -bottom-0.5 size-0.5 rounded-full bg-accent-strong"
                     transition={
                       reduce
                         ? { duration: 0 }

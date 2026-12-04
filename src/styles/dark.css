@@ -1,39 +1,33 @@
-/* Quiet Future — evening, blue hour, warm city light. Never pure black. */
+/* Charcoal — deep blue-grey, soft white ink, one cobalt accent. Never pure black. */
 
 .dark {
-  --background: #121311;
-  --background-alt: #161815;
-  --foreground: #f3efe7;
+  --background: #0f1115;
+  --background-alt: #13161b;
+  --foreground: #eef0f4;
 
-  --surface: #191b18;
-  --surface-elevated: #20231f;
-  --surface-sunken: #0f100e;
+  --surface: #15181d;
+  --surface-elevated: #1b1f26;
+  --surface-sunken: #0b0d10;
 
-  --text-primary: #f3efe7;
-  --text-secondary: #b8b5ae;
-  --text-muted: #878a84;
-  --text-inverse: #161815;
+  --text-primary: #eef0f4;
+  --text-secondary: #b4bac6;
+  --text-muted: #9197a3;
+  --text-inverse: #0f1115;
 
-  --border-subtle: #30342e;
-  --border-strong: #454a41;
+  --border-subtle: #262b33;
+  --border-strong: #363d48;
 
-  --accent-olive: #93a07e;
-  --accent-olive-strong: #a8b593;
-  --accent-blue: #8ea7be;
-  --accent-amber: #d7a35d;
-  --accent-peach: #c98f73;
+  --accent: #a3b7ff;
+  --accent-strong: #8aa4ff;
+
+  --success: #6cc08e;
+  --warning: #e0a84f;
+  --danger: #f08a74;
 
   --glass-fill: rgba(255, 255, 255, 0.05);
   --glass-border: rgba(255, 255, 255, 0.1);
 
-  --focus-ring: #a8b593;
-
-  /* Home hero: blue hour. Cool sky, warm city light on the horizon. */
-  --hero-sky-horizon: #1a1f26;
-  --hero-glow: rgba(215, 163, 93, 0.3);
-  --hero-star: rgba(243, 239, 231, 0.7);
-  --hero-star-bright: rgba(243, 239, 231, 0.95);
-  --hero-orbit: rgba(243, 239, 231, 0.14);
+  --focus-ring: #8aa4ff;
 
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 1px 3px rgba(0, 0, 0, 0.24);
   --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.32);

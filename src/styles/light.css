@@ -1,39 +1,35 @@
-/* Optimistic Daylight — warm ivory, paper beige, soft charcoal. */
+/* Paper — off-white paper, charcoal ink, one cobalt accent. */
 
 :root {
-  --background: #f4f0e8;
-  --background-alt: #efeae0;
-  --foreground: #1b1c19;
+  --background: #fafaf8;
+  --background-alt: #f3f3f0;
+  --foreground: #12141a;
 
-  --surface: #faf7f1;
+  --surface: #fdfdfc;
   --surface-elevated: #ffffff;
-  --surface-sunken: #ebe6dc;
+  --surface-sunken: #f0f0ec;
 
-  --text-primary: #1b1c19;
-  --text-secondary: #63665f;
-  --text-muted: #686b64; /* 4.77:1 on background, 5.07:1 on surface (WCAG AA) */
-  --text-inverse: #f7f4ee;
+  --text-primary: #12141a;
+  --text-secondary: #4a505c;
+  --text-muted: #646a76; /* 5.20:1 on background, 4.76:1 on sunken (WCAG AA) */
+  --text-inverse: #fafaf8;
 
-  --border-subtle: rgba(27, 28, 25, 0.1);
-  --border-strong: rgba(27, 28, 25, 0.18);
+  --border-subtle: rgba(18, 20, 26, 0.1);
+  --border-strong: rgba(18, 20, 26, 0.18);
 
-  --accent-olive: #747d65;
-  --accent-olive-strong: #5c644e;
-  --accent-blue: #94aabe;
-  --accent-amber: #d8a263;
-  --accent-peach: #c98f73;
+  /* One accent. Strong carries text, buttons and selection (6.06:1). */
+  --accent: #4462ea;
+  --accent-strong: #2f4fe0;
+
+  /* State tones, used only where they carry meaning. All ≥4.5:1 on paper. */
+  --success: #2c7a4b;
+  --warning: #9a6110;
+  --danger: #bf3d29;
 
   --glass-fill: rgba(255, 255, 255, 0.58);
   --glass-border: rgba(255, 255, 255, 0.72);
 
-  --focus-ring: #5c644e;
-
-  /* Home hero: dawn. Sky warms toward the horizon; stars read as dust. */
-  --hero-sky-horizon: #f2e1c6;
-  --hero-glow: rgba(216, 162, 99, 0.42);
-  --hero-star: rgba(27, 28, 25, 0.3);
-  --hero-star-bright: rgba(116, 125, 101, 0.75);
-  --hero-orbit: rgba(27, 28, 25, 0.16);
+  --focus-ring: #2f4fe0;
 
   color-scheme: light;
 }

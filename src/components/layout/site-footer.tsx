@@ -14,7 +14,7 @@ export function SiteFooter() {
           <p className="text-text-secondary">{siteConfig.contactPrompt}</p>
           <a
             href={`mailto:${siteConfig.email}`}
-            className="w-fit max-w-full break-all font-serif text-lg transition-standard hover:text-accent-olive-strong focus-ring xs:text-xl sm:text-2xl lg:text-3xl"
+            className="w-fit max-w-full break-all font-serif text-lg transition-standard hover:text-accent-strong focus-ring xs:text-xl sm:text-2xl lg:text-3xl"
           >
             {siteConfig.email}
           </a>
@@ -24,6 +24,9 @@ export function SiteFooter() {
           <div className="flex flex-col gap-1">
             <p className="text-sm text-text-primary">{siteConfig.name}</p>
             <p className="text-sm text-text-secondary">{siteConfig.role}</p>
+            <p className="text-sm text-text-muted">
+              Designed and built with Next.js and Claude Code.
+            </p>
           </div>
 
           <div className="flex flex-col gap-3 sm:items-end">

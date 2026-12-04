@@ -7,7 +7,7 @@ export function FeaturedWork() {
   return (
     <section id="work" className="scroll-mt-10 bg-background pb-12 sm:pb-16">
       <ContentContainer>
-        <h2 className="text-xs uppercase tracking-eyebrow text-text-muted">
+        <h2 className="font-sans text-sm text-text-secondary">
           Work
         </h2>
 

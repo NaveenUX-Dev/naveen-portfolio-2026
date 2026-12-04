@@ -4,21 +4,19 @@ import { ImageResponse } from "next/og"
 
 /*
  * Branded social preview cards (Open Graph / Twitter), rendered at build
- * time. Palette and type follow the site: "Quiet Future" dark tokens, the
- * hero's warm horizon, Fraunces for titles, Inter for supporting text.
+ * time. Palette and type follow the site: the dark "Paper + cobalt" tokens
+ * (src/styles/dark.css), Fraunces for titles, Inter for supporting text.
  * Fonts are static WOFF files (SIL OFL 1.1) from Fontsource; see ./fonts.
  */
 
 export const ogSize = { width: 1200, height: 630 }
 
 const colour = {
-  sky: "#121311",
-  horizon: "#1a1f26",
-  text: "#f3efe7",
-  secondary: "#b8b5ae",
-  amber: "#d7a35d",
-  peach: "#c98f73",
-  blue: "#8ea7be",
+  background: "#0f1115",
+  border: "#262b33",
+  text: "#eef0f4",
+  secondary: "#b4bac6",
+  accent: "#8aa4ff",
 }
 
 function font(file: string) {
@@ -26,7 +24,7 @@ function font(file: string) {
 }
 
 interface OgCard {
-  /** Small line above the title, e.g. a product name. */
+  /** Short label shown top right beside the accent dot, e.g. a product name. */
   kicker: string
   title: string
   subtitle?: string
@@ -51,51 +49,35 @@ export async function renderOgImage({ kicker, title, subtitle, footer }: OgCard)
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "60px 72px",
-          position: "relative",
-          background: `linear-gradient(180deg, ${colour.sky} 0%, ${colour.horizon} 100%)`,
+          background: colour.background,
           color: colour.text,
           fontFamily: "Inter",
         }}
       >
-        {/* Horizon glow and planet edge, as in the home hero. */}
-        <div
-          style={{
-            position: "absolute",
-            left: 0,
-            right: 0,
-            bottom: 0,
-            height: 260,
-            display: "flex",
-            background: `radial-gradient(ellipse 60% 100% at 70% 100%, rgba(215, 163, 93, 0.32), rgba(215, 163, 93, 0) 70%)`,
-          }}
-        />
-        <div
-          style={{
-            position: "absolute",
-            left: -400,
-            top: 604, // crest sits below the footer line
-            width: 2000,
-            height: 2000,
-            display: "flex",
-            borderRadius: 1000,
-            borderTop: `2px solid ${colour.amber}`,
-            background: colour.sky,
-          }}
-        />
-
-        <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-          <svg width="54" height="36" viewBox="0 0 42 28" fill={colour.text}>
-            <polygon points="0,0 5.5,0 16,19 16,0 21,0 21,28 15.5,28 5,9 5,28 0,28" />
-            <polygon points="21,12.5 33.5,0 40.5,0 21,19.5" />
-            <polygon points="25.6,15.6 29.4,11.8 42,28 35.2,28" />
-          </svg>
-          <span style={{ fontSize: 26, fontWeight: 600 }}>Naveen Kumar</span>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
+            <svg width="54" height="36" viewBox="0 0 42 28" fill={colour.text}>
+              <polygon points="0,0 5.5,0 16,19 16,0 21,0 21,28 15.5,28 5,9 5,28 0,28" />
+              <polygon points="21,12.5 33.5,0 40.5,0 21,19.5" />
+              <polygon points="25.6,15.6 29.4,11.8 42,28 35.2,28" />
+            </svg>
+            <span style={{ fontSize: 26, fontWeight: 600 }}>Naveen Kumar</span>
+          </div>
+          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+            <div
+              style={{
+                width: 12,
+                height: 12,
+                borderRadius: 6,
+                background: colour.accent,
+                display: "flex",
+              }}
+            />
+            <span style={{ fontSize: 24, color: colour.secondary }}>{kicker}</span>
+          </div>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: 18, maxWidth: 1000 }}>
-          <span style={{ fontSize: 26, color: colour.amber, fontWeight: 600 }}>
-            {kicker}
-          </span>
+        <div style={{ display: "flex", flexDirection: "column", gap: 20, maxWidth: 1000 }}>
           <span
             style={{
               fontFamily: "Fraunces",
@@ -113,7 +95,14 @@ export async function renderOgImage({ kicker, title, subtitle, footer }: OgCard)
           ) : null}
         </div>
 
-        <span style={{ fontSize: 22, color: colour.secondary, position: "relative" }}>
+        <span
+          style={{
+            fontSize: 22,
+            color: colour.secondary,
+            paddingTop: 24,
+            borderTop: `1px solid ${colour.border}`,
+          }}
+        >
           {footer}
         </span>
       </div>

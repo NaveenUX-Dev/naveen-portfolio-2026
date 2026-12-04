@@ -33,15 +33,15 @@ Product Designer building AI-powered SaaS products, agentic experiences, and sca
 ## Brand Commitments
 
 - Name: Naveen Kumar.
-- Direction "Warm Tech Futurism": light theme "Optimistic Daylight", dark theme "Quiet Future" (rules file §9, §29). Never cyberpunk, neon, crypto-dashboard, or purple SaaS gradients.
+- Direction "Paper + cobalt" (chosen by Naveen on 2026-12-04, replacing "Warm Tech Futurism"): off-white paper and deep charcoal neutrals with one cobalt accent; success, warning and danger tones only where they carry meaning. Never cyberpunk, neon, crypto-dashboard, or purple SaaS gradients.
 - Voice: first person, plain, specific about decisions and trade-offs.
 
 ## Evidence on Hand
 
-- **Shenll HRMS:** user-supplied narrative (October 2026). Confirmed by Naveen on 2026-10-07: 100+ customers, including manufacturing and education; usability testing took place and drove iterations; measured improvements exist, but the figures have not been supplied yet. Dashboard image `public/images/projects/shenll-hrms-dashboard.webp`, cleared for public use.
+- **Shenll HRMS:** user-supplied narrative (October 2026). Confirmed by Naveen on 2026-10-07: 100+ customers, including manufacturing and education; usability testing took place and drove iterations; measured improvements exist. Figures confirmed for publication on 2026-12-04: −35% admin steps, +22% HR task completion, ~25% shorter design cycles (measurement method not documented). Dashboard image `public/images/projects/shenll-hrms-dashboard.webp`, cleared for public use.
 - **Dopamint:** Part A copy from the Dopamint case-study file; image `dopamint-swap-review.webp` labelled "UI concept · sample data"; client approved the name.
 - **Megathil:** only the statements its source gives as fact, plus Naveen's confirmed contribution (Product / UX, UI & design system, AI & backend collaboration). Image `megathil-platform.webp`.
-- **Absent, do not fabricate:** metric figures, additional product screenshots, user quotes, research participant counts.
+- **Absent, do not fabricate:** metric figures beyond the three HRMS figures above, additional product screenshots, user quotes, research participant counts.
 
 ## Product Principles
 

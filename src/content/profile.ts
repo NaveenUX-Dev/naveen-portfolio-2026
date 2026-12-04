@@ -4,8 +4,7 @@
  * 2026-10-08), plus the case studies in this folder.
  *
  * Deliberately NOT published, pending Naveen's confirmation (see
- * docs/deployment.md → Missing facts): résumé metrics (−35% admin steps,
- * +22% task completion, ~25% shorter design cycles), phone number,
+ * docs/deployment.md → Missing facts): phone number,
  * availability, notice period and work-arrangement preferences, and the
  * résumé's "AI-powered employee experiences" for HRMS, which the HRMS case
  * study presents only as a proposal.
@@ -126,7 +125,7 @@ export const profile = {
       answer:
         "Through the build, not just at handoff: discussing interaction behaviour, validation, permissions, loading and failure states, and trade-offs when the ideal UX costs more to implement.",
       evidence: [
-        { label: "Shenll HRMS: research, iteration & delivery", href: "/work/hrms#process" },
+        { label: "Shenll HRMS: from static handoff to working prototypes", href: "/work/hrms#design-to-code" },
         { label: "Dopamint: connecting design to implementation", href: "/work/dopamint#implementation" },
       ],
     },
