@@ -1104,9 +1104,9 @@ export const dopamintCaseStudy: StoryCaseStudy = {
   },
 
   nextProject: {
-    slug: "hrms",
-    title: "Shenll HRMS",
-    line: "Designing complexity out of everyday HR operations",
+    slug: "mgliving",
+    title: "MG Living Solutions",
+    line: "Getting the nearest caregiver to a resident's alert",
   },
 
   metadata: {

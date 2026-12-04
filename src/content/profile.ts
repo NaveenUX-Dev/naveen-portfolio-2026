@@ -144,6 +144,57 @@ export const profile = {
     "Foundations of Project Management — Google / Coursera",
   ],
 
+  /**
+   * Home "Impact" row. HRMS figures confirmed by Naveen for publication on
+   * 2026-12-04; the MGLiving status is from its public store listings.
+   */
+  impact: [
+    {
+      value: "−35%",
+      label: "Admin steps",
+      source: { label: "Shenll HRMS", href: "/work/hrms#outcomes" },
+    },
+    {
+      value: "+22%",
+      label: "HR task completion",
+      source: { label: "Shenll HRMS", href: "/work/hrms#outcomes" },
+    },
+    {
+      value: "~25%",
+      label: "Shorter design cycles",
+      source: { label: "Shenll HRMS", href: "/work/hrms#outcomes" },
+    },
+    {
+      value: "2 stores",
+      label: "Live on the App Store and Google Play",
+      source: { label: "MG Living Solutions", href: "/work/mgliving#where-it-is-now" },
+    },
+  ],
+
+  /** Home "How I work". Drawn from the process in the HRMS case study. */
+  process: [
+    {
+      title: "Understand the work",
+      detail:
+        "I start with the people doing the task: what triggers it, who does it, what it depends on and what goes wrong. For Shenll HRMS that meant interviews and prototype walkthroughs with HR users.",
+    },
+    {
+      title: "Model the system, then the screens",
+      detail:
+        "Before any UI, I map states, owners and exceptions. The screens come out of that model, so every record shows its status, its owner and the next step.",
+    },
+    {
+      title: "Review with users and engineering",
+      detail:
+        "I walk users and engineers through prototypes early, so confusion and feasibility questions surface while the design can still change.",
+    },
+    {
+      title: "Deliver working UI",
+      detail:
+        "I hand off live prototypes and frontend UI modules built with Figma Make and Claude Code, which engineering refines and connects to the APIs.",
+    },
+  ],
+
   email: "snaveenkumar.design@gmail.com",
   resumeUrl:
     "https://docs.google.com/document/d/1HdkTjvqhItL_8jukdFrL5I_nIWl_hGUX/edit",

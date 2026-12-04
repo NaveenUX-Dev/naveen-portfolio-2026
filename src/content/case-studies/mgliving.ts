@@ -1,0 +1,316 @@
+import type { StoryCaseStudy } from "@/types/story-case-study"
+
+/**
+ * Source of truth (2026-12-04):
+ * - Naveen: sole designer for the iOS and Android apps; "MG Living
+ *   Solutions" may be named; names and details in the screens are sample
+ *   data; the claim model (alerts go to every staff member on shift, whoever
+ *   is nearest takes it) is his decision.
+ * - Public store listings, read 2026-12-04: App Store id6670203733 (seller
+ *   Medical Guardian, version 1.0.29, Oct 22) and Google Play com.mgliving
+ *   (updated 21 Oct 2026). Feature statements (alert sources, escalation to
+ *   the 24/7 monitoring center, alarm history, role-based access) come from
+ *   those listings.
+ * - Screens: the store screenshot sets in the "MG- Senior Living Mobile App"
+ *   Figma file. The iPad set is not published: it carries names that are not
+ *   sample data.
+ *
+ * Not published because none were supplied: research, usage or
+ * response-time figures, timeline and team. The problem chapter frames the
+ * design problem from how the product works; it does not claim how staff
+ * worked before.
+ */
+export const mglivingCaseStudy: StoryCaseStudy = {
+  slug: "mgliving",
+  eyebrow: "MG Living Solutions · Mobile app",
+  title: "Getting the nearest caregiver to a resident's alert",
+  subtitle:
+    "A staff app for senior-living communities, designed for iOS and Android and live on both stores.",
+  intro: [
+    "MGLiving is the staff app for MGLiving Solutions, an emergency-call system for senior-living communities. When a resident presses a pendant, pulls a cord or falls, nurses and caregivers get the alert on their phone: who needs help, where they are, and what happened.",
+    "I was the sole designer for the iOS and Android apps. Both are live on the App Store and Google Play.",
+  ],
+
+  facts: [
+    { label: "Role", value: "Sole product designer, iOS and Android" },
+    { label: "Users", value: "Nurses, caregivers and community staff" },
+    { label: "Platforms", value: "iOS and Android" },
+    { label: "Status", value: "Live on the App Store and Google Play" },
+  ],
+
+  keyDecisions: {
+    heading: "Three decisions that shaped the app",
+    items: [
+      {
+        text: "Send every alert to everyone on shift, and let the nearest person take it.",
+        target: "nearest-takes-it",
+      },
+      {
+        text: "Put the resident's exact location in the alert.",
+        target: "location-first",
+      },
+      {
+        text: "Separate emergencies from requests at a glance.",
+        target: "triage",
+      },
+    ],
+  },
+
+  groups: [
+    {
+      id: "problem",
+      index: "01",
+      label: "Problem",
+      sections: [
+        {
+          id: "the-problem",
+          label: "The problem",
+          heading: "An alert is only as fast as the first person who sees it.",
+          blocks: [
+            {
+              type: "prose",
+              paragraphs: [
+                "A senior-living community can span several floors and buildings, and staff don't stay in one place during a shift. Residents can raise an alert in many ways: a help pendant, a pull cord, a wall button, a fall-detection sensor or a door sensor.",
+                "That shapes the design problem. The alert has to reach staff wherever they are, tell them enough to act without looking anything up, and make it clear which calls are already being handled.",
+              ],
+            },
+            {
+              type: "callout",
+              label: "Design question",
+              text: "How might staff on the move see an alert, know where to go, and know whether someone is already handling it?",
+            },
+            {
+              type: "figure",
+              src: "/images/projects/mgliving-cover.webp",
+              width: 1600,
+              height: 1000,
+              alt: "Three MGLiving iPhone screens. Home shows emergency alert counts for fall detection and emergency alerts, a non-emergency count for assistance requests, and recent notifications with Open and In Progress statuses. New Alert shows a resident's button-press alert with bed, room, floor and building, and On My Way and Unavailable to Assist actions. Event details show staff, resolution and status fields with Send to Monitoring Center and Update buttons. Sample data.",
+              label: "App Store screenshots · sample data",
+              caption:
+                "Home, a new alert, and the event record: the path from alert to resolution.",
+              annotations: [],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: "decisions",
+      index: "02",
+      label: "Decisions",
+      sections: [
+        {
+          id: "nearest-takes-it",
+          label: "Decision 1",
+          heading: "Send the alert to everyone on shift, and let the nearest person take it",
+          variant: "decision",
+          blocks: [
+            {
+              type: "prose",
+              paragraphs: [
+                "Several staff are on shift at the same time, and they move between floors and buildings. Tying an alert to one fixed person would mean waiting for someone who might be two buildings away. So every alert goes to all staff on shift, and whoever is nearest can take it.",
+                "Taking it is one tap: **On My Way**. Someone who can't help says so with **Unavailable to Assist**, instead of leaving the alert unanswered. Each alert carries a status (Open, then In Progress), so staff can see which calls are already being handled.",
+              ],
+            },
+            {
+              type: "flow",
+              label: "From alert to help",
+              caption: "Whoever is closest responds; nobody waits for an assignment.",
+              steps: [
+                { text: "Resident raises an alert", actor: "Resident" },
+                { text: "Every staff member on shift is notified", actor: "System" },
+                { text: "The nearest staff member taps On My Way", actor: "Staff" },
+                { text: "Staff record the resolution and status", actor: "Staff" },
+              ],
+            },
+            {
+              type: "figure",
+              src: "/images/projects/mgliving-claim.webp",
+              width: 1224,
+              height: 1244,
+              alt: "Two MGLiving iPhone screens. New Alert: a resident's button-press alert with event time, bed, room, floor, building and staff name, an On My Way button and an Unavailable to Assist link. Event details: the alert summary above Staff, Resolution and Status dropdowns, with Send to Monitoring Center and Update buttons. Sample data.",
+              label: "App Store screenshots · sample data",
+              caption:
+                "One tap to take the alert; the event record then captures who handled it and how it ended.",
+              annotations: [],
+            },
+          ],
+        },
+        {
+          id: "location-first",
+          label: "Decision 2",
+          heading: "Put the resident's exact location in the alert",
+          variant: "decision",
+          blocks: [
+            {
+              type: "prose",
+              paragraphs: [
+                "In an emergency the first question is “where?”. Every alert shows the resident's bed, room, floor and building, with what triggered it and when, so staff can head straight there without opening a resident record.",
+              ],
+            },
+            {
+              type: "table",
+              caption: "What each part of the alert answers",
+              columns: ["In the alert", "The question it answers"],
+              rows: [
+                ["Resident and trigger (button press, fall detection)", "Who needs help, and how serious is it?"],
+                ["Bed, room, floor and building", "Where do I go?"],
+                ["Event time", "How long has this been waiting?"],
+                ["Staff", "Who is already on it?"],
+              ],
+            },
+          ],
+        },
+        {
+          id: "triage",
+          label: "Decision 3",
+          heading: "Separate emergencies from requests at a glance",
+          variant: "decision",
+          blocks: [
+            {
+              type: "prose",
+              paragraphs: [
+                "Not every call is an emergency. Home splits **Emergency alerts** (fall detection, emergency button) from **Non-emergency alerts** (assistance needed), each with a live count, then lists recent notifications with their status. The red emergency count is the first thing a nurse sees.",
+              ],
+            },
+            {
+              type: "figure",
+              src: "/images/projects/mgliving-triage.webp",
+              width: 1224,
+              height: 1244,
+              alt: "Two MGLiving iPhone screens. Home: emergency alert counts for fall detection and emergency alerts, a non-emergency count for assistance-needed requests, and a recent notifications list with Open and In Progress statuses. Alert History: totals for alerts, open or in-progress alerts and closed alerts, above a list of alerts with type, time and status. Sample data.",
+              label: "App Store screenshots · sample data",
+              caption:
+                "Home and Alert History: counts by urgency, then every alert with its type, time and status.",
+              annotations: [],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: "loop",
+      index: "03",
+      label: "Closing the loop",
+      sections: [
+        {
+          id: "every-alert-ends",
+          label: "Closing the loop",
+          heading: "Every alert ends with a record",
+          blocks: [
+            {
+              type: "prose",
+              paragraphs: [
+                "Taking an alert is the start, not the end. The event record captures which staff member handled it, the resolution and the status. **Send to Monitoring Center** escalates the event to the 24/7 monitoring center when staff need outside help, and Alert History and Event History keep the full record for review.",
+              ],
+            },
+          ],
+        },
+        {
+          id: "residents",
+          label: "Residents",
+          heading: "Residents and their devices",
+          blocks: [
+            {
+              type: "prose",
+              paragraphs: [
+                "Residents and Resident Management give staff the context around an alert: where each resident lives, their emergency contact, the device they wear (such as a standard pendant) and their medical information.",
+              ],
+            },
+            {
+              type: "figure",
+              src: "/images/projects/mgliving-residents.webp",
+              width: 1224,
+              height: 1244,
+              alt: "Two MGLiving iPhone screens. Residents: a list of residents, each with resident ID, bed, room, floor and building. Resident Management: one resident's details with location, emergency contact, assigned device such as a standard pendant, and medical information. Sample data.",
+              label: "App Store screenshots · sample data",
+              caption:
+                "The resident list and a resident's record: location, emergency contact, device and medical information.",
+              annotations: [],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: "platforms",
+      index: "04",
+      label: "Platforms",
+      sections: [
+        {
+          id: "ios-and-android",
+          label: "Platforms",
+          heading: "One design for iOS and Android",
+          blocks: [
+            {
+              type: "prose",
+              paragraphs: [
+                "I designed both apps as one product: the same alert, the same actions and the same layout on iPhone and Android, so staff who switch devices, and communities that use both, don't have to relearn anything.",
+              ],
+            },
+            {
+              type: "figure",
+              src: "/images/projects/mgliving-platforms.webp",
+              width: 1242,
+              height: 1244,
+              alt: "Two MGLiving Android screens from the Google Play listing: Home with emergency and non-emergency alert counts and recent notifications, and a New Alert with the resident's location and an On My Way button. Sample data.",
+              label: "Google Play screenshots · sample data",
+              caption: "The Android app, matching the iPhone design screen for screen.",
+              annotations: [],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: "outcome",
+      index: "05",
+      label: "Outcome",
+      sections: [
+        {
+          id: "where-it-is-now",
+          label: "Outcome",
+          heading: "Where it is now",
+          blocks: [
+            {
+              type: "table",
+              caption: "Status of the app",
+              columns: ["Area", "Outcome"],
+              rows: [
+                ["Status", "Live on the App Store and Google Play"],
+                ["Maintenance", "Still being updated in October 2026 (version 1.0.29 on the App Store)"],
+                ["Platforms", "iOS and Android, designed end to end by me as the sole designer"],
+                ["Product", "Every alert shows who, where and what, and can be taken in one tap"],
+              ],
+            },
+          ],
+        },
+        {
+          id: "learned",
+          label: "What I learned",
+          heading: "What I learned",
+          blocks: [
+            {
+              type: "prose",
+              paragraphs: [
+                "In emergency response, the interface's job is to remove questions: who needs help, where they are, and whether anyone is already going. Designing for staff who are walking between buildings, not sitting at a desk, decided what belonged on the first screen.",
+              ],
+            },
+          ],
+        },
+      ],
+    },
+  ],
+
+  nextProject: {
+    slug: "megathil",
+    title: "Megathil",
+    line: "Connecting learning, practice and feedback into career readiness",
+  },
+
+  metadata: {
+    title: "MG Living Solutions: emergency alert app case study",
+    description:
+      "How Naveen Kumar designed the MGLiving staff app for iOS and Android: real-time alerts for senior-living communities that show who needs help and where, and let the nearest staff member respond in one tap.",
+  },
+}

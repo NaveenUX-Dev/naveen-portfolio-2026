@@ -17,6 +17,21 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    slug: "mgliving",
+    title: "MG Living Solutions",
+    headline: "Getting the nearest caregiver to a resident's alert",
+    description:
+      "A staff app for senior-living communities: real-time alerts that show who needs help and exactly where, taken in one tap by whoever is nearest.",
+    proof: "Sole designer, iOS and Android · Live on the App Store and Google Play",
+    statement: "Who needs help, where, and who's on it",
+    industries: ["Mobile", "Healthcare"],
+    coverImage: "/images/projects/mgliving-cover.webp",
+    coverAlt:
+      "Three MGLiving iPhone screens: Home with emergency and non-emergency alert counts, a new button-press alert showing the resident's bed, room, floor and building with an On My Way button, and the event record with staff, resolution and status. Sample data.",
+    coverLabel: "App Store screenshots · sample data",
+    featured: true,
+  },
+  {
     slug: "megathil",
     title: "Megathil",
     headline: "Turning learning content into measurable career readiness",
