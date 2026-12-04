@@ -59,6 +59,17 @@ export const projects: Project[] = [
       "Shenll HRMS on a laptop: the HR dashboard with workforce totals, candidate summary, a leave request status chart and upcoming holidays, beside the mobile view of leave balances and monthly working hours.",
     featured: true,
   },
+  {
+    slug: "care-search",
+    title: "Care Search (concept)",
+    headline: "Healthcare search that finds, answers and books with your consent",
+    description:
+      "One search box that moves from keyword results to sourced AI answers to an agent that books a doctor, and stops for consent before it acts.",
+    proof: "Self-initiated concept · Interactive walkthrough in the case study",
+    statement: "Find. Ask. Delegate, with consent.",
+    industries: ["Healthcare", "AI", "Search"],
+    featured: true,
+  },
 ]
 
 export const featuredProjects = projects.filter((project) => project.featured)
