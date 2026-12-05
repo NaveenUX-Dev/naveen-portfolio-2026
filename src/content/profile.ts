@@ -104,9 +104,10 @@ export const profile = {
     {
       question: "What kind of products do you design?",
       answer:
-        "Enterprise SaaS, AI-powered products and B2B platforms. My most detailed case studies are an HR and payroll platform, an AI-assisted crypto product in development, and an AI career platform.",
+        "Enterprise SaaS, AI-powered products, B2B platforms and mobile apps. My most detailed case studies are an HR and payroll platform, a staff app for senior-living emergency alerts, an AI-assisted crypto product in development, and an AI career platform.",
       evidence: [
         { label: "Shenll HRMS", href: "/work/hrms" },
+        { label: "MG Living Solutions", href: "/work/mgliving" },
         { label: "Dopamint", href: "/work/dopamint" },
         { label: "Megathil", href: "/work/megathil" },
       ],
