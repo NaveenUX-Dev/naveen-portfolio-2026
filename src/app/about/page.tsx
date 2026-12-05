@@ -6,7 +6,7 @@ import { aboutGraph } from "@/lib/structured-data"
 export const metadata = pageMetadata({
   title: "About",
   description:
-    "Naveen Kumar is a Product Designer based in Chennai, India, at Shenll Technology Solutions since 2022. Experience, specialisms, education, and how to get in touch.",
+    "Naveen Kumar is a Product Designer and AI product builder in Chennai, India, at Shenll Technology Solutions since 2022. Story, tools and tech, working with LLMs, experience and education.",
   path: "/about/",
   type: "profile",
   image: "about.png",

@@ -9,6 +9,7 @@ import "./globals.css"
 
 const editorial = Fraunces({
   subsets: ["latin"],
+  style: ["normal", "italic"],
   variable: "--font-editorial",
   display: "swap",
 })
