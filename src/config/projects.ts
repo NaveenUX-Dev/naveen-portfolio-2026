@@ -39,10 +39,10 @@ export const projects: Project[] = [
     proof: "Designed and built the frontend · Product in development",
     statement: "From questions to informed action",
     industries: ["AI", "Fintech"],
-    coverImage: "/images/projects/dopamint-swap-review.webp",
+    coverImage: "/images/projects/dopamint-cover.webp",
     coverAlt:
-      "UI concept of the Dopamint swap review: a card inside an AI chat showing the amount to send, the estimated amount to receive and the network, with Cancel and Confirm swap buttons.",
-    coverLabel: "UI concept · sample data",
+      "Dopamint chat: the user asks to swap 100 USDC to ETH and the reply is a swap confirmation card showing about 0.02865 ETH on Base, with wallet, route, fee and rate details and Cancel and Confirm swap buttons.",
+    coverLabel: "Product UI · sample data",
     featured: true,
   },
   {
