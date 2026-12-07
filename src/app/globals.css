@@ -41,8 +41,7 @@
   --shadow-md: var(--shadow-md);
   --shadow-lg: var(--shadow-lg);
 
-  --font-serif: var(--font-editorial), Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-neutral), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-neutral), Arial, ui-sans-serif, system-ui, sans-serif;
 
   --ease-standard: var(--ease-standard);
   --ease-emphasized: var(--ease-emphasized);
@@ -55,6 +54,14 @@
   --breakpoint-xs: 22.5rem;
   --leading-display: 1.08;
   --leading-title: 1.1;
+}
+
+/* Display text that isn't a heading element (titles, stats, pull quotes).
+   Medium weight so long callouts stay readable; h1/h2 stay semibold. */
+@utility font-display {
+  font-family: var(--font-heading), Arial, sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.02em;
 }
 
 @layer base {
@@ -77,9 +84,9 @@
   }
 
   h1, h2, h3 {
-    font-family: var(--font-serif);
-    font-weight: 400;
-    letter-spacing: -0.02em;
+    font-family: var(--font-heading), Arial, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.03em;
     text-wrap: balance;
   }
 

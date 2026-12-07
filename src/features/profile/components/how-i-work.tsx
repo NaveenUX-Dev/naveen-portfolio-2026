@@ -25,7 +25,7 @@ export function HowIWork() {
               <span className="text-sm tabular-nums text-accent-strong">
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <h3 className="font-serif text-xl leading-snug">{step.title}</h3>
+              <h3 className="font-display text-xl leading-snug">{step.title}</h3>
               <p className="text-pretty text-sm leading-relaxed text-text-secondary">
                 {step.detail}
               </p>

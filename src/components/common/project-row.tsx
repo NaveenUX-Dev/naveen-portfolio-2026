@@ -54,7 +54,7 @@ function RowContent({
             ) : null}
           </>
         ) : (
-          <p className="absolute inset-0 flex items-center p-3 font-serif text-xl leading-snug text-text-primary sm:p-4 sm:text-2xl">
+          <p className="absolute inset-0 flex items-center p-3 font-display text-xl leading-snug text-text-primary sm:p-4 sm:text-2xl">
             <span className="max-w-[20ch]">{project.statement}</span>
           </p>
         )}
@@ -62,7 +62,7 @@ function RowContent({
 
       <div className="flex flex-col gap-1">
         <div className="flex flex-col gap-0.5">
-          <h3 className="text-balance font-serif text-xl leading-snug sm:text-2xl">
+          <h3 className="text-balance font-display text-xl leading-snug sm:text-2xl">
             {project.headline ?? project.title}
           </h3>
           {project.headline ? (

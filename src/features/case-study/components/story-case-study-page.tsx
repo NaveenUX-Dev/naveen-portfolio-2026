@@ -82,7 +82,7 @@ export function StoryCaseStudyPage({ study }: { study: StoryCaseStudy }) {
                 <span className="text-sm text-text-muted">
                   Next case study
                 </span>
-                <span className="flex items-center gap-2 font-serif text-2xl leading-snug sm:text-3xl">
+                <span className="flex items-center gap-2 font-display text-2xl leading-snug sm:text-3xl">
                   {study.nextProject.title}
                   <ArrowRight
                     aria-hidden
@@ -140,7 +140,7 @@ function DecisionFrame({
     <div className="relative overflow-hidden rounded-xl bg-surface px-3 py-4 ring-1 ring-border-subtle sm:px-6 sm:py-6">
       <span
         aria-hidden
-        className="pointer-events-none absolute right-6 top-2 hidden font-serif text-8xl leading-none text-border-strong sm:block"
+        className="pointer-events-none absolute right-6 top-2 hidden font-display text-8xl leading-none text-border-strong sm:block"
       >
         {number}
       </span>
@@ -159,7 +159,7 @@ function StoryHero({ study }: { study: StoryCaseStudy }) {
         <p className="text-base text-text-secondary">{study.eyebrow}</p>
       </div>
 
-      <p className="max-w-[52ch] font-serif text-lg leading-snug text-text-primary sm:text-2xl">
+      <p className="max-w-[52ch] font-display text-lg leading-snug text-text-primary sm:text-2xl">
         {study.subtitle}
       </p>
 
@@ -213,7 +213,7 @@ function StoryHero({ study }: { study: StoryCaseStudy }) {
                 href={`#${item.target}`}
                 className="group flex h-full flex-col gap-2 rounded-lg border border-border-subtle bg-surface p-3 transition-standard hover:border-border-strong focus-ring"
               >
-                <span className="font-serif text-lg leading-snug text-text-primary">
+                <span className="font-display text-lg leading-snug text-text-primary">
                   {item.text}
                 </span>
                 <span className="mt-auto inline-flex items-center gap-1 text-sm text-text-secondary">

@@ -2,18 +2,17 @@ import type { Project } from "@/types/project"
 
 export const projects: Project[] = [
   {
-    slug: "dopamint",
-    title: "Dopamint",
-    headline: "Making AI-led crypto actions reviewable before anything moves",
+    slug: "hrms",
+    title: "Shenll HRMS",
+    headline: "Designing an HR platform around workflows, not screens",
     description:
-      "Designing the transition from AI conversation to reviewed financial action, with clear wallet context and a recovery path when funds are insufficient.",
-    proof: "Designed and built the frontend · Product in development",
-    statement: "From questions to informed action",
-    industries: ["AI", "Fintech"],
-    coverImage: "/images/projects/dopamint-swap-review.webp",
+      "Onboarding, attendance, leave and payroll as one connected system for HR teams and employees.",
+    proof: "In production, 100+ customers · −35% admin steps · +22% HR task completion",
+    statement: "Designing complexity out of everyday HR operations",
+    industries: ["SaaS", "Enterprise"],
+    coverImage: "/images/projects/shenll-hrms-dashboard.webp",
     coverAlt:
-      "UI concept of the Dopamint swap review: a card inside an AI chat showing the amount to send, the estimated amount to receive and the network, with Cancel and Confirm swap buttons.",
-    coverLabel: "UI concept · sample data",
+      "Shenll HRMS on a laptop: the HR dashboard with workforce totals, candidate summary, a leave request status chart and upcoming holidays, beside the mobile view of leave balances and monthly working hours.",
     featured: true,
   },
   {
@@ -32,9 +31,24 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    slug: "dopamint",
+    title: "Dopamint",
+    headline: "Making AI-led crypto actions reviewable before anything moves",
+    description:
+      "Designing the transition from AI conversation to reviewed financial action, with clear wallet context and a recovery path when funds are insufficient.",
+    proof: "Designed and built the frontend · Product in development",
+    statement: "From questions to informed action",
+    industries: ["AI", "Fintech"],
+    coverImage: "/images/projects/dopamint-swap-review.webp",
+    coverAlt:
+      "UI concept of the Dopamint swap review: a card inside an AI chat showing the amount to send, the estimated amount to receive and the network, with Cancel and Confirm swap buttons.",
+    coverLabel: "UI concept · sample data",
+    featured: true,
+  },
+  {
     slug: "megathil",
     title: "Megathil",
-    headline: "Turning learning content into measurable career readiness",
+    headline: "Connecting learning, practice and feedback into career readiness",
     description:
       "An AI-powered career platform connecting skill assessment, personalized learning, interview practice and progress tracking for students and early-career learners.",
     proof: "Concept to MVP across 4 products · Live at megathil.com",
@@ -46,17 +60,14 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    slug: "hrms",
-    title: "Shenll HRMS",
-    headline: "Designing an HR platform around workflows, not screens",
+    slug: "care-search",
+    title: "Care Search (concept)",
+    headline: "Healthcare search that can find, answer and act",
     description:
-      "Onboarding, attendance, leave and payroll as one connected system for HR teams and employees.",
-    proof: "In production, 100+ customers · −35% admin steps · +22% HR task completion",
-    statement: "Designing complexity out of everyday HR operations",
-    industries: ["SaaS", "Enterprise"],
-    coverImage: "/images/projects/shenll-hrms-dashboard.webp",
-    coverAlt:
-      "Shenll HRMS on a laptop: the HR dashboard with workforce totals, candidate summary, a leave request status chart and upcoming holidays, beside the mobile view of leave balances and monthly working hours.",
+      "One search box that moves from keyword results to sourced AI answers to an agent that books a doctor, and stops for consent before it acts.",
+    proof: "Self-initiated concept · Interactive walkthrough in the case study",
+    statement: "Find. Ask. Delegate, with consent.",
+    industries: ["Healthcare", "AI", "Search"],
     featured: true,
   },
 ]

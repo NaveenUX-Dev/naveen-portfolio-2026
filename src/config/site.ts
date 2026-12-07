@@ -7,16 +7,14 @@ export const siteConfig = {
   role: "Product Designer",
   email: "snaveenkumar.design@gmail.com",
 
-  /** The home hero: a greeting, one headline, one supporting line. */
-  greeting: "Hi, I’m Naveen Kumar",
-  headline:
-    "Product Designer building AI-powered SaaS products, agentic experiences, and scalable enterprise workflows.",
+  /** The home hero: one value line, then what kind of problems and how. */
+  headline: "I turn messy workflows into clear products.",
   intro:
-    "A product designer who blends engineering thinking, UX, and AI to simplify complex workflows and build products people can actually understand.",
+    "My favourite problems sit between the screens: payroll that waits on attendance, an alert that has to reach the nearest caregiver, an AI that must ask before it acts. If it has more states than screens, I want to work on it. I design it, then build the UI in code.",
 
   /** Shown in metadata; the plain-language version of the above. */
   summary:
-    "Product Designer building AI-powered SaaS products, agentic experiences, and scalable enterprise workflows.",
+    "Product designer who designs and builds enterprise SaaS and AI products. Led Shenll HRMS end to end, now in production at 100+ companies.",
 
   contactPrompt: "Always up for a conversation.",
 } as const

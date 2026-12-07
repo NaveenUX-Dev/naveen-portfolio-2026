@@ -5,6 +5,7 @@ import {
   Prose,
 } from "@/features/case-study/components/chapter"
 import { RecoveryDemo } from "@/features/case-study/components/recovery-demo"
+import { SearchDemo } from "@/features/case-study/components/search-demo"
 import {
   Cascade,
   Clusters,
@@ -49,13 +50,13 @@ export function StoryBlockView({ block }: { block: StoryBlock }) {
       )
     case "quote":
       return (
-        <blockquote className="max-w-[52ch] rounded-lg border border-border-subtle bg-surface p-3 font-serif text-lg leading-snug text-text-primary sm:p-4 sm:text-xl">
+        <blockquote className="max-w-[52ch] rounded-lg border border-border-subtle bg-surface p-3 font-display text-lg leading-snug text-text-primary sm:p-4 sm:text-xl">
           <p>{block.text}</p>
         </blockquote>
       )
     case "subheading":
       return (
-        <h3 className="mt-2 font-serif text-xl leading-snug sm:text-2xl">
+        <h3 className="mt-2 font-display text-xl leading-snug sm:text-2xl">
           {block.text}
         </h3>
       )
@@ -107,12 +108,37 @@ export function StoryBlockView({ block }: { block: StoryBlock }) {
           </tbody>
         </table>
       )
+    case "stats":
+      return (
+        <figure className="flex flex-col gap-2">
+          <figcaption className="text-sm text-text-muted">{block.caption}</figcaption>
+          <dl className="grid grid-cols-1 border-t border-border-subtle sm:grid-cols-2">
+            {block.items.map((item) => (
+              <div
+                key={item.label}
+                className="flex flex-col gap-1 border-b border-border-subtle py-3 sm:odd:border-r sm:odd:pr-3 sm:even:pl-3"
+              >
+                {/* Label first for screen readers; the number leads visually. */}
+                <dt className="order-2 text-sm text-text-secondary">{item.label}</dt>
+                <dd className="order-1 font-display text-3xl leading-none tabular-nums text-text-primary sm:text-4xl">
+                  {item.value}
+                </dd>
+                <dd className="order-3 max-w-[44ch] pt-1 text-xs leading-relaxed text-text-muted">
+                  {item.note}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </figure>
+      )
     case "figure":
       return <AnnotatedFigure figure={block} />
     case "flow":
       return <ResponsibilityFlow flow={block} />
     case "recovery-demo":
       return <RecoveryDemo demo={block.demo} />
+    case "search-demo":
+      return <SearchDemo demo={block.demo} />
     case "cascade":
       return <Cascade block={block} />
     case "states":
@@ -188,7 +214,7 @@ function AnnotatedFigure({ figure }: { figure: StoryFigure }) {
               {figure.label}
             </span>
           ) : null}
-          <span className="font-serif text-lg leading-snug text-text-primary">
+          <span className="font-display text-lg leading-snug text-text-primary">
             {figure.caption}
           </span>
         </p>

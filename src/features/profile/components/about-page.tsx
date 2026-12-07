@@ -1,4 +1,3 @@
-import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, BrainCircuit, Box, Code, Layers, Orbit, type LucideIcon } from "lucide-react"
 import { ContentContainer } from "@/components/common/content-container"
@@ -25,8 +24,8 @@ export function AboutPage() {
 
   return (
     <div className="flex flex-col">
-      {/* Hero: who, in one line, with the proof row and a portrait. */}
-      <ContentContainer className="grid grid-cols-1 items-center gap-8 py-10 sm:py-14 lg:grid-cols-[7fr_5fr] lg:gap-12">
+      {/* Hero: who, in one line, with the proof row. The portrait lives on the home hero. */}
+      <ContentContainer className="py-10 sm:py-14">
         <div className="flex flex-col gap-5">
           <h1 className="max-w-[16ch] text-balance text-4xl leading-display xs:text-5xl lg:text-6xl">
             {about.headline.lead} <Accent>{about.headline.accent}</Accent>
@@ -41,24 +40,13 @@ export function AboutPage() {
                 className="flex flex-col gap-0.5 border-l border-border-subtle pl-3 first:border-l-0 first:pl-0"
               >
                 <dt className="sr-only">{stat.label}</dt>
-                <dd className="font-serif text-3xl leading-none tabular-nums text-text-primary">
+                <dd className="font-display text-3xl leading-none tabular-nums text-text-primary">
                   {stat.value}
                 </dd>
                 <dd className="text-sm text-text-secondary">{stat.label}</dd>
               </div>
             ))}
           </dl>
-        </div>
-
-        <div className="relative mx-auto aspect-[3/4] w-full max-w-sm overflow-hidden rounded-lg border border-border-subtle bg-surface-sunken lg:max-w-none">
-          <Image
-            src={about.portrait.src}
-            alt={about.portrait.alt}
-            fill
-            priority
-            sizes="(min-width: 1024px) 40vw, 384px"
-            className="object-cover"
-          />
         </div>
       </ContentContainer>
 
@@ -184,7 +172,7 @@ export function AboutPage() {
                     "Present"
                   )}
                 </p>
-                <h3 className="font-serif text-xl leading-snug">{role.title}</h3>
+                <h3 className="font-display text-xl leading-snug">{role.title}</h3>
                 <p className="text-sm text-text-secondary">{profile.employer.name}</p>
                 <ul className="mt-1 flex max-w-[60ch] flex-col gap-1">
                   {role.points.map((point) => (
@@ -206,7 +194,7 @@ export function AboutPage() {
                   className="absolute -left-0.5 top-1 size-1 rounded-full border border-border-strong bg-background"
                 />
                 <p className="text-sm text-text-secondary">Education</p>
-                <h3 className="font-serif text-xl leading-snug">{item.name}</h3>
+                <h3 className="font-display text-xl leading-snug">{item.name}</h3>
                 <p className="text-sm text-text-secondary">{item.institution}</p>
               </li>
             ))}
@@ -244,7 +232,7 @@ export function AboutPage() {
             <dl className="flex max-w-[56ch] flex-col gap-5">
               {profile.faq.map((item) => (
                 <div key={item.question} className="flex flex-col gap-1 border-t border-border-subtle pt-3">
-                  <dt className="font-serif text-lg leading-snug text-text-primary">{item.question}</dt>
+                  <dt className="font-display text-lg leading-snug text-text-primary">{item.question}</dt>
                   <dd className="flex flex-col gap-2">
                     <p className="text-base leading-relaxed text-text-secondary">{item.answer}</p>
                     <p className="flex flex-wrap gap-x-4 gap-y-1">
@@ -288,7 +276,7 @@ export function AboutPage() {
 }
 
 function Accent({ children }: { children: React.ReactNode }) {
-  return <span className="font-serif italic text-accent-strong">{children}</span>
+  return <span className="font-display italic text-accent-strong">{children}</span>
 }
 
 function Band({ id, children }: { id?: string; children: React.ReactNode }) {

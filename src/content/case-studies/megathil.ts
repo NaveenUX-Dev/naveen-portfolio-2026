@@ -619,9 +619,9 @@ export const megathilCaseStudy: StoryCaseStudy = {
   ],
 
   nextProject: {
-    slug: "hrms",
-    title: "Shenll HRMS",
-    line: "Designing complexity out of everyday HR operations",
+    slug: "care-search",
+    title: "Care Search (concept)",
+    line: "Healthcare search that can find, answer and act",
   },
 
   metadata: {

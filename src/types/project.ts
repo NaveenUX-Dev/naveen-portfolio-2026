@@ -8,8 +8,6 @@ export interface Project {
   proof?: string
   /** Short line rendered inside the card's visual frame. */
   statement: string
-  year?: string
-  role?: string
   industries: string[]
   /** Path under /public/images/projects. Optional until real covers exist. */
   coverImage?: string

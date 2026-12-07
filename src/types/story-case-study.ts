@@ -51,9 +51,16 @@ export type StoryBlock =
       columns: [string, string]
       rows: [string, string][]
     }
+  | {
+      /** Headline results as big numbers, each with how it was measured. */
+      type: "stats"
+      caption: string
+      items: { value: string; label: string; note: string }[]
+    }
   | StoryFigure
   | StoryFlow
   | { type: "recovery-demo"; demo: RecoveryDemo }
+  | { type: "search-demo"; demo: SearchDemo }
   | StoryCascade
   | StoryStates
   | StoryCompare
@@ -222,6 +229,44 @@ export interface RecoveryDemo {
   label: string
   controlLabel: string
   states: RecoveryDemoState[]
+}
+
+/** A stepped search walkthrough: one query box across search modes. */
+export interface SearchDemo {
+  label: string
+  controlLabel: string
+  states: SearchDemoState[]
+}
+
+export interface SearchDemoState {
+  id: string
+  tab: string
+  mode: "Keyword search" | "Conversational search" | "Agentic search"
+  query: string
+  /** Autocomplete rows, each with the kind of thing it finds. */
+  suggestions?: { text: string; kind: string }[]
+  filters?: { label: string; on: boolean }[]
+  resultCount?: string
+  results?: { name: string; detail: string; meta: string }[]
+  /** A non-result outcome: no matches, low confidence, a handoff. */
+  notice?: {
+    tone: "warning" | "info"
+    title: string
+    text: string
+    actions?: string[]
+  }
+  /** An AI answer; each [n] marker refers to sources[n - 1]. */
+  answer?: { text: string; sources: string[] }
+  /** The agent's plan, as visible progress. */
+  steps?: { text: string; status: "done" | "active" | "waiting" }[]
+  /** The consent step before the agent acts. Buttons render disabled. */
+  confirm?: {
+    title: string
+    rows: { label: string; value: string }[]
+    actions: string[]
+    note: string
+  }
+  caption: string
 }
 
 export interface RecoveryDemoState {

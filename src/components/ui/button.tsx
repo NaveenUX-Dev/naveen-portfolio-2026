@@ -1,7 +1,7 @@
 import Link from "next/link"
 import { cn } from "@/lib/utils"
 
-type Variant = "primary" | "secondary" | "ghost"
+type Variant = "primary" | "secondary"
 type Size = "sm" | "md"
 
 const base =
@@ -16,7 +16,6 @@ const variants: Record<Variant, string> = {
   secondary:
     "bg-surface-elevated text-text-primary border border-border-subtle " +
     "hover:border-border-strong hover:bg-surface",
-  ghost: "text-text-secondary hover:text-text-primary",
 }
 
 const sizes: Record<Size, string> = {
