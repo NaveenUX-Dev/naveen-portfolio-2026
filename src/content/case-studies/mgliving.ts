@@ -303,14 +303,14 @@ export const mglivingCaseStudy: StoryCaseStudy = {
   ],
 
   nextProject: {
-    slug: "megathil",
-    title: "Megathil",
-    line: "Connecting learning, practice and feedback into career readiness",
+    slug: "dopamint",
+    title: "Dopamint",
+    line: "Making AI-led crypto actions reviewable before anything moves",
   },
 
   metadata: {
     title: "MG Living Solutions: emergency alert app case study",
     description:
-      "How Naveen Kumar designed the MGLiving staff app for iOS and Android: real-time alerts for senior-living communities that show who needs help and where, and let the nearest staff member respond in one tap.",
+      "How Naveen Kumar designed the MGLiving staff app for iOS and Android: senior-living alerts that show who needs help and where, taken by the nearest staff.",
   },
 }

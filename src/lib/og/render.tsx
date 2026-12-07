@@ -5,7 +5,8 @@ import { ImageResponse } from "next/og"
 /*
  * Branded social preview cards (Open Graph / Twitter), rendered at build
  * time. Palette and type follow the site: the dark "Paper + cobalt" tokens
- * (src/styles/dark.css), Fraunces for titles, Inter for supporting text.
+ * (src/styles/dark.css), Inter semibold for titles (the closest static match to
+ * the Inter Tight headings), Inter regular for supporting text.
  * Fonts are static WOFF files (SIL OFL 1.1) from Fontsource; see ./fonts.
  */
 
@@ -32,8 +33,7 @@ interface OgCard {
 }
 
 export async function renderOgImage({ kicker, title, subtitle, footer }: OgCard) {
-  const [fraunces, inter, interSemi] = await Promise.all([
-    font("fraunces-500.woff"),
+  const [inter, interSemi] = await Promise.all([
     font("inter-400.woff"),
     font("inter-600.woff"),
   ])
@@ -80,10 +80,10 @@ export async function renderOgImage({ kicker, title, subtitle, footer }: OgCard)
         <div style={{ display: "flex", flexDirection: "column", gap: 20, maxWidth: 1000 }}>
           <span
             style={{
-              fontFamily: "Fraunces",
               fontSize: titleSize,
+              fontWeight: 600,
               lineHeight: 1.08,
-              letterSpacing: "-0.02em",
+              letterSpacing: "-0.03em",
             }}
           >
             {title}
@@ -110,7 +110,6 @@ export async function renderOgImage({ kicker, title, subtitle, footer }: OgCard)
     {
       ...ogSize,
       fonts: [
-        { name: "Fraunces", data: fraunces, weight: 500, style: "normal" },
         { name: "Inter", data: inter, weight: 400, style: "normal" },
         { name: "Inter", data: interSemi, weight: 600, style: "normal" },
       ],

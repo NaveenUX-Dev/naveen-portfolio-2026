@@ -8,9 +8,9 @@ import type { ToolMark } from "@/features/profile/tool-marks"
  * Dopamint stack and the former home tool strip.
  */
 export const about = {
-  headline: { lead: "I design and build products for what’s", accent: "next." },
+  headline: { lead: "I map the system before I draw the", accent: "screens." },
   intro:
-    "A Product Designer and AI product builder, driven by curiosity, systems thinking and the belief that great technology should feel effortless.",
+    "4+ years designing enterprise SaaS, AI and mobile products. I led Shenll HRMS end to end, now running at 100+ companies, and I build what I design in code, so engineering gets working UI.",
 
   portrait: {
     src: "/images/naveen-portrait.webp",
@@ -20,10 +20,10 @@ export const about = {
   },
 
   story: [
-    "I'm a Product Designer and AI product builder, interested in where design, technology and intelligent systems meet.",
-    "Over the past 4+ years I've worked on complex digital products, from enterprise SaaS platforms like Shenll HRMS to AI-powered applications and mobile apps, turning ideas into experiences people can actually understand.",
-    "I enjoy understanding the problem, exploring the possibilities, and working with founders, product managers and engineers to build what makes a real difference.",
-    "Lately I've been going deeper into AI: LLM integrations, agentic workflows and human-AI collaboration, aiming for products that are not just intelligent but useful, trustworthy and human.",
+    "I started at Shenll in 2022 as a UI/UX designer on HR, CRM and internal tools. Every screen looked simple; the hard part sat between them, where a leave request waits on a manager or payroll waits on attendance.",
+    "Since 2023 I've led design on Shenll HRMS end to end: research with HR users, a state-based employee lifecycle and one design system across seven modules. It's in production at 100+ companies, and I guide a team of 5 on design and frontend.",
+    "Beyond HRMS, I was the sole designer on MG Living's staff app for senior-living communities, live on iOS and Android, and took Megathil from concept to MVP across four products.",
+    "I also build. Engineering gets live prototypes and frontend UI from me, made with Figma Make and Claude Code. For Dopamint I designed and built the frontend, where the hard part was making an AI's crypto actions reviewable before anything moves.",
   ],
 
   disciplines: [

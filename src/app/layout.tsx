@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { Fraunces, Inter } from "next/font/google"
+import { Inter, Inter_Tight } from "next/font/google"
 import { SiteFooter } from "@/components/layout/site-footer"
 import { SiteHeader } from "@/components/layout/site-header"
 import { ThemeProvider } from "@/features/theme/components/theme-provider"
@@ -7,10 +7,11 @@ import { siteConfig } from "@/config/site"
 import { isIndexable, siteUrl } from "@/config/site-url"
 import "./globals.css"
 
-const editorial = Fraunces({
+/** Headings: a tight neo-grotesk, the closest free match to the Uber Move look. */
+const heading = Inter_Tight({
   subsets: ["latin"],
   style: ["normal", "italic"],
-  variable: "--font-editorial",
+  variable: "--font-heading",
   display: "swap",
 })
 
@@ -20,7 +21,7 @@ const neutral = Inter({
   display: "swap",
 })
 
-const fontVariables = [editorial.variable, neutral.variable].join(" ")
+const fontVariables = [heading.variable, neutral.variable].join(" ")
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

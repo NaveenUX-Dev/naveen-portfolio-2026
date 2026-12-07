@@ -51,6 +51,12 @@ export type StoryBlock =
       columns: [string, string]
       rows: [string, string][]
     }
+  | {
+      /** Headline results as big numbers, each with how it was measured. */
+      type: "stats"
+      caption: string
+      items: { value: string; label: string; note: string }[]
+    }
   | StoryFigure
   | StoryFlow
   | { type: "recovery-demo"; demo: RecoveryDemo }

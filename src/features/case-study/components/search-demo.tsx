@@ -73,7 +73,7 @@ export function SearchDemo({ demo }: { demo: SearchDemoData }) {
     <div className="flex flex-col gap-3">
       <div className="flex flex-col gap-1">
         <p className="text-sm text-text-muted">{demo.label}</p>
-        <p id={`${id}-label`} className="font-serif text-lg leading-snug">
+        <p id={`${id}-label`} className="font-display text-lg leading-snug">
           {demo.controlLabel}
         </p>
       </div>
@@ -122,7 +122,7 @@ export function SearchDemo({ demo }: { demo: SearchDemoData }) {
         className="grid grid-cols-1 gap-3 rounded-md focus-ring md:grid-cols-2 md:items-start md:gap-6"
       >
         <SearchCard state={active} />
-        <p className="font-serif text-lg leading-snug text-text-primary sm:text-xl">
+        <p className="font-display text-lg leading-snug text-text-primary sm:text-xl">
           {active.caption}
         </p>
       </div>

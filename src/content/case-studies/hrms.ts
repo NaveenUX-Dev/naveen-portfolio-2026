@@ -2,13 +2,16 @@ import type { StoryCaseStudy } from "@/types/story-case-study"
 
 /**
  * Source of truth: Naveen's HRMS case-study rewrite draft (December 2026),
- * applied on 2026-12-04. Placeholders the draft left unfilled (timeline, team
- * size, interview and customer counts, competitor names, a user quote, and
- * per-section result metrics) are deliberately left out, not estimated.
+ * applied on 2026-12-04. Placeholders the draft left unfilled (interview and
+ * customer counts, competitor names, a user quote, and per-section result
+ * metrics) are deliberately left out, not estimated.
  *
  * Metrics: 100+ customers, plus −35% admin steps, +22% HR task completion and
  * ~25% shorter design cycles, confirmed by Naveen for publication on
- * 2026-12-04 (see PRODUCT.md → Evidence on Hand).
+ * 2026-12-04. Methods confirmed by Naveen on 2026-12-07: admin steps and task
+ * completion from product analytics (before vs after release), design cycles
+ * from ticket cycle time. Timeline (2 years), team (12 people, Naveen guiding
+ * 5 on design and frontend) and lead-designer role confirmed the same day.
  *
  * Product screens are exported from the Shenll HRMS Figma file and show
  * placeholder data. Captions describe what each screen shows; where the
@@ -19,14 +22,16 @@ import type { StoryCaseStudy } from "@/types/story-case-study"
 export const hrmsCaseStudy: StoryCaseStudy = {
   slug: "hrms",
   eyebrow: "Shenll HRMS",
-  title: "Designing complexity out of everyday HR operations",
-  subtitle: "Designing an HR platform around workflows, not screens.",
+  title: "Designing an HR platform around workflows, not screens",
+  subtitle: "An HR and payroll platform for HR admins, managers and employees.",
   intro: [
     "Shenll HRMS links seven HR modules that depend on each other. I redesigned it around one idea: every employee record should show its status, its owner and the next step. The platform is in production with 100+ customers.",
   ],
 
   facts: [
-    { label: "Role", value: "Product Designer, end-to-end" },
+    { label: "Role", value: "Lead designer, owned the product end to end" },
+    { label: "Timeline", value: "2 years" },
+    { label: "Team", value: "12 people; I guided 5 on design and frontend" },
     { label: "Company", value: "Shenll Technology Solutions" },
     { label: "Platform", value: "Web (responsive) + employee self-service" },
     { label: "Status", value: "Live · 100+ customers" },
@@ -59,20 +64,36 @@ export const hrmsCaseStudy: StoryCaseStudy = {
           heading: "Impact",
           blocks: [
             {
-              type: "table",
-              caption: "Results after the redesign",
-              columns: ["Result", "What it measures"],
-              rows: [
-                ["100+", "Customers in production, across manufacturing and education"],
-                ["−35%", "Admin steps"],
-                ["+22%", "HR task completion"],
-                ["~25%", "Shorter design cycles"],
+              type: "stats",
+              caption: "Results after the redesign, and how each was measured",
+              items: [
+                {
+                  value: "−35%",
+                  label: "Admin steps",
+                  note: "Average actions per completed admin task, from product analytics, before vs after the redesign release",
+                },
+                {
+                  value: "+22%",
+                  label: "HR task completion",
+                  note: "Tasks started vs completed in the live product, from the analytics funnel, before vs after release",
+                },
+                {
+                  value: "~25%",
+                  label: "Shorter design cycles",
+                  note: "Ticket time from design start to dev-ready, before vs after the move to live prototypes",
+                },
+                {
+                  value: "100+",
+                  label: "Companies running it in production",
+                  note: "Customers in production, across manufacturing and education",
+                },
               ],
             },
             { type: "subheading", text: "My role" },
             {
               type: "list",
               items: [
+                "I was the lead designer and owned the product end to end, guiding a team of 5 on design and frontend.",
                 "I owned research, information architecture, interaction design and the design system across all 7 modules.",
                 "I proposed the state-based employee lifecycle and took it through review with the founders and engineering.",
                 "I defined permissions, validation rules, and the loading, empty and failure states for each module.",
@@ -121,9 +142,9 @@ export const hrmsCaseStudy: StoryCaseStudy = {
             },
             {
               type: "figure",
-              src: "/images/projects/hrms-system-dependencies.jpg",
-              width: 1600,
-              height: 900,
+              src: "/images/projects/hrms-system-dependencies.webp",
+              width: 1376,
+              height: 768,
               alt: "System dependency diagram showing how Attendance, Leave, and Overtime modules feed into Payroll Processing, which produces Employee Payslips and HR Reports. Employee Status gates all modules.",
               label: "System diagram",
               caption:
@@ -302,9 +323,9 @@ export const hrmsCaseStudy: StoryCaseStudy = {
             },
             {
               type: "figure",
-              src: "/images/projects/hrms-onboarding-comparison.jpg",
-              width: 1600,
-              height: 900,
+              src: "/images/projects/hrms-onboarding-comparison.webp",
+              width: 1376,
+              height: 768,
               alt: "Before vs After comparison. Left: Everything up front — a long scrolling form where HR had to enter all employee information. Right: Progressive onboarding — Step 1 HR creates basic record, Step 2 System sends onboarding link, Step 3 Employee completes profile, Step 4 HR reviews and activates.",
               label: "Before vs After",
               caption:
@@ -660,7 +681,7 @@ export const hrmsCaseStudy: StoryCaseStudy = {
                   "Engineering",
                   "Shared components and live prototypes reduced handoff ambiguity. About 25% shorter design cycles.",
                 ],
-                ["Business", "Grew to 100+ customers across manufacturing and education."],
+                ["Business", "In production with 100+ customers across manufacturing and education."],
               ],
             },
           ],
@@ -696,14 +717,14 @@ export const hrmsCaseStudy: StoryCaseStudy = {
   ],
 
   nextProject: {
-    slug: "dopamint",
-    title: "Dopamint",
-    line: "Designing and building an AI-native financial product",
+    slug: "mgliving",
+    title: "MG Living Solutions",
+    line: "Getting the nearest caregiver to a resident's alert",
   },
 
   metadata: {
     title: "Shenll HRMS: HR platform case study",
     description:
-      "How Naveen Kumar redesigned Shenll HRMS around employee states, ownership and next steps across seven connected HR modules, for a B2B HR platform used by 100+ customers.",
+      "How Naveen Kumar redesigned Shenll HRMS, a B2B HR platform with 100+ customers, around employee states, owners and next steps across seven modules.",
   },
 }

@@ -481,14 +481,14 @@ export const careSearchCaseStudy: StoryCaseStudy = {
   ],
 
   nextProject: {
-    slug: "dopamint",
-    title: "Dopamint",
-    line: "Designing and building an AI-native financial product",
+    slug: "hrms",
+    title: "Shenll HRMS",
+    line: "Designing an HR platform around workflows, not screens",
   },
 
   metadata: {
     title: "Care search: a healthcare search and agentic AI concept",
     description:
-      "A self-initiated concept by Naveen Kumar: one healthcare search box that moves from keyword search to conversational answers with sources to an AI agent that books a doctor after the member's consent. Includes an interactive walkthrough.",
+      "A self-initiated concept by Naveen Kumar: one healthcare search box that moves from keywords to sourced AI answers to an agent that books, with consent.",
   },
 }

@@ -80,7 +80,7 @@ export function Prose({
 /** A pulled-out principle or question. */
 export function Callout({ children }: { children: ReactNode }) {
   return (
-    <p className="max-w-[52ch] border-l-2 border-accent-strong pl-3 font-serif text-lg leading-snug text-text-primary sm:text-xl">
+    <p className="max-w-[52ch] border-l-2 border-accent-strong pl-3 font-display text-lg leading-snug text-text-primary sm:text-xl">
       {children}
     </p>
   )

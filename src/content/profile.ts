@@ -41,6 +41,7 @@ export const profile = {
         dates: "Jun 2023 – Present",
         points: [
           "Lead end-to-end product design for Shenll HRMS, working with founders, product managers and engineers from discovery through developer handoff.",
+          "Guide a team of 5 on design and frontend.",
           "Design role-based experiences for HR teams, managers and employees across attendance, payroll, leave, recruitment, performance and employee self-service.",
           "Build reusable design systems, interaction patterns and documentation used across multiple enterprise products.",
           "Validate decisions through UX research, usability testing, journey mapping and heuristic evaluation.",
@@ -145,32 +146,6 @@ export const profile = {
     "Foundations of Project Management — Google / Coursera",
   ],
 
-  /**
-   * Home "Impact" row. HRMS figures confirmed by Naveen for publication on
-   * 2026-12-04; the MGLiving status is from its public store listings.
-   */
-  impact: [
-    {
-      value: "−35%",
-      label: "Admin steps",
-      source: { label: "Shenll HRMS", href: "/work/hrms#outcomes" },
-    },
-    {
-      value: "+22%",
-      label: "HR task completion",
-      source: { label: "Shenll HRMS", href: "/work/hrms#outcomes" },
-    },
-    {
-      value: "~25%",
-      label: "Shorter design cycles",
-      source: { label: "Shenll HRMS", href: "/work/hrms#outcomes" },
-    },
-    {
-      value: "2 stores",
-      label: "Live on the App Store and Google Play",
-      source: { label: "MG Living Solutions", href: "/work/mgliving#where-it-is-now" },
-    },
-  ],
 
   /** Home "How I work". Drawn from the process in the HRMS case study. */
   process: [

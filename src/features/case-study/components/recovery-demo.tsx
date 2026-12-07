@@ -70,7 +70,7 @@ export function RecoveryDemo({ demo }: { demo: RecoveryDemoData }) {
         <p className="text-sm text-text-muted">
           {demo.label}
         </p>
-        <p id={`${id}-label`} className="font-serif text-lg leading-snug">
+        <p id={`${id}-label`} className="font-display text-lg leading-snug">
           {demo.controlLabel}
         </p>
       </div>
@@ -119,7 +119,7 @@ export function RecoveryDemo({ demo }: { demo: RecoveryDemoData }) {
         className="grid grid-cols-1 gap-3 rounded-md focus-ring md:grid-cols-2 md:items-center md:gap-6"
       >
         <StateCard state={active} onAdvance={advanceTo} />
-        <p className="font-serif text-lg leading-snug text-text-primary sm:text-xl">
+        <p className="font-display text-lg leading-snug text-text-primary sm:text-xl">
           {active.caption}
         </p>
       </div>

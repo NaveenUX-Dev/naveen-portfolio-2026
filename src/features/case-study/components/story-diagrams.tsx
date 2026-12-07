@@ -54,7 +54,7 @@ export function Cascade({ block }: { block: StoryCascade }) {
     <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
       {block.chains.map((chain) => (
         <figure key={chain.title} className="flex flex-col gap-2">
-          <figcaption className="font-serif text-lg leading-snug">
+          <figcaption className="font-display text-lg leading-snug">
             {chain.title}
           </figcaption>
           <ol className="flex flex-col gap-1">
@@ -182,7 +182,7 @@ export function Compare({ block }: { block: StoryCompare }) {
             <div key={side.label} className="flex flex-col gap-2">
               <p
                 className={cn(
-                  "font-serif text-lg leading-snug",
+                  "font-display text-lg leading-snug",
                   chosen ? "text-text-primary" : "text-text-secondary",
                 )}
               >
@@ -238,7 +238,7 @@ export function Clusters({ block }: { block: StoryClusters }) {
             key={group.name}
             className="flex flex-col gap-1 border-t border-border-strong pt-2"
           >
-            <p className="font-serif text-lg leading-snug">{group.name}</p>
+            <p className="font-display text-lg leading-snug">{group.name}</p>
             <ul className="flex flex-col gap-0.5">
               {group.items.map((item) => (
                 <li
@@ -412,7 +412,7 @@ export function FanIn({ block }: { block: StoryFanIn }) {
         />
 
         <div className="flex flex-col gap-0.5 rounded-md border border-accent-strong bg-surface-elevated px-3 py-2 lg:w-32">
-          <span className="font-serif text-xl leading-snug">
+          <span className="font-display text-xl leading-snug">
             {block.target.name}
           </span>
           <span className="text-sm text-text-secondary">
@@ -441,7 +441,7 @@ export function Readings({ block }: { block: StoryReadings }) {
             )}
           >
             <span className="text-sm text-text-secondary">{block.metric}</span>
-            <span className="font-serif text-2xl tabular-nums leading-none">
+            <span className="font-display text-2xl tabular-nums leading-none">
               {block.value}
             </span>
             <span className="w-fit rounded-sm border border-border-strong px-1 text-xs text-text-primary">
@@ -581,7 +581,7 @@ export function Specimen({ block }: { block: StorySpecimen }) {
             className="grid grid-cols-1 gap-2 border-t border-border-subtle py-3 md:grid-cols-[12rem_minmax(0,1fr)] md:gap-4"
           >
             <dt className="flex flex-col gap-0.5">
-              <span className="font-serif text-lg leading-snug">{row.name}</span>
+              <span className="font-display text-lg leading-snug">{row.name}</span>
               <span className="text-sm leading-relaxed text-text-secondary">
                 {row.rule}
               </span>
@@ -736,7 +736,7 @@ export function Strata({ block }: { block: StoryStrata }) {
   return (
     <figure className="flex flex-col gap-3">
       <div className="flex flex-col">
-        <p className="rounded-t-md border border-accent-strong bg-surface-elevated px-3 py-2 font-serif text-lg leading-snug">
+        <p className="rounded-t-md border border-accent-strong bg-surface-elevated px-3 py-2 font-display text-lg leading-snug">
           {block.surface}
         </p>
         <ul className="flex flex-col rounded-b-md border-x border-b border-border-strong">

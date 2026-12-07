@@ -14,7 +14,7 @@ export function SiteFooter() {
           <p className="text-text-secondary">{siteConfig.contactPrompt}</p>
           <a
             href={`mailto:${siteConfig.email}`}
-            className="w-fit max-w-full break-all font-serif text-lg transition-standard hover:text-accent-strong focus-ring xs:text-xl sm:text-2xl lg:text-3xl"
+            className="w-fit max-w-full break-all font-display text-lg transition-standard hover:text-accent-strong focus-ring xs:text-xl sm:text-2xl lg:text-3xl"
           >
             {siteConfig.email}
           </a>
@@ -41,7 +41,7 @@ export function SiteFooter() {
                       href={item.href}
                       target={item.external ? "_blank" : undefined}
                       rel={item.external ? "noopener noreferrer" : undefined}
-                      className="text-sm text-text-secondary transition-standard hover:text-text-primary focus-ring"
+                      className="inline-flex min-h-3 items-center text-sm text-text-secondary transition-standard hover:text-text-primary focus-ring"
                     >
                       {item.label}
                       {item.external ? (
@@ -53,7 +53,7 @@ export function SiteFooter() {
               </ul>
             </nav>
 
-            <ul className="flex items-center gap-3">
+            <ul className="-ml-1.5 flex items-center gap-0.5 sm:ml-0 sm:-mr-1.5">
               {socialLinks.map(({ label, href, icon: Icon }) => (
                 <li key={label}>
                   <a
@@ -61,7 +61,7 @@ export function SiteFooter() {
                     target="_blank"
                     rel="noreferrer noopener"
                     aria-label={label}
-                    className="block text-text-secondary transition-standard hover:text-text-primary focus-ring"
+                    className="flex size-5 items-center justify-center rounded-full text-text-secondary transition-standard hover:text-text-primary focus-ring"
                   >
                     <Icon className="size-2" strokeWidth={1.5} />
                   </a>

@@ -45,9 +45,10 @@ export function StaggerItem({
     <motion.div
       className={className}
       variants={{
-        hidden: { opacity: 0, y: reduceMotion ? 0 : 16 },
+        // Movement only, never opacity: the work stays visible in the server
+        // HTML even if JavaScript is slow or blocked.
+        hidden: { y: reduceMotion ? 0 : 16 },
         visible: {
-          opacity: 1,
           y: 0,
           transition: {
             duration: reduceMotion ? 0 : 0.6,

@@ -1,6 +1,6 @@
 /** Copy and data for the home hero. Presentation lives in ./components. */
 export const heroContent = {
-  label: "Product Designer · Shenll · Chennai",
+  label: "Naveen Kumar · Product Designer & Builder · Chennai, India",
 
   primaryAction: { label: "View Work", href: "/#work" },
   secondaryAction: { label: "Let's Connect", href: "/#contact" },

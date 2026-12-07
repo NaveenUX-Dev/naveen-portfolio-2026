@@ -68,7 +68,7 @@ export function SiteNav({ items }: { items: NavItem[] }) {
           const isActive = !item.external && item.href === active
 
           return (
-            <li key={item.href} className={item.hideOnMobile ? "hidden sm:block" : undefined}>
+            <li key={item.href}>
               <Link
                 href={item.href}
                 target={item.external ? "_blank" : undefined}

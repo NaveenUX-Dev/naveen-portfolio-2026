@@ -13,7 +13,7 @@ import type { StoryCaseStudy } from "@/types/story-case-study"
 export const dopamintCaseStudy: StoryCaseStudy = {
   slug: "dopamint",
   eyebrow: "Dopamint",
-  title: "Designing & building an AI-native Web3 financial platform",
+  title: "Making AI-led crypto actions reviewable before anything moves",
   subtitle:
     "Using AI to research, design, build, and iterate on a product where conversational intent becomes financial action.",
   intro: [
@@ -1104,14 +1104,14 @@ export const dopamintCaseStudy: StoryCaseStudy = {
   },
 
   nextProject: {
-    slug: "mgliving",
-    title: "MG Living Solutions",
-    line: "Getting the nearest caregiver to a resident's alert",
+    slug: "megathil",
+    title: "Megathil",
+    line: "Connecting learning, practice and feedback into career readiness",
   },
 
   metadata: {
     title: "Dopamint: AI Product Design & Design Engineering case study",
     description:
-      "How Naveen Kumar used AI to research, design, build, and iterate on Dopamint — an AI-powered Web3 financial platform. A case study covering AI interaction design, trust boundaries, conversational UX, and AI-assisted development.",
+      "How Naveen Kumar designed and built Dopamint, an AI-powered Web3 financial product: AI interaction design, trust boundaries and conversational UX.",
   },
 }
