@@ -123,6 +123,17 @@ export const dopamintCaseStudy: StoryCaseStudy = {
                 "The product should translate that intent into a safe, understandable workflow — without requiring the user to understand wallets, networks, gas fees, slippage, or transaction signing.",
               ],
             },
+            {
+              type: "figure",
+              src: "/images/projects/dopamint-dashboard.webp",
+              width: 1600,
+              height: 1000,
+              alt: "Dopamint home screen titled Ask Dope, greeting wallet 0x123…cdef. A large composer asks anything about crypto and financial markets, with starter chips for Swap Tokens, Explore Crypto and My Portfolio. Below are reward cards for XP points, daily streak, referral earnings and leaderboard rank, and a Refer and earn banner. A left sidebar lists pinned and recent chats.",
+              label: "Product UI · sample data",
+              caption:
+                "One conversational home for research, wallet questions and actions.",
+              annotations: [],
+            },
           ],
         },
         {
@@ -433,35 +444,46 @@ export const dopamintCaseStudy: StoryCaseStudy = {
             },
             {
               type: "figure",
-              src: "/images/projects/dopamint-swap-review.webp",
-              width: 1600,
-              height: 900,
-              alt: "UI concept of the Dopamint swap review. A chat message asks to swap 100 USDC to ETH. The reply is a review card showing 100 USDC to send, an estimated 0.04 ETH to receive, and the Base network, with Cancel and Confirm swap buttons. A wallet panel shows 250 USDC on Base.",
-              label: "UI concept · sample data",
+              src: "/images/projects/dopamint-chat-swap.webp",
+              width: 1640,
+              height: 1283,
+              alt: "Dopamint chat. The user writes Swap 100 USDC to ETH. The reply is a Swap Confirmation card on Base: from 100 USDC to about 0.02865 ETH, worth about $99.70. Below are the wallet 0x1234…cdef, route (best price via Relay), estimated time of 6 seconds, rate, protocol fee of $0.01, app fee of $0.30 (0.3%) and estimated value, with Cancel and Confirm swap buttons.",
+              label: "Product UI · sample data",
               caption:
                 "The AI introduces the action; the user reviews its verified details.",
               annotations: [
                 {
-                  text: "Source amount and balance establish whether the request can proceed.",
-                  x: 50,
-                  y: 48.4,
+                  text: "From and to amounts, with each network, show exactly what will move.",
+                  x: 33,
+                  y: 35.2,
                 },
                 {
-                  text: "Network and current quote details explain the transaction context.",
-                  x: 46,
-                  y: 68.6,
+                  text: "Wallet, route, timing, rate and fees explain the transaction context.",
+                  x: 33,
+                  y: 72.8,
                 },
                 {
                   text: "Explicit confirmation separates requesting information from authorizing action.",
-                  x: 73.1,
-                  y: 72.5,
+                  x: 55.5,
+                  y: 94.9,
                 },
               ],
             },
             {
+              type: "figure",
+              src: "/images/projects/dopamint-chat-bundle.webp",
+              width: 1640,
+              height: 1010,
+              alt: "Dopamint chat. The user writes Swap 200 USDC into ETH and cbBTC, half each. The reply explains it split 200 USDC into two swaps on Base sent as one transaction, followed by a card titled 2 swaps in one transaction: 100 USDC to about 0.02865 ETH and 100 USDC to about 0.001025 cbBTC, an estimated value received of about $199.38, and Cancel and Confirm 2 swaps buttons. The card says all swaps go through together, or none do.",
+              label: "Product UI · sample data",
+              caption:
+                "Several swaps are reviewed and confirmed as one all-or-nothing action.",
+              annotations: [],
+            },
+            {
               type: "prose",
               paragraphs: [
-                "The confirmation UI communicates: from token, to token, amount, estimated receive, rate, minimum received, network fee, slippage, price impact, wallet, network, and quote expiry. This is where AI UX and financial UX intersect — the review step adds friction, but that friction gives the user a chance to understand a consequential action.",
+                "The confirmation UI communicates: from token, to token, amount, network, estimated receive and its value, wallet, route, estimated time, rate, and fees. This is where AI UX and financial UX intersect — the review step adds friction, but that friction gives the user a chance to understand a consequential action.",
               ],
             },
           ],
@@ -545,6 +567,17 @@ export const dopamintCaseStudy: StoryCaseStudy = {
               },
             },
             {
+              type: "figure",
+              src: "/images/projects/dopamint-chat-insufficient.webp",
+              width: 1640,
+              height: 990,
+              alt: "Dopamint chat. The user writes Swap 500 USDC to ETH. The reply says they have 250 USDC on Base but the swap needs 500 USDC, and to deposit at least 250 more or try a smaller amount. Below is a card: the wallet doesn't have enough USDC on Base for this swap, top it up and reply to recheck. It shows You have 250 USDC, This swap needs 500 USDC, Deposit at least 250 USDC, and a Deposit USDC button.",
+              label: "Product UI · sample data",
+              caption:
+                "In the product, the shortfall keeps the swap in view and leads to one specific next step.",
+              annotations: [],
+            },
+            {
               type: "table",
               caption: "What each recovery state communicates",
               columns: ["State", "What the interface needs to communicate"],
@@ -618,6 +651,17 @@ export const dopamintCaseStudy: StoryCaseStudy = {
                 "The wallet view needed recognizable asset names, amounts, and network context — with pricing information when available. I also distinguished an unavailable balance from a zero balance. If data has not loaded, presenting \u201c0\u201d would make an unknown state look like a confirmed fact.",
               ],
             },
+            {
+              type: "figure",
+              src: "/images/projects/dopamint-wallet.webp",
+              width: 1600,
+              height: 1000,
+              alt: "Dopamint Portfolio page, marked as an embedded wallet managed by Privy. A green panel shows wallet 0x1234…cdef on Base and a total net balance of $649.43. A Where your funds sit panel splits it into USDC $250.00, ETH $249.86 and cbBTC $149.57. A holdings table lists each asset's balance, price, value and share, and an Activity list starts with a Dec 5 swap of 150 USDC to 0.001538 cbBTC, marked Completed.",
+              label: "Product UI · sample data",
+              caption:
+                "Wallet identity, holdings and on-chain activity each come from the layer that owns them.",
+              annotations: [],
+            },
           ],
         },
         {
@@ -650,6 +694,17 @@ export const dopamintCaseStudy: StoryCaseStudy = {
                 { text: "Reward celebration" },
                 { text: "Balance update" },
               ],
+            },
+            {
+              type: "figure",
+              src: "/images/projects/dopamint-spin-earn.webp",
+              width: 1600,
+              height: 1000,
+              alt: "Dopamint Spin and Earn page. A balance card shows 12,450 points above a Spin Now button. To the right, a green and cream prize wheel with slices of 10, 100, 200, 250, 500 and 1000 points, the Dopamint logo at its hub, and the hamster mascot in a Dopamint cap beside it.",
+              label: "Product UI · sample data",
+              caption:
+                "The wheel only animates to the slice the backend returns. This screen is built but not yet switched on in the product.",
+              annotations: [],
             },
             {
               type: "prose",
@@ -703,6 +758,17 @@ export const dopamintCaseStudy: StoryCaseStudy = {
               paragraphs: [
                 "This became a design rule: the model\u2019s response could introduce an action, but it could not invent the balance, quote, or transaction outcome shown in the interface.",
               ],
+            },
+            {
+              type: "figure",
+              src: "/images/projects/dopamint-chat-market.webp",
+              width: 1640,
+              height: 1190,
+              alt: "Dopamint chat answer to How has ETH done this week. A collapsible Thought about this panel holds the model's reasoning. The answer says ETH is up 5.1% this week, from $3,312 on Nov 30 to $3,480 today, with the weekly range, last 24 hours and the user's 0.0718 ETH exposure. Below is a 7-day ETH price chart card with a View data toggle and the line Source: CoinGecko, as of Dec 7, 3:00 PM.",
+              label: "Product UI \u00b7 sample data",
+              caption:
+                "The model's reasoning stays in its own panel; market data names its source and time, so it reads as fetched fact rather than model output.",
+              annotations: [],
             },
             {
               type: "table",
@@ -897,6 +963,17 @@ export const dopamintCaseStudy: StoryCaseStudy = {
                 "For the design system, instead of designing every screen independently, I worked toward reusable product primitives: design tokens → UI primitives → shared components → feature components → product experiences.",
                 "This allowed the same visual language to be reused across chat, wallet, portfolio, swap, deposit, rewards, referral, dashboard, and transaction states. The goal was not only visual consistency — it was **implementation consistency.**",
               ],
+            },
+            {
+              type: "figure",
+              src: "/images/projects/dopamint-wallet-dark.webp",
+              width: 1600,
+              height: 1000,
+              alt: "The Dopamint Portfolio page in the dark theme: the same balance panel, funds breakdown, holdings table and activity list as the light theme, on a near-black background with green accents.",
+              label: "Product UI · sample data",
+              caption:
+                "The same tokens drive the light and dark themes, so screens don't need redrawing.",
+              annotations: [],
             },
           ],
         },
