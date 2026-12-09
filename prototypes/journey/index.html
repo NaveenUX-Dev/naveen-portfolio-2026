@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The journey so far · Naveen Kumar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Inter:wght@400;500&display=swap"
+    />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/+esm"
+        }
+      }
+    </script>
+  </head>
+  <body class="stage-intro">
+    <canvas id="scene" aria-hidden="true"></canvas>
+
+    <section id="intro" class="intro" aria-labelledby="intro-title">
+      <p class="kicker" data-copy="kicker"></p>
+      <h1 id="intro-title" data-copy="title"></h1>
+      <p class="intro-body" data-copy="body"></p>
+      <button type="button" class="btn" id="enter"><span data-copy="cta"></span></button>
+      <p class="hint">or scroll</p>
+    </section>
+
+    <header class="corner">
+      <a href="https://naveenkumar-designs.vercel.app/">Naveen Kumar</a>
+      <span>The journey so far</span>
+    </header>
+
+    <nav id="pins" aria-label="Objects in the studio"></nav>
+
+    <aside id="card" class="card" aria-live="polite" hidden>
+      <p class="card-kicker"></p>
+      <h2 class="card-title"></h2>
+      <p class="card-body"></p>
+      <button type="button" class="btn card-back">Back to the studio <kbd>Esc</kbd></button>
+    </aside>
+
+    <section id="work" class="work" aria-labelledby="work-title" hidden>
+      <p class="kicker" data-copy="kicker"></p>
+      <h2 id="work-title" data-copy="title"></h2>
+      <p class="work-body" data-copy="body"></p>
+      <button type="button" class="btn btn-light" id="work-back">Back to the studio <kbd>Esc</kbd></button>
+    </section>
+
+    <p id="loading" class="loading">Setting up the studio…</p>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
