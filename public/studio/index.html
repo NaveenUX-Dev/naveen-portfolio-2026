@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Studio · Naveen Kumar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Inter:wght@400;500&display=swap"
+    />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/+esm"
+        }
+      }
+    </script>
+  </head>
+  <body data-stage="intro">
+    <canvas id="scene" aria-hidden="true"></canvas>
+
+    <section id="welcome" class="welcome" aria-labelledby="welcome-title">
+      <p class="kicker">Naveen Kumar · Product Designer</p>
+      <h1 id="welcome-title">The journey so far</h1>
+      <p class="welcome-body">From UI/UX designer to product designer: four years of products, people and screens, in one small studio.</p>
+      <button type="button" class="btn-primary" id="enter">Come in</button>
+      <p class="hint">or scroll</p>
+    </section>
+
+    <header class="intro">
+      <a class="back-link" href="https://naveenkumar-designs.vercel.app/">← Portfolio</a>
+      <h2>The studio</h2>
+      <p>Move to look around. Pick an object to take a closer look.</p>
+    </header>
+
+    <!-- Pins are real buttons, so the room works with a keyboard and screen reader. -->
+    <nav id="pins" aria-label="Objects in the room"></nav>
+
+    <aside id="card" class="card" aria-live="polite" hidden>
+      <p class="card-kicker"></p>
+      <h2 class="card-title"></h2>
+      <p class="card-body"></p>
+      <a class="card-link" target="_blank" rel="noopener" hidden></a>
+      <button type="button" class="card-back">Back to room <kbd>Esc</kbd></button>
+    </aside>
+
+    <section id="work" class="work-ui" aria-label="Inside the work" hidden>
+      <div class="work-intro">
+        <p class="kicker">Inside the work</p>
+        <h2>Screens, flows and systems</h2>
+        <p>Twenty-two screens from four products. Scroll to move through them, and pick one to look closer.</p>
+      </div>
+
+      <p class="work-caption" aria-hidden="true"></p>
+      <div class="work-labels" aria-hidden="true"></div>
+
+      <aside class="tile-card" aria-live="polite" hidden>
+        <p class="tile-kicker"></p>
+        <h3 class="tile-title"></h3>
+        <a class="tile-link" target="_blank" rel="noopener"></a>
+        <button type="button" class="btn-primary btn-light tile-back">Back <kbd>Esc</kbd></button>
+      </aside>
+
+      <div class="work-outro" hidden>
+        <p class="kicker">That's the work so far</p>
+        <h2>Read the full stories</h2>
+        <ul>
+          <li><a href="https://naveenkumar-designs.vercel.app/work/hrms/" target="_blank" rel="noopener">Shenll HRMS</a></li>
+          <li><a href="https://naveenkumar-designs.vercel.app/work/mgliving/" target="_blank" rel="noopener">MG Living Solutions</a></li>
+          <li><a href="https://naveenkumar-designs.vercel.app/work/dopamint/" target="_blank" rel="noopener">Dopamint</a></li>
+          <li><a href="https://naveenkumar-designs.vercel.app/work/megathil/" target="_blank" rel="noopener">Megathil</a></li>
+        </ul>
+        <p><a href="mailto:snaveenkumar.design@gmail.com">snaveenkumar.design@gmail.com</a></p>
+      </div>
+
+      <!-- Every screen as a button, for keyboard and screen-reader users. -->
+      <nav class="work-index" aria-label="All screens"></nav>
+
+      <nav class="work-controls" aria-label="Work controls">
+        <button type="button" id="work-studio">Studio</button>
+        <button type="button" id="work-shuffle">Shuffle</button>
+        <button type="button" id="work-view">By project</button>
+      </nav>
+    </section>
+
+    <div id="fade" class="fade" aria-hidden="true"></div>
+
+    <p id="loading" class="loading">Loading the studio…</p>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
