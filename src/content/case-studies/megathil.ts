@@ -620,7 +620,7 @@ export const megathilCaseStudy: StoryCaseStudy = {
 
   nextProject: {
     slug: "care-search",
-    title: "Care Search (concept)",
+    title: "Care Search",
     line: "Healthcare search that can find, answer and act",
   },
 

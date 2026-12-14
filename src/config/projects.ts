@@ -61,11 +61,11 @@ export const projects: Project[] = [
   },
   {
     slug: "care-search",
-    title: "Care Search (concept)",
+    title: "Care Search",
     headline: "Healthcare search that can find, answer and act",
     description:
       "One search box that moves from keyword results to sourced AI answers to an agent that books a doctor, and stops for consent before it acts.",
-    proof: "Self-initiated concept · Interactive walkthrough in the case study",
+    proof: "Client project at Shenll · Interactive walkthrough in the case study",
     statement: "Find. Ask. Delegate, with consent.",
     industries: ["Healthcare", "AI", "Search"],
     featured: true,

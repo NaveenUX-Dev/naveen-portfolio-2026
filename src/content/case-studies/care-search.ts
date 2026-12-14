@@ -1,22 +1,23 @@
 import type { StoryCaseStudy } from "@/types/story-case-study"
 
 /**
- * Source of truth (2026-12-04): a self-initiated concept by Naveen. No user
- * research, testing or usage figures exist, and none are claimed. Doctor
+ * Source of truth (2026-12-14): a Shenll client project (Jan 2025 to Mar 2026).
+ * The client is confidential and is not named. No user research, testing or
+ * usage figures are claimed. Doctor
  * names, clinics, prices and times are sample data. The delegation model
  * (Goal → Plan → Permission → Act → Verify, and progressive autonomy) is
  * from Naveen's own published writing; the trust-boundary rule carries over
- * from the Dopamint case study. The concept names no real company.
+ * from the Dopamint case study. The page names no real company.
  */
 export const careSearchCaseStudy: StoryCaseStudy = {
   slug: "care-search",
-  eyebrow: "Self-initiated concept · Search and agentic AI",
+  eyebrow: "Client project at Shenll · Search and agentic AI",
   title: "Healthcare search that can find, answer and act",
   subtitle:
-    "A concept for finding and booking a doctor through one search box that moves from keyword search to conversation to an AI agent, and stops for your consent before it acts.",
+    "Finding and booking a doctor through one search box that moves from keyword search to conversation to an AI agent, and stops for your consent before it acts.",
   intro: [
     "Health-plan apps are starting to give members an AI assistant that can do more than answer: it can search the provider directory, explain what a visit will cost and even book the appointment. That turns search into three jobs at once. The same box might need to return a list, write an answer or take an action.",
-    "This is a self-initiated concept, not a shipped product. I haven't tested it with users, and every name, clinic, price and time on this page is sample data. The decisions draw on patterns from my shipped work on AI actions (Dopamint), complex data and accessibility (Shenll HRMS) and healthcare (MG Living).",
+    "I designed this for a Shenll client whose name stays confidential. Every name, clinic, price and time on this page is sample data, and the page shares no outcome figures. The decisions draw on patterns from my work on AI actions (Dopamint), complex data and accessibility (Shenll HRMS) and healthcare (MG Living).",
   ],
 
   question: {
@@ -25,19 +26,19 @@ export const careSearchCaseStudy: StoryCaseStudy = {
   },
 
   facts: [
-    { label: "Type", value: "Self-initiated concept" },
+    { label: "Type", value: "Client project at Shenll (client confidential)" },
     { label: "Scenario", value: "Find and book an in-network dermatologist" },
     { label: "Search modes", value: "Keyword, conversational and agentic" },
     { label: "Prototype", value: "Interactive walkthrough on this page, built in React" },
     {
       label: "Status and limits",
-      value: "Concept only. Not tested with users; no outcome figures. Sample data throughout.",
+      value: "Jan 2025 to Mar 2026. No outcome figures shared. Sample data throughout.",
       wide: true,
     },
   ],
 
   keyDecisions: {
-    heading: "Four decisions that shape the concept",
+    heading: "Four decisions that shape the design",
     items: [
       {
         text: "Treat keyword, conversational and agentic search as one search that escalates, not three products.",
@@ -137,7 +138,7 @@ export const careSearchCaseStudy: StoryCaseStudy = {
             {
               type: "search-demo",
               demo: {
-                label: "Interactive concept · sample data · nothing is booked",
+                label: "Interactive walkthrough · sample data · nothing is booked",
                 controlLabel: "Step through the search",
                 states: [
                   {
@@ -342,7 +343,7 @@ export const careSearchCaseStudy: StoryCaseStudy = {
             },
             {
               type: "table",
-              caption: "Which layer answers each question in the concept",
+              caption: "Which layer answers each question",
               columns: ["Question", "Source of the answer"],
               rows: [
                 ["What does the member need?", "AI interpretation of the request"],
@@ -410,12 +411,12 @@ export const careSearchCaseStudy: StoryCaseStudy = {
         {
           id: "measuring",
           label: "Measuring",
-          heading: "How I would measure it if it shipped",
+          heading: "How I would measure success",
           blocks: [
             {
               type: "prose",
               paragraphs: [
-                "There are no results to report for a concept. These are the measures I would agree with product and analytics teams before launch, because each one maps to a decision above.",
+                "This page shares no results from the client project. These are the measures I would agree with product and analytics teams, because each one maps to a decision above.",
               ],
             },
             {
@@ -487,8 +488,8 @@ export const careSearchCaseStudy: StoryCaseStudy = {
   },
 
   metadata: {
-    title: "Care search: a healthcare search and agentic AI concept",
+    title: "Care search: healthcare search and agentic AI case study",
     description:
-      "A self-initiated concept by Naveen Kumar: one healthcare search box that moves from keywords to sourced AI answers to an agent that books, with consent.",
+      "A Shenll client project by Naveen Kumar: one healthcare search box that moves from keywords to sourced AI answers to an agent that books, with consent.",
   },
 }
