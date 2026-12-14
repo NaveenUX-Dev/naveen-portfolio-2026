@@ -34,6 +34,7 @@ export const hrmsCaseStudy: StoryCaseStudy = {
     { label: "Team", value: "12 people; I guided 5 on design and frontend" },
     { label: "Company", value: "Shenll Technology Solutions" },
     { label: "Platform", value: "Web (responsive) + employee self-service" },
+    { label: "Tools", value: "Figma; Figma Make and Claude Code after HRMS 2.0" },
     { label: "Status", value: "Live · 100+ customers" },
   ],
 
@@ -203,8 +204,115 @@ export const hrmsCaseStudy: StoryCaseStudy = {
       ],
     },
     {
-      id: "structure",
+      id: "process",
       index: "04",
+      label: "Process",
+      sections: [
+        {
+          id: "before-ai",
+          label: "Process · before AI",
+          heading: "Before AI: one flow, four versions",
+          blocks: [
+            {
+              type: "prose",
+              paragraphs: [
+                "Through HRMS 2.0, every module was designed by hand in Figma: map the flow, design the screens, review them with HR and engineering, revise, then hand off. Add Employee shows that loop most clearly, because it went through four versions.",
+              ],
+            },
+            { type: "subheading", text: "1. Map the flow before drawing screens" },
+            {
+              type: "prose",
+              paragraphs: [
+                "Onboarding was mapped first: HR sends a profile form, the employee completes it, HR reviews and verifies it, and only then is the employee made active and given credentials. The map named the states a new record passes through (waiting for the employee, waiting for HR review, verified, active), and those states later shaped the whole product.",
+              ],
+            },
+            {
+              type: "flow",
+              label: "Onboarding flow · redrawn from the Figma original",
+              caption:
+                "Who acts at each step, and where HR must review before an employee becomes active.",
+              steps: [
+                { text: "Send a profile form to the employee by email", actor: "HR" },
+                { text: "Employee completes their profile", actor: "Employee" },
+                { text: "Waiting for HR review" },
+                { text: "Profile verified", actor: "HR" },
+                { text: "Confirmation email sent to the employee", actor: "System" },
+                {
+                  text: "Active status change required?",
+                  branch: {
+                    when: "If yes",
+                    path: ["Update credentials", "Send official email and temporary password"],
+                  },
+                },
+                { text: "Process completed" },
+              ],
+            },
+            { type: "subheading", text: "2. First version: one step held almost everything" },
+            {
+              type: "prose",
+              paragraphs: [
+                "The first Add Employee design already had four steps, but the first one carried most of the load: personal details, bank details, identity numbers and document uploads, all on one long page.",
+              ],
+            },
+            {
+              type: "figure",
+              src: "/images/projects/hrms-add-employee-v1.webp",
+              width: 1440,
+              height: 1689,
+              alt: "First version of the Add New Employee screen. The Personal Information step contains personal details, a photo, bank information, identity information with Aadhaar and PAN, and a documents upload area.",
+              label: "Early design · sample data",
+              caption:
+                "First version: the Personal Information step also held bank, identity and document fields.",
+              annotations: [],
+            },
+            { type: "subheading", text: "3. Second version: one kind of information per step" },
+            {
+              type: "prose",
+              paragraphs: [
+                "The next version moved bank, identity and documents into their own step, so each step asks for one kind of information. It also added a choice at the top: send the employee a profile form to complete their own details. Ticked, HR enters only the basics; unticked, HR fills in the full profile. This is the research finding that HR was re-typing details employees already knew, turned into a control.",
+              ],
+            },
+            {
+              type: "figure",
+              src: "/images/projects/hrms-add-employee-stepper.webp",
+              width: 1640,
+              height: 1314,
+              alt: "Four screens of the second Add New Employee version. Top left: profile form option ticked, showing only basic fields. Top right: option unticked, showing the full personal details. Bottom left: employment details step. Bottom right: bank and documents step.",
+              label: "Design iteration · sample data",
+              caption:
+                "Second version. Top: with the profile form ticked, HR fills in only the basics; unticked, HR completes the full profile. Bottom: employment, then bank and documents.",
+              annotations: [],
+            },
+            { type: "subheading", text: "4. Later version: steps that follow the lifecycle" },
+            {
+              type: "prose",
+              paragraphs: [
+                "Later, the steps were reorganised around the employee lifecycle instead of data types: Basic Details, Onboarding, Salary & Bank Info, and Offboarding. The form now follows the same states the rest of the product is built around.",
+              ],
+            },
+            {
+              type: "figure",
+              src: "/images/projects/hrms-add-employee-lifecycle.webp",
+              width: 1440,
+              height: 1000,
+              alt: "Later version of the Add New Employee screen, with steps Basic Details, On Boarding, Salary and Bank Info, and Off Boarding, showing the personal and employment information sections.",
+              label: "Design iteration · sample data",
+              caption:
+                "Later version: the steps follow the employee lifecycle, from basic details through to offboarding.",
+              annotations: [],
+            },
+            {
+              type: "callout",
+              label: "Pattern",
+              text: "Each version moved the form closer to how the work actually happens: first grouped by data type, then by who provides the data, then by where the employee is in their lifecycle.",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: "structure",
+      index: "05",
       label: "Structure",
       sections: [
         {
@@ -307,7 +415,7 @@ export const hrmsCaseStudy: StoryCaseStudy = {
     },
     {
       id: "onboarding",
-      index: "05",
+      index: "06",
       label: "Onboarding",
       sections: [
         {
@@ -355,7 +463,7 @@ export const hrmsCaseStudy: StoryCaseStudy = {
     },
     {
       id: "rules",
-      index: "06",
+      index: "07",
       label: "Payroll & rules",
       sections: [
         {
@@ -485,7 +593,7 @@ export const hrmsCaseStudy: StoryCaseStudy = {
     },
     {
       id: "system",
-      index: "07",
+      index: "08",
       label: "Design system",
       sections: [
         {
@@ -569,7 +677,7 @@ export const hrmsCaseStudy: StoryCaseStudy = {
     },
     {
       id: "delivery",
-      index: "08",
+      index: "09",
       label: "How I worked",
       sections: [
         {
@@ -585,10 +693,10 @@ export const hrmsCaseStudy: StoryCaseStudy = {
             },
             {
               type: "compare",
-              caption: "How work reached engineering, before and after HRMS 2.0.",
+              caption: "How work reached engineering, before and after AI tools.",
               sides: [
                 {
-                  label: "Through HRMS 2.0",
+                  label: "Before AI, through HRMS 2.0",
                   steps: [
                     "Prototype",
                     "Feedback and refinement",
@@ -597,7 +705,7 @@ export const hrmsCaseStudy: StoryCaseStudy = {
                   ],
                 },
                 {
-                  label: "After HRMS 2.0",
+                  label: "With AI, after HRMS 2.0",
                   steps: [
                     "Live, interactive prototype",
                     "Feedback and refinement",
@@ -659,7 +767,7 @@ export const hrmsCaseStudy: StoryCaseStudy = {
     },
     {
       id: "outcome",
-      index: "09",
+      index: "10",
       label: "Outcome",
       sections: [
         {
