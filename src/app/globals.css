@@ -110,6 +110,13 @@
   }
 }
 
+/* Home name strip: one copy of the list scrolls out as the next scrolls in. */
+@keyframes name-strip {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

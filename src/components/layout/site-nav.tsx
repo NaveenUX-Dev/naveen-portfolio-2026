@@ -63,7 +63,7 @@ export function SiteNav({ items }: { items: NavItem[] }) {
 
   return (
     <nav aria-label="Main">
-      <ul className="flex items-center gap-x-1 xs:gap-x-1.5 sm:gap-x-5">
+      <ul className="flex items-center gap-x-0.5 sm:gap-x-1">
         {items.map((item) => {
           const isActive = !item.external && item.href === active
 
@@ -75,27 +75,30 @@ export function SiteNav({ items }: { items: NavItem[] }) {
                 rel={item.external ? "noopener noreferrer" : undefined}
                 aria-current={isActive ? "location" : undefined}
                 className={cn(
-                  "relative flex flex-col items-center rounded-sm py-1 text-xs transition-standard focus-ring xs:text-sm",
+                  "relative isolate flex items-center gap-0.5 rounded-full border px-1 py-1 text-[11px] font-medium uppercase tracking-wide transition-standard focus-ring sm:px-2 sm:text-xs sm:tracking-wider",
                   isActive
-                    ? "font-medium text-text-primary"
-                    : "text-text-secondary hover:text-text-primary",
+                    ? "border-transparent text-text-inverse"
+                    : "border-border-subtle bg-surface-elevated text-text-secondary hover:border-border-strong hover:text-text-primary",
                 )}
               >
-                {item.label}
-                {item.external ? (
-                  <span className="sr-only"> (opens in a new tab)</span>
-                ) : null}
                 {isActive ? (
                   <motion.span
-                    layoutId="nav-active-dot"
+                    layoutId="nav-active-pill"
                     aria-hidden
-                    className="absolute -bottom-0.5 size-0.5 rounded-full bg-accent-strong"
+                    className="absolute inset-0 -z-10 rounded-full bg-text-primary"
                     transition={
                       reduce
                         ? { duration: 0 }
-                        : { type: "spring", stiffness: 420, damping: 32 }
+                        : { type: "spring", stiffness: 420, damping: 36 }
                     }
                   />
+                ) : null}
+                {item.label}
+                <span aria-hidden className="hidden sm:inline">
+                  {arrowFor(item)}
+                </span>
+                {item.external ? (
+                  <span className="sr-only"> (opens in a new tab)</span>
                 ) : null}
               </Link>
             </li>
@@ -104,4 +107,11 @@ export function SiteNav({ items }: { items: NavItem[] }) {
       </ul>
     </nav>
   )
+}
+
+/** Where the link goes: down the page, to another page, or off the site. */
+function arrowFor(item: NavItem) {
+  if (item.external) return "↗"
+  if (item.href.startsWith("/#")) return "↓"
+  return "→"
 }

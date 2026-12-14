@@ -86,6 +86,8 @@ The portfolio is a content-driven website, not a large enterprise application.
 
 Prefer the simplest architecture that remains scalable.
 
+**Approved exception (2026-12-14): GSAP + ScrollTrigger.** Chosen by Naveen for the home page redesign. Use it only for scroll-scrubbed effects: the oversized headline lines (`components/motion/scroll-marquee.tsx`) and the hero screen wall (`features/home/components/hero-screens.tsx`). Every GSAP effect runs inside `gsap.matchMedia("(prefers-reduced-motion: no-preference)")` and is reverted on unmount. Entrances, hovers and layout transitions stay on CSS and Motion.
+
 ---
 
 # 3. Core Architecture Principle
