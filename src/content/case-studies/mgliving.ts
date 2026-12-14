@@ -15,6 +15,12 @@ import type { StoryCaseStudy } from "@/types/story-case-study"
  *   Figma file. The iPad set is not published: it carries names that are not
  *   sample data.
  *
+ * Process chapter (2026-12-14): competitor rows come from the RCare Mobile,
+ *   PalCare Mobile and Arial Mobile App Store listings, read that day; the
+ *   lifecycle and screen map are redrawn from the shipped app's statuses
+ *   (Open, In Progress, closed) and screens; the QA icons are from the
+ *   Figma file's Design Draft page.
+ *
  * Not published because none were supplied: research, usage or
  * response-time figures, timeline and team. The problem chapter frames the
  * design problem from how the product works; it does not claim how staff
@@ -36,6 +42,7 @@ export const mglivingCaseStudy: StoryCaseStudy = {
     { label: "Users", value: "Nurses, caregivers and community staff" },
     { label: "Platforms", value: "iOS and Android" },
     { label: "Status", value: "Live on the App Store and Google Play" },
+    { label: "Tools", value: "Figma" },
   ],
 
   keyDecisions: {
@@ -95,8 +102,124 @@ export const mglivingCaseStudy: StoryCaseStudy = {
       ],
     },
     {
-      id: "decisions",
+      id: "process",
       index: "02",
+      label: "Process",
+      sections: [
+        {
+          id: "method",
+          label: "Method",
+          heading: "How this chapter is built",
+          blocks: [
+            {
+              type: "callout",
+              label: "A note on method",
+              text: "This chapter uses material that can be shown publicly: the shipped app, its store listings, the Figma files, and a comparison with how other staff-alert apps handle the same moment. Diagrams are redrawn from the shipped app, and the comparison was made from public App Store listings in December 2026.",
+            },
+          ],
+        },
+        {
+          id: "landscape",
+          label: "Landscape",
+          heading: "How other staff-alert apps handle the same moment",
+          blocks: [
+            {
+              type: "prose",
+              paragraphs: [
+                "Every senior-living alert app has to answer the same question: who gets the alert, and how does everyone else know it's taken? The established apps mostly answer it with zones.",
+              ],
+            },
+            {
+              type: "table",
+              caption: "Compared from each app's public App Store listing, December 2026.",
+              columns: ["App", "Who gets the alert, and how it's taken"],
+              rows: [
+                [
+                  "RCare Mobile",
+                  "Goes to the caregivers responsible for answering. “I Got It” claims the call, everyone sees who claimed it, and the alarm stops.",
+                ],
+                [
+                  "PalCare Mobile",
+                  "Zones decide which caregivers get alerts from each wing, floor or apartment. Stages: Alert, Acknowledge, Arrive, Complete.",
+                ],
+                [
+                  "Arial Mobile",
+                  "Alarms follow each caregiver's assigned zone. Accepting tells coworkers who is responding; unanswered alarms escalate.",
+                ],
+                [
+                  "MGLiving",
+                  "Goes to everyone on shift. The nearest person taps On My Way; anyone who can't help taps Unavailable to Assist.",
+                ],
+              ],
+            },
+            {
+              type: "prose",
+              paragraphs: [
+                "MGLiving makes a different bet. Instead of deciding in advance who covers which floor, it lets the person who is actually closest take the alert. The cost is that every phone on shift sees every alert, the alert-fatigue risk that zones are built to manage. That trade-off is the heart of Decision 1.",
+              ],
+            },
+          ],
+        },
+        {
+          id: "lifecycle",
+          label: "Alert lifecycle",
+          heading: "Map the alert's life before drawing screens",
+          blocks: [
+            {
+              type: "prose",
+              paragraphs: [
+                "An alert moves through three states, and every screen in the app exists to move it to the next one, or to show where it is.",
+              ],
+            },
+            {
+              type: "states",
+              label: "Alert lifecycle, redrawn from the shipped app",
+              states: [
+                { name: "Open", exception: "Unavailable to Assist" },
+                { name: "In Progress", exception: "Send to Monitoring Center" },
+                { name: "Closed" },
+              ],
+              outcome: "A closed alert keeps its record in Alert History and Event History.",
+              caption:
+                "Staff who can't help say so instead of staying silent; staff who need outside help escalate to the 24/7 monitoring center.",
+            },
+            {
+              type: "tree",
+              root: "MGLiving staff app",
+              items: ["Home", "New Alert", "Alert History", "Event History", "Residents"],
+              caption:
+                "The app's main screens, the same on iOS and Android: urgency counts on Home, who and where on New Alert, every alert and its record in the histories, and each resident's location, contact, device and medical information.",
+            },
+          ],
+        },
+        {
+          id: "details",
+          label: "Details",
+          heading: "Small details: a test build you can't mistake for the live app",
+          blocks: [
+            {
+              type: "prose",
+              paragraphs: [
+                "I also designed the icon for the QA build, trying five placements for the QA mark so the test build is easy to tell apart from the live app on a phone's home screen.",
+              ],
+            },
+            {
+              type: "figure",
+              src: "/images/projects/mgliving-qa-icons.webp",
+              width: 1640,
+              height: 360,
+              alt: "Five versions of the MGLiving Solutions app icon on a purple-to-red gradient, each placing the QA mark differently: top right, below the wordmark, in a white badge at top left, above the wordmark, and at the bottom.",
+              label: "Design exploration · Figma",
+              caption: "Five placements for the QA mark on the test build's icon.",
+              annotations: [],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: "decisions",
+      index: "03",
       label: "Decisions",
       sections: [
         {
@@ -190,7 +313,7 @@ export const mglivingCaseStudy: StoryCaseStudy = {
     },
     {
       id: "loop",
-      index: "03",
+      index: "04",
       label: "Closing the loop",
       sections: [
         {
@@ -234,7 +357,7 @@ export const mglivingCaseStudy: StoryCaseStudy = {
     },
     {
       id: "platforms",
-      index: "04",
+      index: "05",
       label: "Platforms",
       sections: [
         {
@@ -264,7 +387,7 @@ export const mglivingCaseStudy: StoryCaseStudy = {
     },
     {
       id: "outcome",
-      index: "05",
+      index: "06",
       label: "Outcome",
       sections: [
         {
@@ -294,6 +417,19 @@ export const mglivingCaseStudy: StoryCaseStudy = {
               type: "prose",
               paragraphs: [
                 "In emergency response, the interface's job is to remove questions: who needs help, where they are, and whether anyone is already going. Designing for staff who are walking between buildings, not sitting at a desk, decided what belonged on the first screen.",
+              ],
+            },
+          ],
+        },
+        {
+          id: "next",
+          label: "What I'd measure next",
+          heading: "What I'd measure next",
+          blocks: [
+            {
+              type: "prose",
+              paragraphs: [
+                "Time from alert to On My Way, and how often staff tap Unavailable to Assist, to check whether sending every alert to everyone on shift starts to cause alert fatigue as a community grows. If it does, zones could be an option on top of the nearest-person model. These are proposals, not shipped features.",
               ],
             },
           ],
