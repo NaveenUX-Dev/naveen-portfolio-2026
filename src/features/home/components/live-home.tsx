@@ -118,7 +118,7 @@ export function LiveHome() {
 function StudioEntry() {
   return (
     <a
-      href="/studio/index.html"
+      href="/studio/"
       className="group grid grid-cols-[auto_1fr_auto] items-center gap-2 rounded-lg border border-border-subtle bg-surface p-1 pr-2 transition-standard hover:border-border-strong focus-ring"
     >
       <span className="relative block h-6 w-10 overflow-hidden rounded-sm bg-surface-sunken">
