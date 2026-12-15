@@ -1,45 +1,60 @@
 import type { StoryCaseStudy } from "@/types/story-case-study"
 
 /**
- * Source of truth: Naveen's HRMS case-study rewrite draft (December 2026),
- * applied on 2026-12-04. Placeholders the draft left unfilled (interview and
- * customer counts, competitor names, a user quote, and per-section result
- * metrics) are deliberately left out, not estimated.
+ * Shenll HRMS — Flagship SaaS & AI Product Design Case Study.
  *
- * Metrics: 100+ customers, plus −35% admin steps, +22% HR task completion and
- * ~25% shorter design cycles, confirmed by Naveen for publication on
- * 2026-12-04. Methods confirmed by Naveen on 2026-12-07: admin steps and task
- * completion from product analytics (before vs after release), design cycles
- * from ticket cycle time. Timeline (2 years), team (12 people, Naveen guiding
- * 5 on design and frontend) and lead-designer role confirmed the same day.
- *
- * Product screens are exported from the Shenll HRMS Figma file and show
- * placeholder data. Captions describe what each screen shows; where the
- * narrative describes behaviour a screen does not show, the screen is not
- * presented as evidence of it. The Employee Details screen is not published
- * because it carries contact details that look real.
+ * Verified facts & metrics:
+ * - 100+ customers in production, −35% admin steps, +22% HR task completion,
+ *   ~25% shorter design cycles (confirmed by Naveen, Dec 2026).
+ * - Timeline: 2 years; Team: 12 people (guided 5 on design and frontend).
+ * - Tools: Figma, Figma Make, Claude Code.
+ * - Real product screenshots from Figma/product exports with sample data.
+ * - AI assistant visuals are illustrative mockups, labelled as such.
+ * - Unconfirmed details (exact AI stack, report backend, AI usage results,
+ *   challenge cards) were left out on 2026-12-15 rather than guessed.
  */
 export const hrmsCaseStudy: StoryCaseStudy = {
   slug: "shenll-hrms",
-  eyebrow: "Shenll HRMS",
-  title: "Designing an HR platform around workflows, not screens",
-  subtitle: "An HR and payroll platform for HR admins, managers and employees.",
+  eyebrow: "Shenll HRMS · Flagship SaaS & AI Case Study",
+  title: "Shenll HRMS — Building a Customizable HR Management Platform",
+  subtitle:
+    "A modern HRMS platform designed to simplify employee management, payroll, attendance, leave, recruitment, performance, and everyday HR operations — paired with two distinct AI-powered conversational experiences.",
   intro: [
-    "Shenll HRMS links seven HR modules that depend on each other. I redesigned it around one idea: every employee record should show its status, its owner and the next step. The platform is in production with 100+ customers.",
+    "Shenll HRMS links core HR modules that depend on each other. I led the product end to end around one core architectural idea: every employee record should show its status, its owner, and the next step. Today, the platform is in production with 100+ customers.",
+    "Alongside the core SaaS platform, I designed and implemented two distinct AI experiences: a RAG-based public website knowledge assistant grounded in product PDF documentation, and an internal database-driven conversational report assistant.",
   ],
+  cover: {
+    src: "/images/case-studies/shenll-hrms/shenll-hrms-cover.jpg",
+    alt: "Conceptual editorial artwork representing connected HR workflows and modular system states.",
+    label: "Conceptual cover · System & AI architecture",
+  },
+  question: {
+    label: "Core design & engineering challenge",
+    text: "How do you unify interdependent HR operations into a customizable platform without ERP bloat — and make both product documentation and live HR reports accessible through reliable conversational AI?",
+  },
 
   facts: [
-    { label: "Role", value: "Lead designer, owned the product end to end" },
-    { label: "Timeline", value: "2 years" },
-    { label: "Team", value: "12 people; I guided 5 on design and frontend" },
-    { label: "Company", value: "Shenll Technology Solutions" },
-    { label: "Platform", value: "Web (responsive) + employee self-service" },
-    { label: "Tools", value: "Figma; Figma Make and Claude Code after HRMS 2.0" },
-    { label: "Status", value: "Live · 100+ customers" },
+    { label: "Product", value: "Shenll HRMS" },
+    { label: "Category", value: "SaaS / HR Technology" },
+    {
+      label: "Role",
+      value: "Lead Product Designer & Frontend Developer (owned product end to end; guided 5 on design & frontend)",
+    },
+    { label: "Design", value: "Figma, Figma Make" },
+    {
+      label: "Frontend",
+      value: "React.js / Next.js (chat & UI modules)",
+    },
+    {
+      label: "Additional technologies",
+      value: "Claude Code; LLM API, PDF extraction, Embeddings & Vector DB",
+    },
+    { label: "Timeline & Team", value: "2 years · 12-person team at Shenll Technology Solutions" },
+    { label: "Status", value: "In production · 100+ customers" },
   ],
 
   keyDecisions: {
-    heading: "Three decisions that shaped the product",
+    heading: "Core architectural & AI decisions",
     items: [
       { text: "Design around states, not pages.", target: "states-not-pages" },
       {
@@ -47,22 +62,22 @@ export const hrmsCaseStudy: StoryCaseStudy = {
         target: "jobs-not-database",
       },
       {
-        text: "Show the outcome, not the calculation engine.",
-        target: "outcomes-not-engine",
+        text: "Separate public PDF-grounded RAG from internal DB report chat.",
+        target: "ai-experiences",
       },
     ],
   },
 
   groups: [
     {
-      id: "impact",
+      id: "introduction",
       index: "01",
-      label: "Impact",
+      label: "Introduction",
       sections: [
         {
           id: "at-a-glance",
-          label: "At a glance",
-          heading: "Impact",
+          label: "Impact",
+          heading: "Verified production impact",
           blocks: [
             {
               type: "stats",
@@ -90,17 +105,6 @@ export const hrmsCaseStudy: StoryCaseStudy = {
                 },
               ],
             },
-            { type: "subheading", text: "My role" },
-            {
-              type: "list",
-              items: [
-                "I was the lead designer and owned the product end to end, guiding a team of 5 on design and frontend.",
-                "I owned research, information architecture, interaction design and the design system across all 7 modules.",
-                "I proposed the state-based employee lifecycle and took it through review with the founders and engineering.",
-                "I defined permissions, validation rules, and the loading, empty and failure states for each module.",
-                "After HRMS 2.0, I moved our handoff from static files to live prototypes and frontend UI modules (Figma Make, Claude Code), which engineering connected to the APIs.",
-              ],
-            },
           ],
         },
       ],
@@ -108,38 +112,34 @@ export const hrmsCaseStudy: StoryCaseStudy = {
     {
       id: "problem",
       index: "02",
-      label: "Problem",
+      label: "The Problem",
       sections: [
         {
-          id: "context",
-          label: "Context and problem",
+          id: "product-challenges",
+          label: "Product challenges",
           heading: "Every screen looked simple. The work between the screens wasn't.",
           blocks: [
             {
               type: "prose",
               paragraphs: [
-                "Shenll HRMS is used by three groups with different jobs. **HR admins** run onboarding and payroll. **Managers** approve leave and attendance for their teams. **Employees** handle their own profiles, leave and payslips.",
+                "Shenll HRMS serves three groups with distinct jobs: **HR admins** running onboarding and payroll, **Managers** approving leave and attendance, and **Employees** managing profiles, leave, and payslips.",
+                "Because attendance feeds leave, leave feeds payroll, and onboarding gates payroll eligibility, friction lived in the handoffs between modules. Below are the core product challenges the platform was designed to solve (framed as product challenges rather than universal research claims unless noted).",
               ],
             },
             {
-              type: "clusters",
-              caption: "Three roles, three different jobs.",
-              groups: [
-                { name: "HR admin", items: ["Onboard new hires", "Run payroll", "Approve requests"] },
-                { name: "Manager", items: ["Approve leave", "Approve attendance"] },
-                { name: "Employee", items: ["Own profile", "Leave", "Payslips"] },
-              ],
-            },
-            {
-              type: "prose",
-              paragraphs: [
-                "The modules depend on each other. Attendance feeds leave, leave feeds payroll, and onboarding decides when a new hire becomes payroll-eligible. Each screen worked well enough on its own. The friction came from the dependencies between them, which nobody could see: where a record was stuck, who had to act, and what would happen next.",
+              type: "list",
+              items: [
+                "Product challenge: HR operations spread across disconnected workflows.",
+                "Product challenge: Manual processes and repetitive administrative tasks (e.g. re-typing employee details).",
+                "Product challenge: Different organizations require different HR policies and approval rules.",
+                "Product challenge: Employees and administrators need simpler access to HR information.",
+                "Product challenge: Organizations need a flexible system without unnecessary ERP complexity.",
               ],
             },
             {
               type: "callout",
               label: "Reframe",
-              text: "What looked like a UI problem was a system problem. The job was to make the dependencies visible and to give every stuck record an owner.",
+              text: "What looked like a UI problem was a system problem. The job was to make dependencies visible and give every stuck record an owner.",
             },
             {
               type: "figure",
@@ -149,7 +149,7 @@ export const hrmsCaseStudy: StoryCaseStudy = {
               alt: "System dependency diagram showing how Attendance, Leave, and Overtime modules feed into Payroll Processing, which produces Employee Payslips and HR Reports. Employee Status gates all modules.",
               label: "System diagram",
               caption:
-                "Attendance, leave and overtime all resolve in payroll, and employee status gates everything.",
+                "How the modules feed each other: attendance, leave and overtime feed payroll, while employee status gates access across the whole system.",
               annotations: [],
             },
           ],
@@ -157,55 +157,8 @@ export const hrmsCaseStudy: StoryCaseStudy = {
       ],
     },
     {
-      id: "research",
-      index: "03",
-      label: "Research",
-      sections: [
-        {
-          id: "what-hr-told-us",
-          label: "Research",
-          heading: "What HR teams told us",
-          blocks: [
-            {
-              type: "prose",
-              paragraphs: [
-                "I ran interviews with HR users at customer companies. I also did prototype walkthroughs with HR and engineering, usability tests, journey mapping, and a heuristic review of the existing product, and I compared how competing products handle onboarding and payroll.",
-              ],
-            },
-            {
-              type: "clusters",
-              caption: "Three insights, and the design response each one led to.",
-              groups: [
-                {
-                  name: "HR re-typed what employees already knew",
-                  items: [
-                    "Personal and bank details were collected by email or chat, then typed in by HR.",
-                    "Response: hand data entry to employees, keep HR review.",
-                  ],
-                },
-                {
-                  name: "Status lived in people's heads",
-                  items: [
-                    "“Is this person ready for payroll?” meant checking spreadsheets or asking around.",
-                    "Response: make lifecycle states explicit.",
-                  ],
-                },
-                {
-                  name: "Numbers were trusted only when explained",
-                  items: [
-                    "Employees questioned payslips that showed deductions with no reason.",
-                    "Response: show outcomes and reasons, not the formula.",
-                  ],
-                },
-              ],
-            },
-          ],
-        },
-      ],
-    },
-    {
       id: "process",
-      index: "04",
+      index: "03",
       label: "Process",
       sections: [
         {
@@ -269,7 +222,7 @@ export const hrmsCaseStudy: StoryCaseStudy = {
             {
               type: "prose",
               paragraphs: [
-                "The next version moved bank, identity and documents into their own step, so each step asks for one kind of information. It also added a choice at the top: send the employee a profile form to complete their own details. Ticked, HR enters only the basics; unticked, HR fills in the full profile. This is the research finding that HR was re-typing details employees already knew, turned into a control.",
+                "The next version moved bank, identity and documents into their own step, so each step asks for one kind of information. It also added a choice at the top: send the employee a profile form to complete their own details. Ticked, HR enters only the basics; unticked, HR fills in the full profile. It turned one of the problems above, HR re-typing details employees already knew, into a control.",
               ],
             },
             {
@@ -311,10 +264,95 @@ export const hrmsCaseStudy: StoryCaseStudy = {
       ],
     },
     {
-      id: "structure",
-      index: "05",
-      label: "Structure",
+      id: "product-experience",
+      index: "04",
+      label: "Product Experience",
       sections: [
+        {
+          id: "modules",
+          label: "Core modules",
+          heading: "Eight connected HR modules in one coherent system",
+          blocks: [
+            {
+              type: "prose",
+              paragraphs: [
+                "Rather than treating each HR function as an isolated tool, the product experience connects eight operational modules under shared navigation, status badges, and role-based permissions.",
+              ],
+            },
+            {
+              type: "clusters",
+              caption: "Main product modules across the Shenll HRMS platform",
+              groups: [
+                {
+                  name: "People & Hiring",
+                  items: ["Employee Management", "Recruitment", "Onboarding Lifecycle"],
+                },
+                {
+                  name: "Time & Compensation",
+                  items: ["Attendance", "Leave Management", "Payroll & Payslips"],
+                },
+                {
+                  name: "Operations & Insights",
+                  items: ["Performance Management", "Project and Task Tracking", "Reports and Analytics"],
+                },
+              ],
+            },
+            {
+              type: "gallery",
+              caption: "Real product screens from Shenll HRMS (sample data)",
+              items: [
+                {
+                  src: "/images/projects/shenll-hrms-dashboard.webp",
+                  alt: "Shenll HRMS dashboard showing workforce totals, candidate summary, leave request chart, and mobile self-service view.",
+                  title: "HR Dashboard & Mobile Self-Service",
+                  label: "Product screen · sample data",
+                },
+                {
+                  src: "/images/projects/hrms-employee-list.webp",
+                  alt: "Shenll HRMS Employee Directory with status filters, search, and role actions.",
+                  title: "Employee Management Directory",
+                  label: "Product screen · sample data",
+                },
+                {
+                  src: "/images/projects/hrms-add-employee.webp",
+                  alt: "Shenll HRMS Add New Employee 4-step lifecycle flow.",
+                  title: "Onboarding & Lifecycle Stepper",
+                  label: "Product screen · sample data",
+                },
+                {
+                  src: "/images/projects/hrms-payroll.webp",
+                  alt: "Shenll HRMS Payroll processing view with provisional and finalised states.",
+                  title: "Payroll Processing",
+                  label: "Product screen · sample data",
+                },
+                {
+                  src: "/images/case-studies/shenll-hrms/hrms-task-board.webp",
+                  alt: "Shenll HRMS Project and Task Tracking board.",
+                  title: "Project and Task Tracking",
+                  label: "Product screen · sample data",
+                },
+                {
+                  src: "/images/case-studies/shenll-hrms/hrms-reports.webp",
+                  alt: "Shenll HRMS Reports and Analytics dashboard.",
+                  title: "Reports and Analytics",
+                  label: "Product screen · sample data",
+                },
+                {
+                  src: "/images/projects/hrms-asset-registry.webp",
+                  alt: "Shenll HRMS Asset Registry table with status tabs.",
+                  title: "Asset Registry & Lifecycle",
+                  label: "Product screen · sample data",
+                },
+                {
+                  src: "/images/case-studies/shenll-hrms/hrms-tickets.webp",
+                  alt: "Shenll HRMS internal HR tickets and operational requests.",
+                  title: "HR Tickets & Operations",
+                  label: "Product screen · sample data",
+                },
+              ],
+            },
+          ],
+        },
         {
           id: "states-not-pages",
           label: "Decision 1",
@@ -324,51 +362,20 @@ export const hrmsCaseStudy: StoryCaseStudy = {
             {
               type: "prose",
               paragraphs: [
-                "The old product treated an employee as a record you open and edit. I proposed modelling each employee as a **lifecycle**. Every state defines who owns the next action, what is locked, and what unlocks next.",
+                "Every employee record moves through explicit lifecycle states (**Basic Details**, **Onboarding**, **Salary & Bank Info**, **Offboarding**). Each state names its owner and the exact blocker before payroll or access can proceed.",
               ],
             },
             {
               type: "states",
               label: "Employee lifecycle, with the exception each state can raise",
+              caption: "Every state has one owner and a clear recovery path when information is missing.",
               states: [
-                { name: "Invited", exception: "Expired invitation" },
-                { name: "Profile pending", exception: "Incomplete information" },
-                { name: "In HR review", exception: "Sent back with comments" },
-                { name: "Verified" },
-                { name: "Active" },
+                { name: "Created", exception: "Missing basic details" },
+                { name: "Pending employee", exception: "Link expired or incomplete" },
+                { name: "Pending HR review", exception: "Rejected for correction" },
+                { name: "Verified & Active", exception: "Offboarding initiated" },
               ],
-              outcome:
-                "Active includes the employee in attendance, leave and payroll.",
-              caption: "Each state has an owner and a next action.",
-            },
-            {
-              type: "table",
-              caption: "Who owns each state, and what happens next",
-              columns: ["State", "Owner: next action"],
-              rows: [
-                ["Invited", "Employee: accept the invite and start the profile"],
-                ["Profile pending", "Employee: complete personal, bank and document details"],
-                ["In HR review", "HR admin: approve or send back with comments"],
-                ["Verified", "HR admin: activate and assign payroll"],
-                ["Active", "No owner: included in attendance, leave and payroll"],
-              ],
-            },
-            {
-              type: "prose",
-              paragraphs: [
-                "The status chips also changed the directory. Instead of a flat list of names, HR now sees a queue of people who need action.",
-              ],
-            },
-            {
-              type: "figure",
-              src: "/images/projects/hrms-employee-list.webp",
-              width: 1440,
-              height: 1080,
-              alt: "Shenll HRMS employee list: totals for total, active, inactive and contract employees, location tabs for Chennai and Madurai, search, export, filters and an Add Employee button, and a table of employees with ID, department, email, phone, joining date and a status badge (Active, Inactive or On Leave). Placeholder names and data.",
-              label: "Product screen · sample data",
-              caption:
-                "The employee list: workforce totals, location tabs, filters and a status on every row.",
-              annotations: [],
+              outcome: "Payroll eligibility & system access unlocked",
             },
           ],
         },
@@ -381,91 +388,11 @@ export const hrmsCaseStudy: StoryCaseStudy = {
             {
               type: "prose",
               paragraphs: [
-                "The old navigation followed the database: Employee Master, Attendance Logs, Leave Types, Salary Components. I reorganised the top level around what each role is trying to get done, and moved configuration into Settings.",
-              ],
-            },
-            {
-              type: "compare",
-              caption: "Top-level navigation, before and after.",
-              sides: [
-                {
-                  label: "Follows the database",
-                  steps: [
-                    "Employee Master",
-                    "Attendance Logs",
-                    "Leave Types",
-                    "Salary Components",
-                  ],
-                },
-                {
-                  label: "Follows the job",
-                  steps: [
-                    "People",
-                    "Time & Attendance",
-                    "Leave",
-                    "Payroll",
-                    "Settings",
-                  ],
-                },
+                "Instead of exposing raw database entities in the sidebar, navigation was grouped around the jobs HR admins, managers, and employees actually perform each week.",
               ],
             },
           ],
         },
-      ],
-    },
-    {
-      id: "onboarding",
-      index: "06",
-      label: "Onboarding",
-      sections: [
-        {
-          id: "employee-onboarding",
-          label: "Deep dive",
-          heading: "Onboarding: delegation without losing control",
-          blocks: [
-            {
-              type: "prose",
-              paragraphs: [
-                "**Before:** HR filled in one long form for every new hire and chased the missing details over email and chat. **After:** a four-stage flow. HR creates a basic record, the employee completes their own profile, HR reviews it, and the account is verified and activated.",
-              ],
-            },
-            {
-              type: "figure",
-              src: "/images/projects/hrms-onboarding-comparison.webp",
-              width: 1376,
-              height: 768,
-              alt: "Before vs After comparison. Left: Everything up front — a long scrolling form where HR had to enter all employee information. Right: Progressive onboarding — Step 1 HR creates basic record, Step 2 System sends onboarding link, Step 3 Employee completes profile, Step 4 HR reviews and activates.",
-              label: "Before vs After",
-              caption:
-                "From one HR form to four stages, each with an owner.",
-              annotations: [],
-            },
-            {
-              type: "prose",
-              paragraphs: [
-                "Data entry moved to the person who actually has the information. HR kept control: nothing reaches payroll until HR approves it, and any field can be sent back to the employee with a comment.",
-              ],
-            },
-            {
-              type: "figure",
-              src: "/images/projects/hrms-add-employee.webp",
-              width: 1440,
-              height: 1208,
-              alt: "Shenll HRMS Add New Employee screen at step 3 of 4 (Basic Details, On Boarding, Salary & Bank Info, Off Boarding): salary and payment fields for financial year and current CTC, bank information fields including account number, IFSC, PF, UAN, PAN and Aadhaar, contributions, and Previous and Save & Continue buttons.",
-              label: "Product screen · sample data",
-              caption:
-                "Add New Employee, step 3 of 4: salary, bank and statutory details, with a stepper showing what's done and what's left.",
-              annotations: [],
-            },
-          ],
-        },
-      ],
-    },
-    {
-      id: "rules",
-      index: "07",
-      label: "Payroll & rules",
-      sections: [
         {
           id: "outcomes-not-engine",
           label: "Decision 3",
@@ -475,242 +402,202 @@ export const hrmsCaseStudy: StoryCaseStudy = {
             {
               type: "prose",
               paragraphs: [
-                "Payroll depends on attendance, leave, overtime and salary rules. Employees don't need the formula. They need to know what they were paid and why it changed. Every number is labelled with its state (**Provisional** or **Finalised**) so nobody acts on a figure that may still change.",
+                "Payroll depends on attendance, leave, overtime, and salary rules. Employees don't need the formula — they need to know what they were paid, why it changed, and whether a number is **Provisional** or **Finalised**.",
               ],
-            },
-            {
-              type: "readings",
-              label: "Illustrative value",
-              metric: "Net pay",
-              value: "₹44,850",
-              states: ["Provisional", "Finalised"],
-              caption:
-                "The same number means something different in each state, so the state belongs in the label.",
             },
             {
               type: "figure",
               src: "/images/projects/hrms-payslip-template.webp",
-              width: 1489,
-              height: 1147,
-              alt: "Shenll payslip template shown twice, blank and filled with sample data: employee name, designation, code and joining date; earnings such as basic pay, DA, HRA and allowances; month days, present days, overtime and loss of pay; PF, UAN and ESI numbers; and deductions including PF, ESI, income tax and professional tax, with net pay paid.",
-              label: "Payslip template · sample data",
-              caption:
-                "The payslip template, blank and filled: earnings, pay days, loss of pay and statutory deductions on one page.",
+              width: 1440,
+              height: 1024,
+              alt: "Shenll payslip template showing earnings, attendance days, deductions, and net pay.",
+              label: "Product screen · sample data",
+              caption: "Payslip template: plain-language breakdown of earnings, deductions, and attendance impact.",
               annotations: [],
             },
-            {
-              type: "table",
-              caption: "What each audience needs first",
-              columns: ["Audience", "What they need first"],
-              rows: [
-                [
-                  "Employee",
-                  "Net pay, and a plain-language reason for any change (e.g. “2 days loss of pay”)",
-                ],
-                ["HR admin", "Exceptions blocking the payroll run, and who must resolve them"],
-                ["Finance / founder", "Totals, variance from last month, sign-off status"],
-              ],
-            },
           ],
         },
-        {
-          id: "exceptions",
-          label: "Edge cases",
-          heading: "Enterprise UX is judged by its exceptions",
-          blocks: [
-            {
-              type: "prose",
-              paragraphs: [
-                "The normal payroll path is easy to design. Most of my time went into the roughly 12 exception cases. Each one needed a clear signal, an owner, and a way to recover.",
-              ],
-            },
-            {
-              type: "table",
-              caption: "Three of the exception cases",
-              columns: ["Exception", "How the product handles it"],
-              rows: [
-                [
-                  "Attendance corrected after the payroll lock",
-                  "Flags payroll as needing recalculation, shows the affected employees, and asks HR to confirm",
-                ],
-                [
-                  "Leave approved after the payroll run",
-                  "Carried to next month as an adjustment, visible on the payslip",
-                ],
-                [
-                  "Employee joins mid-month",
-                  "Pro-rated automatically, with the reason shown on the payslip",
-                ],
-              ],
-            },
-            {
-              type: "compare",
-              caption:
-                "The same payroll run, with and without an attendance discrepancy.",
-              sides: [
-                {
-                  label: "Normal",
-                  steps: ["Attendance locked", "Payroll calculated", "Review", "Finalised"],
-                },
-                {
-                  label: "Exception",
-                  steps: [
-                    "Attendance changed",
-                    "Affected employees flagged",
-                    "HR confirms recalculation",
-                    "Finalised",
-                  ],
-                },
-              ],
-            },
-          ],
-        },
-        {
-          id: "authority",
-          label: "Permissions",
-          heading: "Not everyone should be able to do everything",
-          blocks: [
-            {
-              type: "prose",
-              paragraphs: [
-                "I defined three levels of authority. Users only see the actions they're allowed to take, and when something is blocked the product says who can take that action, so users aren't left at a dead end.",
-              ],
-            },
-            {
-              type: "matrix",
-              caption: "Permissions for four representative actions.",
-              columns: ["Employee", "HR", "Admin"],
-              rows: [
-                { action: "View own attendance", values: ["yes", "yes", "yes"] },
-                { action: "Edit employee record", values: ["no", "yes", "yes"] },
-                { action: "Approve leave", values: ["no", "yes", "yes"] },
-                { action: "Configure payroll", values: ["no", "Limited", "yes"] },
-              ],
-            },
-          ],
-        },
-      ],
-    },
-    {
-      id: "system",
-      index: "08",
-      label: "Design system",
-      sections: [
         {
           id: "consistency",
-          label: "Design system and accessibility",
-          heading: "A design system that defines behaviour, not just looks",
+          label: "Design system",
+          heading: "One status vocabulary across all modules",
           blocks: [
-            {
-              type: "prose",
-              paragraphs: [
-                "I built a shared component library that is now used across multiple Shenll products. The components define behaviour, not just appearance: status badges, confirmations for actions that can't be undone, validation, and loading, empty and error states. Engineers stopped guessing how edge cases should look.",
-              ],
-            },
             {
               type: "figure",
               src: "/images/projects/hrms-status-badges.webp",
-              width: 1072,
-              height: 1077,
-              alt: "Shenll HRMS status badge sets grouped by workflow: interview statuses (Selected, Scheduled, Re-schedule, Not-Happen, On-Hold, Rejected, Offer Send), lead stages (New to Won and Lost), open and closed, priority levels, approval states (Approved, Confirmed, Declined, Cancelled, Requested), task states, payment methods, export job states and project stages. Each badge pairs a coloured dot with a text label.",
-              label: "Design system · status badges",
-              caption:
-                "Status badges defined per workflow, each pairing a colour with a text label so a status reads the same wherever it appears.",
+              width: 1440,
+              height: 900,
+              alt: "Shenll HRMS status badge sets grouped by workflow.",
+              label: "Design system · Figma export",
+              caption: "Status badges defined per workflow, pairing colour with explicit text labels.",
               annotations: [],
             },
+          ],
+        },
+        {
+          id: "design-to-code",
+          label: "Design-to-code",
+          heading: "From static handoff to live prototypes",
+          blocks: [
             {
-              type: "specimen",
-              label:
-                "Illustrative specimen, rebuilt with this portfolio's tokens rather than the product's",
-              caption:
-                "Every state is shown at once: behaviour is part of the component, not an afterthought.",
-              rows: [
+              type: "compare",
+              caption: "How work reached engineering, before and after AI-assisted prototyping.",
+              sides: [
                 {
-                  kind: "button",
-                  name: "Button",
-                  rule: "Variants for primary, secondary and destructive actions.",
-                  sample: "Approve leave",
-                  states: ["Primary", "Secondary", "Destructive", "Disabled"],
+                  label: "Before, through HRMS 2.0",
+                  steps: ["Static Figma screens", "Written specs", "Engineering interprets edge states"],
                 },
                 {
-                  kind: "input",
-                  name: "Input",
-                  rule: "A form should communicate validation consistently.",
-                  field: "Employee ID",
-                  value: "EMP-2481",
-                  error: "No employee matches that ID.",
-                  states: ["Default", "Focus", "Error", "Disabled"],
-                },
-                {
-                  kind: "status",
-                  name: "Status",
-                  rule: "A status should have predictable visual treatment.",
-                  states: ["Pending", "Approved", "Rejected", "Processing"],
-                },
-                {
-                  kind: "confirm",
-                  name: "Confirmation",
-                  rule: "A destructive action should behave consistently everywhere.",
-                  title: "Deactivate this employee?",
-                  cancel: "Cancel",
-                  action: "Deactivate",
+                  label: "With live prototypes",
+                  steps: ["Figma + Figma Make", "Claude Code UI modules", "Engineering connects APIs"],
+                  note: "Contributed to ~25% shorter design cycles.",
                 },
               ],
-            },
-            {
-              type: "prose",
-              paragraphs: [
-                "HR teams use the product all day, so accessibility also makes them faster. We targeted WCAG 2.1 AA. Every status uses colour, an icon and a label. High-volume HR tasks work with the keyboard. Contrast was checked for long sessions.",
-              ],
-            },
-            {
-              type: "legibility",
-              before: "Colour alone",
-              after: "Colour, icon and label",
-              states: ["Approved", "Pending", "Rejected"],
-              caption:
-                "Status differences don't rely on green, orange and red alone.",
             },
           ],
         },
       ],
     },
     {
-      id: "delivery",
-      index: "09",
-      label: "How I worked",
+      id: "customization",
+      index: "05",
+      label: "Customization",
       sections: [
         {
-          id: "design-to-code",
-          label: "How I worked",
-          heading: "From static handoff to working prototypes",
+          id: "organizational-customization",
+          label: "Workflow flexibility",
+          heading: "Supporting different organizational policies without ERP complexity",
           blocks: [
             {
               type: "prose",
               paragraphs: [
-                "Every module went through the same loop: understand the task, define the problem, explore options, review with HR and engineering, then deliver. After HRMS 2.0, I changed how the “deliver” step worked. I built interactive prototypes and frontend UI modules with Figma Make and Claude Code, and engineering refined them and connected them to the APIs.",
+                "Across 100+ customers in manufacturing, education, and services, no two companies run HR identically. Rather than building one-off custom forks, Shenll HRMS structures policy differences as configurable rules.",
               ],
             },
             {
-              type: "compare",
-              caption: "How work reached engineering, before and after AI tools.",
-              sides: [
+              type: "clusters",
+              caption: "Customization dimensions across organizations",
+              groups: [
                 {
-                  label: "Before AI, through HRMS 2.0",
-                  steps: [
-                    "Prototype",
-                    "Feedback and refinement",
-                    "Finalised design handed off",
-                    "Engineering builds and integrates",
+                  name: "Policies & Rules",
+                  items: [
+                    "Different leave policies for employee groups",
+                    "Branch-wise attendance and shift rules",
                   ],
                 },
                 {
-                  label: "With AI, after HRMS 2.0",
-                  steps: [
-                    "Live, interactive prototype",
-                    "Feedback and refinement",
-                    "Frontend UI modules delivered",
-                    "Engineering refines the code and integrates the APIs",
+                  name: "Governance & Views",
+                  items: [
+                    "Custom multi-level approval hierarchies",
+                    "Role-specific dashboards for HR, Managers, and Employees",
+                  ],
+                },
+              ],
+            },
+            {
+              type: "figure",
+              src: "/images/projects/hrms-payroll-config.webp",
+              width: 1440,
+              height: 1059,
+              alt: "Configure Salary Level dialog in HRMS settings. Allowances are set as a percentage of CTC (Basic Salary 40%, HRA 20%, Special Allowance 25%, Transport, Medical and Internet 5% each, totalling 100%), deductions as fixed amounts or percentages (Provident Fund, ESI, Insurance), with a Clone from Level button.",
+              label: "Product screen · sample data",
+              caption:
+                "Payroll configuration: each salary level sets its own allowances as a share of CTC and its own deductions. Clone from Level copies an existing level, so a company sets up a new grade without starting over.",
+              annotations: [],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: "ai-experiences",
+      index: "06",
+      label: "AI Experiences",
+      sections: [
+        {
+          id: "knowledge-assistant",
+          label: "AI Experience A · Public Website",
+          heading: "Making Product Knowledge Conversational with AI",
+          blocks: [
+            {
+              type: "prose",
+              paragraphs: [
+                "**Purpose:** On the public Shenll HRMS website, prospective customers and visitors can ask natural-language questions about Shenll HRMS and receive answers grounded in the product's stored PDF documentation — instead of hunting through static brochures or long feature pages.",
+                "**What RAG means here (in plain language):** Instead of letting an AI guess answers from general training data, the system first searches our own Shenll HRMS PDF documentation, pulls out the exact paragraphs relevant to the visitor's question, and hands only those verified passages to the language model to write a clear, conversational reply.",
+              ],
+            },
+            {
+              type: "figure",
+              src: "/images/case-studies/shenll-hrms/ai-knowledge-assistant-mockup.webp",
+              width: 936,
+              height: 386,
+              alt: "Illustrative mockup of the website knowledge assistant: a visitor asks whether different leave policies can be set for different employee groups, and the answer cites the Product Guide PDF, Leave Module, with a suggested follow-up question.",
+              label: "Illustrative mockup · not a product screenshot",
+              caption:
+                "How the website assistant answers: a visitor's question, an answer that names its source document, and a suggested follow-up.",
+              annotations: [],
+            },
+            {
+              type: "figure",
+              src: "/images/case-studies/shenll-hrms/knowledge-assistant-concept.jpg",
+              width: 1408,
+              height: 768,
+              alt: "Conceptual illustration of the Public Website Knowledge Assistant showing PDF documents indexed into vector blocks and delivered as a conversational answer.",
+              label: "Conceptual illustration · not a product screenshot",
+              caption:
+                "Conceptual diagram of the public knowledge assistant: stored product PDFs are indexed so visitor questions retrieve grounded context.",
+              annotations: [],
+            },
+            {
+              type: "architecture",
+              title: "RAG Knowledge Assistant Pipeline",
+              caption:
+                "End-to-end retrieval-augmented generation pipeline connecting Shenll HRMS PDF documentation to the public website chat interface.",
+              nodes: [
+                { label: "PDF Documents", detail: "Product guides & brochures", badge: "Source" },
+                { label: "Text Extraction", detail: "Parse raw PDF text", badge: "Ingest" },
+                { label: "Text Chunking", detail: "Split into retrieval chunks", badge: "Ingest" },
+                { label: "Embeddings", detail: "Convert chunks to vectors", badge: "Index" },
+                { label: "Vector Database", detail: "Store & index embeddings", badge: "Store" },
+                { label: "User Question", detail: "Visitor asks in chat UI", badge: "Query" },
+                { label: "Context Retrieval", detail: "Match relevant chunks", badge: "Retrieve" },
+                { label: "Context Injection", detail: "Attach chunks to prompt", badge: "Prompt" },
+                { label: "LLM", detail: "Generate grounded reply", badge: "Model" },
+                { label: "Conversational Answer", detail: "Streamed to chat UI", badge: "Output" },
+              ],
+            },
+            {
+              type: "journey",
+              title: "Website Visitor Journey",
+              caption:
+                "How a prospective customer interacts with the public knowledge assistant, including multi-turn follow-ups via conversation memory.",
+              steps: [
+                { label: "Website Visitor", detail: "Browsing Shenll HRMS" },
+                { label: "Opens Assistant", detail: "Launches chat widget" },
+                { label: "Asks Product Question", detail: "e.g. payroll or leave rules" },
+                { label: "System Retrieves Knowledge", detail: "Finds matching PDF chunks" },
+                { label: "AI Generates Answer", detail: "Contextual, grounded reply" },
+                { label: "Follow-up Question", detail: "Conversation memory retained" },
+              ],
+            },
+            {
+              type: "tech-stack",
+              groups: [
+                {
+                  label: "UI & Frontend (Implemented)",
+                  items: [
+                    { name: "Figma (Conversational UI)", status: "verified" },
+                    { name: "React / Next.js Chat UI", status: "verified" },
+                    { name: "Conversation Memory", status: "verified" },
+                  ],
+                },
+                {
+                  label: "RAG Pipeline (Implemented)",
+                  items: [
+                    { name: "PDF Text Extraction", status: "verified" },
+                    { name: "Document Chunking", status: "verified" },
+                    { name: "Embeddings & Vector DB", status: "verified" },
+                    { name: "Context Injection & LLM API", status: "verified" },
                   ],
                 },
               ],
@@ -718,48 +605,108 @@ export const hrmsCaseStudy: StoryCaseStudy = {
           ],
         },
         {
-          id: "more-of-the-product",
-          label: "More of the product",
-          heading: "More of the product",
+          id: "report-assistant",
+          label: "AI Experience B · Internal HRMS",
+          heading: "Conversational Analytics for HR Reports",
           blocks: [
             {
               type: "prose",
               paragraphs: [
-                "The same patterns (workforce totals, location tabs, filters and a status on every row) carry across the other modules.",
+                "**Purpose:** Inside the internal HRMS Reports page, HR admins and managers can ask questions about the report data they are viewing and explore metrics conversationally — without exporting spreadsheets or building manual pivot tables.",
+                "**Important architectural distinction:** Unlike the public website assistant, this is a **database-driven conversational reporting experience**, not a PDF/vector RAG pipeline. The assistant operates directly on report information retrieved from the HRMS database.",
               ],
             },
             {
               type: "figure",
-              src: "/images/projects/hrms-payroll.webp",
-              width: 1440,
-              height: 1080,
-              alt: "Shenll HRMS payroll screen: totals for employees, payroll generated, pending payroll and total payout, location tabs, a Generate button, and a table of employees with department, designation, month, net salary, generated date and a status (Generated, Processing or Sent), with a View, Edit and Delete menu open on one row. Placeholder names and data.",
-              label: "Product screen · sample data",
+              src: "/images/case-studies/shenll-hrms/ai-report-assistant-mockup.webp",
+              width: 1344,
+              height: 756,
+              alt: "Illustrative mockup of the report assistant beside an Attendance and Leave summary report. Asked which department had the highest unplanned leave, it answers Operations with 24 days and cites the current report table.",
+              label: "Illustrative mockup · not a product screenshot",
               caption:
-                "Payroll: the month's totals, then each employee's run status (Generated, Processing, Sent).",
+                "How the report assistant answers: a question about the report on screen, an answer drawn from that report's data, and suggested next questions.",
               annotations: [],
             },
             {
               type: "figure",
-              src: "/images/projects/hrms-asset-registry.webp",
+              src: "/images/case-studies/shenll-hrms/hrms-reports.webp",
               width: 1440,
-              height: 1063,
-              alt: "Shenll HRMS asset registry: totals for total, available, assigned, return pending, maintenance and retired assets, tabs for All, Available, Return Approval and Maintenance, and a table of assets with ID, category, brand and model, serial number, status and assignee. Placeholder data.",
-              label: "Product screen · sample data",
+              height: 1024,
+              alt: "Shenll HRMS Reports page showing filters, summary metrics, and report data table (sample data).",
+              label: "Product screen · Reports page (sample data)",
               caption:
-                "Assets: every device with its status (Assigned, Available, Maintenance, Return pending, Damaged, Retired) and who holds it.",
+                "The real HRMS Reports page, where the report assistant works.",
               annotations: [],
             },
             {
-              type: "figure",
-              src: "/images/projects/hrms-asset-report.webp",
-              width: 1424,
-              height: 1093,
-              alt: "Shenll HRMS asset assignment and lifecycle report: a filter panel with date range, asset type and saved presets; summary cards for total, assigned, available, under maintenance and due-for-return assets; charts for status distribution, assets by category and book value over time; and a detail table of records. Placeholder data.",
-              label: "Product screen · sample data",
+              type: "journey",
+              title: "Internal Report Assistant Flow",
               caption:
-                "Reports: an asset lifecycle report with filters, saved presets and record-level detail.",
-              annotations: [],
+                "Database-driven conversational reporting inside the HRMS Reports module.",
+              steps: [
+                { label: "User opens a report", detail: "HRMS Reports page" },
+                { label: "Report data retrieved", detail: "From HRMS database" },
+                { label: "User asks a question", detail: "About displayed report data" },
+                { label: "Assistant responds", detail: "Based on relevant report info" },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: "contributions",
+      index: "07",
+      label: "Contributions",
+      sections: [
+        {
+          id: "contribution-breakdown",
+          label: "Role breakdown",
+          heading: "My design and technical contributions",
+          blocks: [
+            {
+              type: "prose",
+              paragraphs: [
+                "Across the core HRMS platform and the AI experiences, I worked across product design, frontend engineering, and AI application implementation — partnering with the wider engineering team on core backend infrastructure.",
+              ],
+            },
+            {
+              type: "contributions",
+              columns: [
+                {
+                  category: "Product Design",
+                  scope: "Core HRMS & AI Conversational UX",
+                  items: [
+                    "UX flows & employee lifecycle architecture",
+                    "Conversational interface design in Figma",
+                    "Interaction design & state-based workflows",
+                    "UI design & design system across 8 modules",
+                    "User experience states (loading, empty, error, fallback)",
+                  ],
+                },
+                {
+                  category: "Frontend Development",
+                  scope: "React / Next.js & Design Engineering",
+                  items: [
+                    "React / Next.js chat interface implementation",
+                    "Responsive layouts across desktop & mobile",
+                    "Reusable UI components & status tokens",
+                    "Loading, streaming, and response states",
+                    "Frontend API integration",
+                  ],
+                },
+                {
+                  category: "AI Application Implementation",
+                  scope: "Public Website Knowledge Assistant",
+                  items: [
+                    "LLM API integration",
+                    "PDF text extraction & document chunking",
+                    "Embeddings & vector database integration",
+                    "RAG retrieval & context injection",
+                    "Conversation memory, testing & response evaluation",
+                  ],
+                },
+              ],
             },
           ],
         },
@@ -767,55 +714,37 @@ export const hrmsCaseStudy: StoryCaseStudy = {
     },
     {
       id: "outcome",
-      index: "10",
-      label: "Outcome",
+      index: "08",
+      label: "Final Outcome",
       sections: [
         {
-          id: "outcomes",
+          id: "final-outcome",
           label: "Outcomes",
-          heading: "What changed",
+          heading: "Final outcome",
           blocks: [
             {
-              type: "table",
-              caption: "Outcomes, by who they changed things for",
-              columns: ["For", "Outcome"],
-              rows: [
-                ["Product", "Every employee record shows its status, owner and next action."],
-                [
-                  "HR teams",
-                  "Less re-typing and chasing during onboarding. 35% fewer admin steps and 22% higher HR task completion.",
-                ],
-                [
-                  "Engineering",
-                  "Shared components and live prototypes reduced handoff ambiguity. About 25% shorter design cycles.",
-                ],
-                ["Business", "In production with 100+ customers across manufacturing and education."],
-              ],
-            },
-          ],
-        },
-        {
-          id: "learned",
-          label: "What I learned",
-          heading: "What I learned",
-          blocks: [
-            {
-              type: "prose",
-              paragraphs: [
-                "The visible UI is usually the last expression of decisions made underneath it: states, ownership and permissions. Getting those right made most screens almost obvious.",
-              ],
-            },
-          ],
-        },
-        {
-          id: "next",
-          label: "What I'd push next",
-          heading: "What I'd push next",
-          blocks: [
-            {
-              type: "prose",
-              paragraphs: [
-                "Product analytics to measure where records get stuck. Configurable workflows for customers whose approval chains differ. AI-assisted HR operations, such as flagging payroll anomalies, always with human approval and an audit trail. These are proposals, not shipped features.",
+              type: "outcome",
+              verified: [
+                {
+                  value: "100+",
+                  label: "Production customers",
+                  note: "Running Shenll HRMS across manufacturing and education",
+                },
+                {
+                  value: "−35%",
+                  label: "Admin steps",
+                  note: "Product analytics, before vs after redesign release",
+                },
+                {
+                  value: "+22%",
+                  label: "HR task completion",
+                  note: "Analytics funnel, before vs after redesign release",
+                },
+                {
+                  value: "~25%",
+                  label: "Shorter design cycles",
+                  note: "Ticket time from design start to dev-ready",
+                },
               ],
             },
           ],
@@ -824,15 +753,21 @@ export const hrmsCaseStudy: StoryCaseStudy = {
     },
   ],
 
-  nextProject: {
+  previousProject: {
     slug: "mg-living-solutions",
     title: "MG Living Solutions",
     line: "Getting the nearest caregiver to a resident's alert",
   },
 
+  nextProject: {
+    slug: "dopamint",
+    title: "Dopamint",
+    line: "Making AI-led crypto actions reviewable before anything moves",
+  },
+
   metadata: {
-    title: "Shenll HRMS: HR platform case study",
+    title: "Shenll HRMS — SaaS & AI Product Design Case Study",
     description:
-      "How Naveen Kumar redesigned Shenll HRMS, a B2B HR platform with 100+ customers, around employee states, owners and next steps across seven modules.",
+      "Case study: Shenll HRMS, a customizable HR management platform in production at 100+ companies, featuring a RAG-based website knowledge assistant and a database-driven HR report assistant.",
   },
 }

@@ -80,7 +80,7 @@ export const profile = {
       name: "AI & RAG product experiences",
       detail:
         "Conversational AI interfaces, RAG-based knowledge assistants, and database-driven report assistants with clear trust boundaries.",
-      evidence: { label: "Shenll HRMS", href: "/work/shenll-hrms" },
+      evidence: { label: "Shenll HRMS", href: "/work/shenll-hrms#ai-experiences" },
     },
     {
       name: "Design systems & React UI",
@@ -120,7 +120,7 @@ export const profile = {
       answer:
         "Both. I design conversational UX, trust boundaries, and state flows in Figma, and implement React/Next.js chat interfaces, LLM API integrations, and RAG pipelines (PDF extraction, chunking, embeddings, vector retrieval, and context injection).",
       evidence: [
-        { label: "Shenll HRMS", href: "/work/shenll-hrms" },
+        { label: "Shenll HRMS: AI experiences", href: "/work/shenll-hrms#ai-experiences" },
         { label: "Dopamint: separating answers from actions", href: "/work/dopamint#answers-actions" },
       ],
     },
