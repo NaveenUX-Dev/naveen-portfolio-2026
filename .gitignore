@@ -11,3 +11,12 @@ next-env.d.ts
 firebase-debug.log
 dev.log
 .claude/settings.local.json
+
+# Local work kept off the public repo
+/film/
+/teardown/
+/research_notes/
+/reports/
+/docs/portfolio-audit-2026-12-07.md
+/.claude/
+/.impeccable/
