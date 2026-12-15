@@ -6,9 +6,9 @@ import { pageMetadata } from "@/lib/page-metadata"
 const PDF = "/Naveen_Kumar_Product_Designer_Resume.pdf"
 
 export const metadata = pageMetadata({
-  title: "Résumé",
+  title: "Resume",
   description:
-    "Résumé of Naveen Kumar, AI Product Designer & Design Engineer in Chennai, India: experience, key projects, skills and education. View it here or download the PDF.",
+    "Resume of Naveen Kumar, AI Product Designer & Design Engineer in Chennai, India: experience, key projects, skills and education. View it here or download the PDF.",
   path: "/resume/",
   type: "profile",
   image: "resume.png",
@@ -25,7 +25,7 @@ export default function Page() {
   return (
     <ContentContainer className="flex flex-col gap-6 py-10 sm:py-14">
       <header className="flex flex-col gap-4">
-        <h1 className="text-4xl leading-display xs:text-5xl lg:text-6xl">Résumé</h1>
+        <h1 className="text-4xl leading-display xs:text-5xl lg:text-6xl">Resume</h1>
         <p className="max-w-[46ch] text-pretty text-base leading-relaxed text-text-secondary sm:text-lg">
           {profile.name}, {profile.role}. Two pages: experience, key projects, skills and education.
         </p>
@@ -43,7 +43,7 @@ export default function Page() {
 
       {/* Phones rarely show PDFs inline, so they get the buttons above and this note instead. */}
       <p className="rounded-2xl border border-border-subtle bg-surface-elevated p-3 text-sm leading-relaxed text-text-secondary md:hidden">
-        On a phone, the résumé reads best as a PDF. Use <strong className="font-medium text-text-primary">Open in new tab</strong> to
+        On a phone, the resume reads best as a PDF. Use <strong className="font-medium text-text-primary">Open in new tab</strong> to
         view it, or <strong className="font-medium text-text-primary">Download PDF</strong> to keep a copy.
       </p>
 
@@ -51,13 +51,13 @@ export default function Page() {
         <object
           data={`${PDF}#view=FitH`}
           type="application/pdf"
-          aria-label={`Résumé of ${profile.name} (PDF)`}
+          aria-label={`Resume of ${profile.name} (PDF)`}
           className="block h-[85dvh] min-h-[720px] w-full"
         >
           <div className="flex flex-col items-start gap-2 p-4 text-text-secondary">
             <p>This browser can’t show the PDF here.</p>
             <a href={PDF} className={secondary}>
-              Open the résumé (PDF)
+              Open the resume (PDF)
             </a>
           </div>
         </object>

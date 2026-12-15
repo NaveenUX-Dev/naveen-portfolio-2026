@@ -1,12 +1,12 @@
 /**
- * Verified professional facts. Source: Naveen's résumé, the Google Doc linked
+ * Verified professional facts. Source: Naveen's resume, the Google Doc linked
  * from the site navigation ("Naveen Kumar Product Designer .docx", read
  * 2026-10-08), plus the case studies in this folder.
  *
  * Deliberately NOT published, pending Naveen's confirmation (see
  * docs/deployment.md → Missing facts): phone number,
  * availability, notice period and work-arrangement preferences, and the
- * résumé's "AI-powered employee experiences" for HRMS, which the HRMS case
+ * resume's "AI-powered employee experiences" for HRMS, which the HRMS case
  * study presents only as a proposal.
  */
 export const profile = {

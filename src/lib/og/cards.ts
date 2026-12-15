@@ -32,11 +32,11 @@ export function ogCards(): Record<string, OgCardSpec> {
       alt: `About ${profile.name}, ${profile.role} based in ${profile.location.city}, ${profile.location.country}`,
     },
     "resume.png": {
-      kicker: "Résumé",
+      kicker: "Resume",
       title: `${profile.name}, ${profile.role}`,
       subtitle: "Enterprise SaaS, AI-powered products and design systems. Two pages, PDF.",
-      footer: "Résumé · Experience · Projects · Skills",
-      alt: `Résumé of ${profile.name}, ${profile.role}`,
+      footer: "Resume · Experience · Projects · Skills",
+      alt: `Resume of ${profile.name}, ${profile.role}`,
     },
   }
 
