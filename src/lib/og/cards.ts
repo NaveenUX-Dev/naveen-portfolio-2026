@@ -31,6 +31,13 @@ export function ogCards(): Record<string, OgCardSpec> {
       footer: "Experience · Specialisms · Contact",
       alt: `About ${profile.name}, ${profile.role} based in ${profile.location.city}, ${profile.location.country}`,
     },
+    "resume.png": {
+      kicker: "Résumé",
+      title: `${profile.name}, ${profile.role}`,
+      subtitle: "Enterprise SaaS, AI-powered products and design systems. Two pages, PDF.",
+      footer: "Résumé · Experience · Projects · Skills",
+      alt: `Résumé of ${profile.name}, ${profile.role}`,
+    },
   }
 
   for (const study of Object.values(caseStudies)) {

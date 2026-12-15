@@ -3,10 +3,6 @@ import type { NavItem } from "@/types/global"
 export const mainNavigation: NavItem[] = [
   { label: "Work", href: "/#work" },
   { label: "About", href: "/about" },
-  {
-    label: "Resume",
-    href: "https://docs.google.com/document/d/1HdkTjvqhItL_8jukdFrL5I_nIWl_hGUX/edit",
-    external: true,
-  },
+  { label: "Resume", href: "/resume" },
   { label: "Contact", href: "/#contact" },
 ]

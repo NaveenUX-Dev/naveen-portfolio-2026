@@ -17,7 +17,9 @@ function useActiveHref(pathname: string) {
     ? "/#work"
     : pathname.startsWith("/about")
       ? "/about"
-      : "/"
+      : pathname.startsWith("/resume")
+        ? "/resume"
+        : "/"
   const [active, setActive] = useState(base)
 
   useEffect(() => {
