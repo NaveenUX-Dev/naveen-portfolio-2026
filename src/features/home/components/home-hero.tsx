@@ -10,9 +10,9 @@ export function HomeHero() {
   return (
     <section aria-labelledby="home-title" className="container-page flex flex-col gap-3 pt-4 sm:pt-6">
       <div className="flex flex-col text-xs font-medium uppercase leading-relaxed tracking-wider text-text-secondary sm:text-sm">
-        <p>Messy workflows. Clear states. Shipped in code.</p>
+        <p>Product Strategy · UX Architecture · Conversational AI · React &amp; Next.js</p>
         <p>
-          I&apos;m <span className="text-text-primary">{siteConfig.name}</span>, Product Designer &amp; Builder
+          I&apos;m <span className="text-text-primary">{siteConfig.name}</span>, {siteConfig.role}
         </p>
         <p>Chennai, India · Scroll for the work ↓</p>
       </div>
@@ -28,7 +28,7 @@ export function HomeHero() {
               className="-ml-[0.06em] block text-[clamp(4.5rem,15vw,12rem)] font-bold uppercase leading-[0.84] tracking-[-0.045em]"
             >
               Naveen <span className="font-normal">✱</span>{" "}
-              <span className="text-text-muted">Product Designer</span>
+              <span className="text-text-muted">AI Product Designer</span>
             </span>
           </ScrollMarquee>
         </h1>

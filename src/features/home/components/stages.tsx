@@ -404,8 +404,8 @@ CareSearch.describe = [
 ]
 
 export const stages: Record<string, Stage> = {
-  hrms: Hrms,
-  mgliving: MgLiving,
+  "shenll-hrms": Hrms,
+  "mg-living-solutions": MgLiving,
   dopamint: Dopamint,
   megathil: Megathil,
   "care-search": CareSearch,

@@ -4,17 +4,17 @@ import type { SocialLink } from "@/types/global"
 export const siteConfig = {
   name: "Naveen Kumar",
   shortName: "Naveen",
-  role: "Product Designer",
+  role: "AI Product Designer & Design Engineer",
   email: "snaveenkumar.design@gmail.com",
 
   /** The home hero: one value line, then what kind of problems and how. */
-  headline: "I turn messy workflows into clear products.",
+  headline: "Designing AI-powered products and building them in code.",
   intro:
-    "My favourite problems sit between the screens: payroll that waits on attendance, an alert that has to reach the nearest caregiver, an AI that must ask before it acts. If it has more states than screens, I want to work on it. I design it, then build the UI in code.",
+    "I'm an AI Product Designer & Design Engineer combining product strategy, UX architecture, conversational AI interfaces, LLM API integration, and RAG-based knowledge assistants with React and Next.js frontend implementation.",
 
   /** Shown in metadata; the plain-language version of the above. */
   summary:
-    "Product designer who designs and builds enterprise SaaS and AI products. Led Shenll HRMS end to end, now in production at 100+ companies.",
+    "AI Product Designer & Design Engineer specializing in enterprise SaaS, conversational AI interfaces, RAG-based knowledge assistants, design systems, and React/Next.js frontend implementation.",
 
   contactPrompt: "Always up for a conversation.",
 } as const

@@ -20,7 +20,7 @@ import type { StoryCaseStudy } from "@/types/story-case-study"
  * because it carries contact details that look real.
  */
 export const hrmsCaseStudy: StoryCaseStudy = {
-  slug: "hrms",
+  slug: "shenll-hrms",
   eyebrow: "Shenll HRMS",
   title: "Designing an HR platform around workflows, not screens",
   subtitle: "An HR and payroll platform for HR admins, managers and employees.",
@@ -825,7 +825,7 @@ export const hrmsCaseStudy: StoryCaseStudy = {
   ],
 
   nextProject: {
-    slug: "mgliving",
+    slug: "mg-living-solutions",
     title: "MG Living Solutions",
     line: "Getting the nearest caregiver to a resident's alert",
   },

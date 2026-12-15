@@ -1180,10 +1180,16 @@ export const dopamintCaseStudy: StoryCaseStudy = {
     body: "The broader product discussions also covered referrals, XP, daily rewards, and additional gamification features. I kept the main story focused on AI product design and financial actions so the most consequential product decisions remain clear. Those supporting features can be presented separately when their implementation and outcomes are ready to demonstrate.",
   },
 
+  previousProject: {
+    slug: "shenll-hrms",
+    title: "Shenll HRMS",
+    line: "Building a customizable HR platform & AI knowledge experiences",
+  },
+
   nextProject: {
-    slug: "megathil",
-    title: "Megathil",
-    line: "Connecting learning, practice and feedback into career readiness",
+    slug: "care-search",
+    title: "Care Search",
+    line: "Healthcare search that can find, answer and act",
   },
 
   metadata: {

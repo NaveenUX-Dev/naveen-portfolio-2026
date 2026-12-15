@@ -11,24 +11,25 @@
  */
 export const profile = {
   name: "Naveen Kumar",
-  role: "Product Designer",
+  role: "AI Product Designer & Design Engineer",
   location: { city: "Chennai", country: "India", countryCode: "IN" },
 
   summary: [
-    "I'm a Product Designer with 4+ years of experience designing enterprise SaaS, AI-powered products and B2B platforms, from discovery to launch.",
-    "My work covers UX research, workflow design, information architecture, interaction design and design systems. I partner with founders, product managers and engineers to turn complex business problems into products people can understand.",
+    "I'm an AI Product Designer & Design Engineer with 4+ years of experience designing and building enterprise SaaS, conversational AI interfaces, and B2B platforms.",
+    "My work combines product strategy, UX research, UX architecture, interaction design, LLM API integration, RAG-based knowledge assistants, design systems, and React/Next.js frontend implementation.",
   ],
 
   /** Shown as capability tags and as structured-data `knowsAbout`. */
   skills: [
-    "Product design",
-    "UX research",
-    "Information architecture",
-    "Interaction design",
-    "Design systems",
-    "Enterprise SaaS",
-    "Accessibility",
-    "AI interaction design",
+    "Product strategy & UX research",
+    "UX architecture & interaction design",
+    "AI-powered product experiences",
+    "Conversational AI interfaces",
+    "LLM API integration",
+    "RAG-based knowledge assistants",
+    "React & Next.js frontend",
+    "Design systems & reusable components",
+    "AI-assisted product development",
   ],
 
   employer: {
@@ -76,27 +77,27 @@ export const profile = {
   /** Each specialism points at the case-study section that evidences it. */
   specialisms: [
     {
-      name: "Enterprise SaaS workflows",
+      name: "AI & RAG product experiences",
       detail:
-        "Designing around system states, dependencies and exceptions rather than individual screens.",
-      evidence: { label: "Shenll HRMS", href: "/work/hrms#states-not-pages" },
+        "Conversational AI interfaces, RAG-based knowledge assistants, and database-driven report assistants with clear trust boundaries.",
+      evidence: { label: "Shenll HRMS", href: "/work/shenll-hrms" },
     },
     {
-      name: "Design systems",
+      name: "Design systems & React UI",
       detail:
-        "Reusable patterns that encode product behaviour and reduce repeated design-development decisions.",
-      evidence: { label: "Shenll HRMS", href: "/work/hrms#consistency" },
+        "Reusable Figma and React/Next.js component patterns that encode product states and reduce repeated design-development decisions.",
+      evidence: { label: "Shenll HRMS", href: "/work/shenll-hrms#consistency" },
     },
     {
-      name: "AI interaction design",
+      name: "AI interaction & consent",
       detail:
         "Separating what an AI suggests from what the user authorises, and designing recovery when a task cannot continue.",
       evidence: { label: "Dopamint", href: "/work/dopamint#answers-actions" },
     },
     {
-      name: "Multi-surface products",
+      name: "Multi-surface UX architecture",
       detail:
-        "One product language across a mobile app, website, admin panel and LMS, delivered with a wider team.",
+        "One product language across mobile, web, admin panels, and search workflows, delivered from concept to production.",
       evidence: { label: "Megathil", href: "/work/megathil#contribution" },
     },
   ],
@@ -105,29 +106,30 @@ export const profile = {
     {
       question: "What kind of products do you design?",
       answer:
-        "Enterprise SaaS, AI-powered products, B2B platforms and mobile apps. My most detailed case studies are an HR and payroll platform, a staff app for senior-living emergency alerts, an AI-assisted crypto product in development, and an AI career platform.",
+        "Enterprise SaaS, AI-powered products, conversational interfaces, and mobile apps. My flagship case study is Shenll HRMS (including its AI knowledge and report assistants), alongside Dopamint, Care Search, Megathil, and MG Living Solutions.",
       evidence: [
-        { label: "Shenll HRMS", href: "/work/hrms" },
-        { label: "MG Living Solutions", href: "/work/mgliving" },
+        { label: "Shenll HRMS", href: "/work/shenll-hrms" },
         { label: "Dopamint", href: "/work/dopamint" },
+        { label: "Care Search", href: "/work/care-search" },
         { label: "Megathil", href: "/work/megathil" },
+        { label: "MG Living Solutions", href: "/work/mg-living-solutions" },
       ],
     },
     {
-      question: "Do you design AI features, or use AI tools?",
+      question: "Do you design AI features, or build them in code?",
       answer:
-        "Both, and they are different skills. I design how AI features behave for users, such as review and confirmation before an AI-initiated action. Separately, I use AI tools like Claude Code in my own prototyping workflow.",
+        "Both. I design conversational UX, trust boundaries, and state flows in Figma, and implement React/Next.js chat interfaces, LLM API integrations, and RAG pipelines (PDF extraction, chunking, embeddings, vector retrieval, and context injection).",
       evidence: [
+        { label: "Shenll HRMS", href: "/work/shenll-hrms" },
         { label: "Dopamint: separating answers from actions", href: "/work/dopamint#answers-actions" },
-        { label: "Dopamint: implementation workflow", href: "/work/dopamint#implementation" },
       ],
     },
     {
       question: "How do you work with engineering?",
       answer:
-        "Through the build, not just at handoff: discussing interaction behaviour, validation, permissions, loading and failure states, and trade-offs when the ideal UX costs more to implement.",
+        "Through the build, not just at handoff: delivering live prototypes and React/Next.js UI modules, defining validation, permissions, loading and failure states, and partnering on API integration.",
       evidence: [
-        { label: "Shenll HRMS: from static handoff to working prototypes", href: "/work/hrms#design-to-code" },
+        { label: "Shenll HRMS: from static handoff to working prototypes", href: "/work/shenll-hrms#design-to-code" },
         { label: "Dopamint: connecting design to implementation", href: "/work/dopamint#implementation" },
       ],
     },

@@ -11,34 +11,45 @@ interface PageProps {
   params: Promise<{ slug: string }>
 }
 
+const slugAliases: Record<string, string> = {
+  hrms: "shenll-hrms",
+  mgliving: "mg-living-solutions",
+}
+
+function resolveSlug(slug: string) {
+  return slugAliases[slug] ?? slug
+}
+
 export function generateStaticParams() {
-  return Object.keys(caseStudies).map((slug) => ({ slug }))
+  return [...Object.keys(caseStudies), ...Object.keys(slugAliases)].map((slug) => ({ slug }))
 }
 
 export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const { slug } = await params
-  const study = caseStudies[slug]
+  const canonicalSlug = resolveSlug(slug)
+  const study = caseStudies[canonicalSlug]
 
   if (!study) return {}
 
   return pageMetadata({
     title: study.metadata.title,
     description: study.metadata.description,
-    path: `/work/${slug}/`,
+    path: `/work/${canonicalSlug}/`,
     type: "article",
-    image: `work-${slug}.png`,
+    image: `work-${canonicalSlug}.png`,
   })
 }
 
 export default async function WorkCaseStudyPage({ params }: PageProps) {
   const { slug } = await params
-  const study = caseStudies[slug]
+  const canonicalSlug = resolveSlug(slug)
+  const study = caseStudies[canonicalSlug]
 
   if (!study) notFound()
 
-  const cover = projects.find((project) => project.slug === slug)?.coverImage
+  const cover = projects.find((project) => project.slug === canonicalSlug)?.coverImage
 
   return (
     <>

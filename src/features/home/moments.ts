@@ -1,10 +1,10 @@
 /** The states each product's key moment moves through, in order. */
 export const moments: Record<string, { states: string[]; caption: string }> = {
-  hrms: {
+  "shenll-hrms": {
     states: ["Attendance pending", "Verified", "Ready to run", "Payroll run"],
     caption: "Payroll waits on attendance, and says so.",
   },
-  mgliving: {
+  "mg-living-solutions": {
     states: ["Button pressed", "Nearest alerted", "On my way", "Resolved"],
     caption: "An alert reaches the nearest caregiver, who takes it in one tap.",
   },

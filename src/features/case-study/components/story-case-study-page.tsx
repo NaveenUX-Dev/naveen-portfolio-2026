@@ -1,7 +1,12 @@
-import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { ContentContainer } from "@/components/common/content-container"
 import { hasCaseStudy } from "@/content/case-studies"
+import {
+  CaseStudyHero,
+  CaseStudyLayout,
+  NextProjectNavigation,
+  ProjectOverview,
+} from "@/features/case-study/components/case-study-primitives"
 import { Callout, Chapter } from "@/features/case-study/components/chapter"
 import {
   ChapterNav,
@@ -9,7 +14,6 @@ import {
   type ChapterLink,
 } from "@/features/case-study/components/chapter-nav"
 import { StoryBlockView } from "@/features/case-study/components/story-block"
-import { cn } from "@/lib/utils"
 import type { StoryCaseStudy, StorySection } from "@/types/story-case-study"
 
 /**
@@ -23,6 +27,7 @@ export function StoryCaseStudyPage({ study }: { study: StoryCaseStudy }) {
     index,
     label,
   }))
+  const showPrev = study.previousProject ? hasCaseStudy(study.previousProject.slug) : false
   const showNext = hasCaseStudy(study.nextProject.slug)
   const decisionIds = study.groups
     .flatMap((group) => group.sections)
@@ -34,69 +39,51 @@ export function StoryCaseStudyPage({ study }: { study: StoryCaseStudy }) {
       <ChapterProgress chapters={chapters} />
 
       <ContentContainer className="py-8 sm:py-12">
-        <div className="grid grid-cols-1 gap-8 xl:grid-cols-[10rem_minmax(0,1fr)] xl:gap-12">
-          <ChapterNav chapters={chapters} />
+        <CaseStudyLayout
+          title={study.eyebrow.split(" · ")[0]}
+          sidebar={<ChapterNav chapters={chapters} />}
+        >
+          {study.groups.map((group, groupIndex) => (
+            <div
+              key={group.id}
+              id={group.id}
+              className="flex scroll-mt-12 flex-col gap-10 sm:gap-14"
+            >
+              {groupIndex === 0 ? <StoryHero study={study} /> : null}
 
-          <article className="flex min-w-0 flex-col gap-10 sm:gap-14">
-            {study.groups.map((group, groupIndex) => (
-              <div
-                key={group.id}
-                id={group.id}
-                className="flex scroll-mt-12 flex-col gap-10 sm:gap-14"
-              >
-                {groupIndex === 0 ? <StoryHero study={study} /> : null}
-
-                {group.sections.map((section) =>
-                  section.variant === "decision" ? (
-                    <DecisionFrame
-                      key={section.id}
-                      section={section}
-                      number={decisionIds.indexOf(section.id) + 1}
-                    />
-                  ) : (
-                    <StorySectionView key={section.id} section={section} />
-                  ),
-                )}
-              </div>
-            ))}
-
-            {study.closingNote ? (
-              <aside
-                aria-labelledby="closing-note"
-                className="flex max-w-[52ch] flex-col gap-2 rounded-lg border border-border-subtle bg-surface p-3 sm:p-4"
-              >
-                <h2 id="closing-note" className="text-xl leading-snug">
-                  {study.closingNote.heading}
-                </h2>
-                <p className="text-sm leading-relaxed text-text-secondary">
-                  {study.closingNote.body}
-                </p>
-              </aside>
-            ) : null}
-
-            {showNext ? (
-              <Link
-                href={`/work/${study.nextProject.slug}`}
-                className="group flex flex-col gap-1 border-t border-border-subtle pt-5 focus-ring"
-              >
-                <span className="text-sm text-text-muted">
-                  Next case study
-                </span>
-                <span className="flex items-center gap-2 font-display text-2xl leading-snug sm:text-3xl">
-                  {study.nextProject.title}
-                  <ArrowRight
-                    aria-hidden
-                    className="size-3 transition-standard group-hover:translate-x-1"
-                    strokeWidth={1.5}
+              {group.sections.map((section) =>
+                section.variant === "decision" ? (
+                  <DecisionFrame
+                    key={section.id}
+                    section={section}
+                    number={decisionIds.indexOf(section.id) + 1}
                   />
-                </span>
-                <span className="text-sm text-text-secondary">
-                  {study.nextProject.line}
-                </span>
-              </Link>
-            ) : null}
-          </article>
-        </div>
+                ) : (
+                  <StorySectionView key={section.id} section={section} />
+                ),
+              )}
+            </div>
+          ))}
+
+          {study.closingNote ? (
+            <aside
+              aria-labelledby="closing-note"
+              className="flex max-w-[52ch] flex-col gap-2 rounded-lg border border-border-subtle bg-surface p-3 sm:p-4"
+            >
+              <h2 id="closing-note" className="text-xl leading-snug">
+                {study.closingNote.heading}
+              </h2>
+              <p className="text-sm leading-relaxed text-text-secondary">
+                {study.closingNote.body}
+              </p>
+            </aside>
+          ) : null}
+
+          <NextProjectNavigation
+            previous={showPrev ? study.previousProject : undefined}
+            next={showNext ? study.nextProject : undefined}
+          />
+        </CaseStudyLayout>
       </ContentContainer>
     </>
   )
@@ -152,22 +139,15 @@ function DecisionFrame({
 function StoryHero({ study }: { study: StoryCaseStudy }) {
   return (
     <header className="flex flex-col gap-5 sm:gap-6">
-      <div className="flex flex-col gap-1">
-        <h1 className="max-w-[20ch] text-balance text-2xl leading-title xs:text-3xl sm:text-5xl lg:text-6xl">
-          {study.title}
-        </h1>
-        <p className="text-base text-text-secondary">{study.eyebrow}</p>
-      </div>
-
-      <p className="max-w-[52ch] font-display text-lg leading-snug text-text-primary sm:text-2xl">
-        {study.subtitle}
-      </p>
-
-      <div className="flex max-w-[52ch] flex-col gap-3 text-base leading-relaxed text-text-secondary sm:text-lg">
-        {study.intro.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
-        ))}
-      </div>
+      <CaseStudyHero
+        eyebrow={study.eyebrow}
+        title={study.title}
+        subtitle={study.subtitle}
+        intro={study.intro}
+        coverImage={study.cover?.src}
+        coverAlt={study.cover?.alt}
+        coverLabel={study.cover?.label}
+      />
 
       {study.question ? (
         <Callout>
@@ -178,25 +158,7 @@ function StoryHero({ study }: { study: StoryCaseStudy }) {
         </Callout>
       ) : null}
 
-      <dl
-        aria-label="At a glance"
-        className="grid grid-cols-1 gap-x-6 gap-y-3 border-t border-border-subtle pt-4 sm:grid-cols-2 lg:grid-cols-3"
-      >
-        {study.facts.map((fact) => (
-          <div
-            key={fact.label}
-            className={cn(
-              "flex flex-col gap-0.5",
-              fact.wide && "max-w-[48ch] sm:col-span-2 lg:col-span-3",
-            )}
-          >
-            <dt className="text-sm text-text-muted">
-              {fact.label}
-            </dt>
-            <dd className="text-sm leading-relaxed text-text-primary">{fact.value}</dd>
-          </div>
-        ))}
-      </dl>
+      <ProjectOverview facts={study.facts} />
 
       {/* The one-minute scan path: each decision jumps to its section. */}
       <section aria-labelledby="key-decisions" className="flex flex-col gap-2">

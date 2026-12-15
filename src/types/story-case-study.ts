@@ -17,7 +17,9 @@ export interface StoryCaseStudy {
   /** Rail entries. Each group wraps one or more sections. */
   groups: StoryGroup[]
   closingNote?: { heading: string; body: string }
+  previousProject?: { slug: string; title: string; line: string }
   nextProject: { slug: string; title: string; line: string }
+  cover?: { src: string; alt: string; label?: string }
   metadata: { title: string; description: string }
 }
 
@@ -73,6 +75,55 @@ export type StoryBlock =
   | StorySpecimen
   | StoryLegibility
   | StoryStrata
+  | StoryArchitecture
+  | StoryJourney
+  | StoryContributions
+  | StoryTechStack
+  | StoryChallenges
+  | StoryGallery
+  | StoryOutcome
+
+export interface StoryArchitecture {
+  type: "architecture"
+  title: string
+  caption: string
+  nodes: { label: string; detail?: string; badge?: string }[]
+  note?: string
+}
+
+export interface StoryJourney {
+  type: "journey"
+  title: string
+  caption: string
+  steps: { label: string; detail?: string }[]
+}
+
+export interface StoryContributions {
+  type: "contributions"
+  columns: { category: string; scope: string; items: string[] }[]
+}
+
+export interface StoryTechStack {
+  type: "tech-stack"
+  groups: { label: string; items: { name: string; status?: "verified" | "placeholder" }[] }[]
+}
+
+export interface StoryChallenges {
+  type: "challenges"
+  items: { title: string; summary: string; placeholder?: boolean }[]
+}
+
+export interface StoryGallery {
+  type: "gallery"
+  caption?: string
+  items: { src: string; alt: string; title: string; label?: string }[]
+}
+
+export interface StoryOutcome {
+  type: "outcome"
+  verified: { value: string; label: string; note: string }[]
+  placeholders?: { label: string; prompt: string }[]
+}
 
 export interface StoryFigure {
   type: "figure"

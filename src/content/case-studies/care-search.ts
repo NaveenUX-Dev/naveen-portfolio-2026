@@ -481,10 +481,16 @@ export const careSearchCaseStudy: StoryCaseStudy = {
     },
   ],
 
+  previousProject: {
+    slug: "dopamint",
+    title: "Dopamint",
+    line: "Making AI-led crypto actions reviewable before anything moves",
+  },
+
   nextProject: {
-    slug: "hrms",
-    title: "Shenll HRMS",
-    line: "Designing an HR platform around workflows, not screens",
+    slug: "megathil",
+    title: "Megathil",
+    line: "Connecting learning, practice and feedback into career readiness",
   },
 
   metadata: {

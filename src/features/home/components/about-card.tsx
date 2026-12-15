@@ -18,10 +18,10 @@ export function AboutCard() {
 
           <div className="flex flex-col gap-4">
             <p className="max-w-[40ch] text-pretty font-display text-2xl leading-snug sm:text-3xl">
-              Hey, I&apos;m <strong className="font-semibold">{siteConfig.name}</strong>, a product
-              designer in Chennai, India.{" "}
+              Hey, I&apos;m <strong className="font-semibold">{siteConfig.name}</strong>, an AI Product
+              Designer &amp; Design Engineer in Chennai, India.{" "}
               <span className="text-text-secondary">
-                I work on enterprise SaaS, AI products and mobile apps.
+                I design and build AI-powered SaaS, conversational interfaces, and design systems.
               </span>
             </p>
             <p className="max-w-[60ch] text-base leading-relaxed text-text-secondary">

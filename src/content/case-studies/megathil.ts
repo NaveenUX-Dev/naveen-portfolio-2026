@@ -618,10 +618,16 @@ export const megathilCaseStudy: StoryCaseStudy = {
     },
   ],
 
-  nextProject: {
+  previousProject: {
     slug: "care-search",
     title: "Care Search",
     line: "Healthcare search that can find, answer and act",
+  },
+
+  nextProject: {
+    slug: "mg-living-solutions",
+    title: "MG Living Solutions",
+    line: "Getting the nearest caregiver to a resident's alert",
   },
 
   metadata: {

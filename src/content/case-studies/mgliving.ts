@@ -27,7 +27,7 @@ import type { StoryCaseStudy } from "@/types/story-case-study"
  * worked before.
  */
 export const mglivingCaseStudy: StoryCaseStudy = {
-  slug: "mgliving",
+  slug: "mg-living-solutions",
   eyebrow: "MG Living Solutions · Mobile app",
   title: "Getting the nearest caregiver to a resident's alert",
   subtitle:
@@ -438,10 +438,16 @@ export const mglivingCaseStudy: StoryCaseStudy = {
     },
   ],
 
+  previousProject: {
+    slug: "megathil",
+    title: "Megathil",
+    line: "Connecting learning, practice and feedback into career readiness",
+  },
+
   nextProject: {
-    slug: "dopamint",
-    title: "Dopamint",
-    line: "Making AI-led crypto actions reviewable before anything moves",
+    slug: "shenll-hrms",
+    title: "Shenll HRMS",
+    line: "Building a customizable HR platform & AI knowledge experiences",
   },
 
   metadata: {

@@ -2,32 +2,20 @@ import type { Project } from "@/types/project"
 
 export const projects: Project[] = [
   {
-    slug: "hrms",
+    slug: "shenll-hrms",
     title: "Shenll HRMS",
-    headline: "Designing an HR platform around workflows, not screens",
+    flagship: true,
+    headline: "Building a customizable HR platform & AI knowledge experiences",
     description:
-      "Onboarding, attendance, leave and payroll as one connected system for HR teams and employees.",
+      "A modern HRMS platform simplifying employee management, payroll, attendance, leave, recruitment, performance, and AI-assisted knowledge & report workflows.",
+    role: "Lead Product Designer & Frontend Developer",
+    technologies: ["Figma", "React / Next.js", "LLM API", "RAG Pipeline"],
     proof: "In production, 100+ customers · −35% admin steps · +22% HR task completion",
     statement: "Designing complexity out of everyday HR operations",
-    industries: ["SaaS", "Enterprise"],
+    industries: ["SaaS", "HR Technology", "AI"],
     coverImage: "/images/projects/shenll-hrms-dashboard.webp",
     coverAlt:
       "Shenll HRMS on a laptop: the HR dashboard with workforce totals, candidate summary, a leave request status chart and upcoming holidays, beside the mobile view of leave balances and monthly working hours.",
-    featured: true,
-  },
-  {
-    slug: "mgliving",
-    title: "MG Living Solutions",
-    headline: "Getting the nearest caregiver to a resident's alert",
-    description:
-      "A staff app for senior-living communities: real-time alerts that show who needs help and exactly where, taken in one tap by whoever is nearest.",
-    proof: "Sole designer, iOS and Android · Live on the App Store and Google Play",
-    statement: "Who needs help, where, and who's on it",
-    industries: ["Mobile", "Healthcare"],
-    coverImage: "/images/projects/mgliving-cover.webp",
-    coverAlt:
-      "Three MGLiving iPhone screens: Home with emergency and non-emergency alert counts, a new button-press alert showing the resident's bed, room, floor and building with an On My Way button, and the event record with staff, resolution and status. Sample data.",
-    coverLabel: "App Store screenshots · sample data",
     featured: true,
   },
   {
@@ -36,6 +24,8 @@ export const projects: Project[] = [
     headline: "Making AI-led crypto actions reviewable before anything moves",
     description:
       "Designing the transition from AI conversation to reviewed financial action, with clear wallet context and a recovery path when funds are insufficient.",
+    role: "AI Product Designer & Design Engineer",
+    technologies: ["Next.js", "React", "TypeScript", "Vercel AI SDK", "OpenRouter"],
     proof: "Designed and built the frontend · Product in development",
     statement: "From questions to informed action",
     industries: ["AI", "Fintech"],
@@ -46,11 +36,26 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    slug: "care-search",
+    title: "Care Search",
+    headline: "Healthcare search that can find, answer and act",
+    description:
+      "One search box that moves from keyword results to sourced AI answers to an agent that books a doctor, and stops for consent before it acts.",
+    role: "Product Designer & Prototype Engineer",
+    technologies: ["Figma", "React", "Agentic UX", "Conversational Search"],
+    proof: "Client project at Shenll · Interactive walkthrough in the case study",
+    statement: "Find. Ask. Delegate, with consent.",
+    industries: ["Healthcare", "AI", "Search"],
+    featured: true,
+  },
+  {
     slug: "megathil",
     title: "Megathil",
     headline: "Connecting learning, practice and feedback into career readiness",
     description:
       "An AI-powered career platform connecting skill assessment, personalized learning, interview practice and progress tracking for students and early-career learners.",
+    role: "Product Designer & Design System Lead",
+    technologies: ["Figma", "Design System", "Mobile & Web", "AI Career Coach"],
     proof: "Concept to MVP across 4 products · Live at megathil.com",
     statement: "Learn. Prepare. Grow.",
     industries: ["EdTech", "AI"],
@@ -60,14 +65,20 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    slug: "care-search",
-    title: "Care Search",
-    headline: "Healthcare search that can find, answer and act",
+    slug: "mg-living-solutions",
+    title: "MG Living Solutions",
+    headline: "Getting the nearest caregiver to a resident's alert",
     description:
-      "One search box that moves from keyword results to sourced AI answers to an agent that books a doctor, and stops for consent before it acts.",
-    proof: "Client project at Shenll · Interactive walkthrough in the case study",
-    statement: "Find. Ask. Delegate, with consent.",
-    industries: ["Healthcare", "AI", "Search"],
+      "A staff app for senior-living communities: real-time alerts that show who needs help and exactly where, taken in one tap by whoever is nearest.",
+    role: "Sole Product Designer (iOS & Android)",
+    technologies: ["Figma", "iOS", "Android", "Real-Time Alerting"],
+    proof: "Sole designer, iOS and Android · Live on the App Store and Google Play",
+    statement: "Who needs help, where, and who's on it",
+    industries: ["Mobile", "Healthcare"],
+    coverImage: "/images/projects/mgliving-cover.webp",
+    coverAlt:
+      "Three MGLiving iPhone screens: Home with emergency and non-emergency alert counts, a new button-press alert showing the resident's bed, room, floor and building with an On My Way button, and the event record with staff, resolution and status. Sample data.",
+    coverLabel: "App Store screenshots · sample data",
     featured: true,
   },
 ]

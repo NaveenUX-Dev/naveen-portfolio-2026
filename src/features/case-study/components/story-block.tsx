@@ -4,6 +4,15 @@ import {
   FlowChain,
   Prose,
 } from "@/features/case-study/components/chapter"
+import {
+  ArchitectureDiagram,
+  ChallengeCard,
+  ContributionBreakdown,
+  ImageGallery,
+  OutcomeSection,
+  ProcessFlow,
+  TechnologyStack,
+} from "@/features/case-study/components/case-study-primitives"
 import { RecoveryDemo } from "@/features/case-study/components/recovery-demo"
 import { SearchDemo } from "@/features/case-study/components/search-demo"
 import {
@@ -163,6 +172,33 @@ export function StoryBlockView({ block }: { block: StoryBlock }) {
       return <Legibility block={block} />
     case "strata":
       return <Strata block={block} />
+    case "architecture":
+      return (
+        <ArchitectureDiagram
+          title={block.title}
+          caption={block.caption}
+          nodes={block.nodes}
+          note={block.note}
+        />
+      )
+    case "journey":
+      return (
+        <ProcessFlow
+          title={block.title}
+          caption={block.caption}
+          steps={block.steps}
+        />
+      )
+    case "contributions":
+      return <ContributionBreakdown columns={block.columns} />
+    case "tech-stack":
+      return <TechnologyStack groups={block.groups} />
+    case "challenges":
+      return <ChallengeCard items={block.items} />
+    case "gallery":
+      return <ImageGallery caption={block.caption} items={block.items} />
+    case "outcome":
+      return <OutcomeSection verified={block.verified} placeholders={block.placeholders} />
   }
 }
 

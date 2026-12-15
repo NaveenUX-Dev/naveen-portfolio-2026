@@ -7,10 +7,10 @@ import { pageMetadata } from "@/lib/page-metadata"
 import { homeGraph } from "@/lib/structured-data"
 
 export const metadata = pageMetadata({
-  title: "Naveen Kumar — Product Designer",
+  title: "Naveen Kumar — AI Product Designer & Design Engineer",
   absolute: true,
   description:
-    "Product Designer in Chennai, India, designing enterprise SaaS, AI-powered products, mobile apps and design systems. Case studies: Shenll HRMS, MG Living.",
+    "AI Product Designer & Design Engineer in Chennai, India, designing enterprise SaaS, conversational AI interfaces, RAG knowledge assistants, and React/Next.js products.",
   path: "/",
   image: "home.png",
 })
