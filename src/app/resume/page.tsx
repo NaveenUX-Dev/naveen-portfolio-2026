@@ -1,6 +1,13 @@
 import { Download, ExternalLink } from "lucide-react"
+import { Banner } from "@astryxdesign/core/Banner"
+import { Button } from "@astryxdesign/core/Button"
+import { Card } from "@astryxdesign/core/Card"
+import { Heading } from "@astryxdesign/core/Heading"
+import { Stack } from "@astryxdesign/core/Stack"
+import { Text } from "@astryxdesign/core/Text"
 import { ContentContainer } from "@/components/common/content-container"
 import { profile } from "@/content/profile"
+import { DownloadLink } from "@/features/resume/download-link"
 import { pageMetadata } from "@/lib/page-metadata"
 
 const PDF = "/Naveen_Kumar_Product_Designer_Resume.pdf"
@@ -14,54 +21,58 @@ export const metadata = pageMetadata({
   image: "resume.png",
 })
 
-// Same look as ButtonLink (components/ui/button.tsx), on a plain <a>: these
-// point at a static file, which next/link should not handle.
-const button =
-  "inline-flex h-6 items-center justify-center gap-1 rounded-full px-3 text-sm font-medium whitespace-nowrap transition-standard focus-ring sm:text-base"
-const primary = `${button} bg-accent-strong text-text-inverse shadow-sm hover:bg-accent dark:text-background`
-const secondary = `${button} border border-border-subtle bg-surface-elevated text-text-primary hover:border-border-strong hover:bg-surface`
-
 export default function Page() {
   return (
-    <ContentContainer className="flex flex-col gap-6 py-10 sm:py-14">
-      <header className="flex flex-col gap-4">
-        <h1 className="text-4xl leading-display xs:text-5xl lg:text-6xl">Resume</h1>
-        <p className="max-w-[46ch] text-pretty text-base leading-relaxed text-text-secondary sm:text-lg">
-          {profile.name}, {profile.role}. Two pages: experience, key projects, skills and education.
-        </p>
-        <div className="flex flex-wrap gap-2">
-          <a href={PDF} download className={primary}>
-            <Download aria-hidden className="size-2" strokeWidth={2} />
-            Download PDF
-          </a>
-          <a href={PDF} target="_blank" rel="noopener" className={secondary}>
-            <ExternalLink aria-hidden className="size-2" strokeWidth={2} />
-            Open in new tab
-          </a>
+    <ContentContainer className="py-10 sm:py-14">
+      <Stack gap={6}>
+        <Stack gap={3}>
+          <Heading level={1} type="display-2">
+            Resume
+          </Heading>
+          <Text type="large" color="secondary">
+            {profile.name}, {profile.role}. Two pages: experience, key projects, skills and education.
+          </Text>
+          <Stack direction="horizontal" gap={2} wrap="wrap">
+            <Button
+              label="Download PDF"
+              variant="primary"
+              icon={<Download aria-hidden size={16} strokeWidth={2} />}
+              href={PDF}
+              as={DownloadLink}
+            />
+            <Button
+              label="Open in new tab"
+              icon={<ExternalLink aria-hidden size={16} strokeWidth={2} />}
+              href={PDF}
+              target="_blank"
+              rel="noopener"
+            />
+          </Stack>
+        </Stack>
+
+        {/* Phones rarely show PDFs inline, so they get the buttons above and this note instead. */}
+        <div className="md:hidden">
+          <Banner status="info" title="Best read as a PDF on a phone">
+            Use Open in new tab to view it, or Download PDF to keep a copy.
+          </Banner>
         </div>
-      </header>
 
-      {/* Phones rarely show PDFs inline, so they get the buttons above and this note instead. */}
-      <p className="rounded-2xl border border-border-subtle bg-surface-elevated p-3 text-sm leading-relaxed text-text-secondary md:hidden">
-        On a phone, the resume reads best as a PDF. Use <strong className="font-medium text-text-primary">Open in new tab</strong> to
-        view it, or <strong className="font-medium text-text-primary">Download PDF</strong> to keep a copy.
-      </p>
-
-      <div className="hidden overflow-hidden rounded-2xl border border-border-subtle bg-surface-elevated md:block">
-        <object
-          data={`${PDF}#view=FitH`}
-          type="application/pdf"
-          aria-label={`Resume of ${profile.name} (PDF)`}
-          className="block h-[85dvh] min-h-[720px] w-full"
-        >
-          <div className="flex flex-col items-start gap-2 p-4 text-text-secondary">
-            <p>This browser can’t show the PDF here.</p>
-            <a href={PDF} className={secondary}>
-              Open the resume (PDF)
-            </a>
-          </div>
-        </object>
-      </div>
+        <div className="hidden md:block">
+          <Card padding={0}>
+            <object
+              data={`${PDF}#view=FitH`}
+              type="application/pdf"
+              aria-label={`Resume of ${profile.name} (PDF)`}
+              className="block h-[85dvh] min-h-[720px] w-full rounded-[inherit]"
+            >
+              <Stack gap={2} align="start" className="p-4">
+                <Text color="secondary">This browser can’t show the PDF here.</Text>
+                <Button label="Open the resume (PDF)" href={PDF} />
+              </Stack>
+            </object>
+          </Card>
+        </div>
+      </Stack>
     </ContentContainer>
   )
 }

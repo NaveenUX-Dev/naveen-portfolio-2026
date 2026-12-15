@@ -1,0 +1,4 @@
+/* Astryx styles, loaded for the Resume page only. No reset.css or fonts.css:
+   the rest of the site keeps its own reset and fonts. */
+@import "@astryxdesign/core/astryx.css";
+@import "@astryxdesign/theme-neutral/theme.css";
