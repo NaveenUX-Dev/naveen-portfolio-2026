@@ -754,9 +754,9 @@ export const hrmsCaseStudy: StoryCaseStudy = {
   ],
 
   previousProject: {
-    slug: "mg-living-solutions",
-    title: "MG Living Solutions",
-    line: "Getting the nearest caregiver to a resident's alert",
+    slug: "affirmative-assurance",
+    title: "Hospital Affirmative Assurance System",
+    line: "Moving hospital auditors from spreadsheets to one consistent workflow",
   },
 
   nextProject: {

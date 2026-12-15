@@ -445,9 +445,9 @@ export const mglivingCaseStudy: StoryCaseStudy = {
   },
 
   nextProject: {
-    slug: "shenll-hrms",
-    title: "Shenll HRMS",
-    line: "Building a customizable HR platform & AI knowledge experiences",
+    slug: "affirmative-assurance",
+    title: "Hospital Affirmative Assurance System",
+    line: "Moving hospital auditors from spreadsheets to one consistent workflow",
   },
 
   metadata: {

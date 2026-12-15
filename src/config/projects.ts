@@ -81,6 +81,23 @@ export const projects: Project[] = [
     coverLabel: "App Store screenshots · sample data",
     featured: true,
   },
+  {
+    slug: "affirmative-assurance",
+    title: "Hospital Affirmative Assurance System",
+    headline: "Moving hospital auditors from spreadsheets to one consistent workflow",
+    description:
+      "An internal audit system for a hospital network: audit planning, one workpaper for every control, evidence and management responses, and scored reports.",
+    role: "Sole Product Designer, end to end",
+    technologies: ["Figma", "Enterprise SaaS", "Workflow Design", "Data-Dense UI"],
+    proof: "Shenll project for Box File · Built and used",
+    statement: "Plan. Test. Respond. Report.",
+    industries: ["Enterprise", "Healthcare", "Audit"],
+    coverImage: "/images/projects/aas-plan-list.webp",
+    coverAlt:
+      "Audit Planning screen: a table of audit plans with hospital, location, financial year, reporting period, status, completion and an Auditing details link. Sample names.",
+    coverLabel: "Final design · sample names",
+    featured: true,
+  },
 ]
 
 export const featuredProjects = projects.filter((project) => project.featured)

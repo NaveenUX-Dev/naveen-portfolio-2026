@@ -20,4 +20,8 @@ export const moments: Record<string, { states: string[]; caption: string }> = {
     states: ["Search", "Answer", "Plan", "Ask consent"],
     caption: "Search becomes an agent, and stops for consent before it acts.",
   },
+  "affirmative-assurance": {
+    states: ["Tested", "Exception raised", "Response in", "Closed"],
+    caption: "Every control is tested the same way, answered, then closed.",
+  },
 }

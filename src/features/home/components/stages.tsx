@@ -403,10 +403,67 @@ CareSearch.describe = [
   "It stops and asks for consent before booking.",
 ]
 
+/* ---------------------------------------------- Affirmative Assurance */
+
+const fields = [
+  ["Control effectiveness", "Not effective"],
+  ["Classification of risk", "High"],
+  ["Samples covered", "15 of 15"],
+] as const
+
+const Assurance: Stage = ({ step }) => (
+  <Card className="max-w-[26rem]">
+    <div className="flex items-center justify-between gap-2 border-b border-border-subtle pb-1.5">
+      <span className="flex flex-col">
+        <span className="font-medium text-text-primary">Risk 1.2.1.4 · Registration</span>
+        <span className="text-xs text-text-muted">Duplicate registration numbers</span>
+      </span>
+      <Stack>
+        <Show when={step === 0}><Pill tone="neutral">Tested</Pill></Show>
+        <Show when={step === 1}><Pill tone="warning">Exception</Pill></Show>
+        <Show when={step === 2}><Pill tone="live">Response in</Pill></Show>
+        <Show when={step === 3}><Pill tone="success">Closed</Pill></Show>
+      </Stack>
+    </div>
+    <ul className="flex flex-col">
+      {fields.map(([label, value]) => (
+        <li
+          key={label}
+          className="flex items-center justify-between gap-2 border-b border-border-subtle py-1 last:border-0"
+        >
+          <span className="text-text-secondary">{label}</span>
+          <span className="text-text-primary">{value}</span>
+        </li>
+      ))}
+    </ul>
+    <Stack className="pt-1">
+      <Show when={step < 2} className="text-xs text-text-muted">
+        Management response: awaiting process owner
+      </Show>
+      <Show when={step >= 2} className="text-xs text-text-primary">
+        Management response: numbering rule fixed in the system
+      </Show>
+    </Stack>
+    <div className="flex gap-1 pt-1.5">
+      <FakeButton muted={step !== 1} live={step === 1}>Submit for response</FakeButton>
+      <FakeButton muted={step !== 2} live={step === 2}>
+        {step === 3 ? <><Check className="size-1.5" strokeWidth={2.5} /> Submitted</> : "Final submission"}
+      </FakeButton>
+    </div>
+  </Card>
+)
+Assurance.describe = [
+  "The auditor has tested the control.",
+  "The test failed, so the auditor raises an exception for the process owner.",
+  "The process owner's management response is in.",
+  "The auditor makes the final submission and the control is closed.",
+]
+
 export const stages: Record<string, Stage> = {
   "shenll-hrms": Hrms,
   "mg-living-solutions": MgLiving,
   dopamint: Dopamint,
   megathil: Megathil,
   "care-search": CareSearch,
+  "affirmative-assurance": Assurance,
 }

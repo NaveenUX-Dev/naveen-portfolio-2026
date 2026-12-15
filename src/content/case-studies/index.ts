@@ -1,3 +1,4 @@
+import { assuranceCaseStudy } from "@/content/case-studies/assurance"
 import { careSearchCaseStudy } from "@/content/case-studies/care-search"
 import { dopamintCaseStudy } from "@/content/case-studies/dopamint"
 import { hrmsCaseStudy } from "@/content/case-studies/hrms"
@@ -16,6 +17,7 @@ export const caseStudies: Record<string, StoryCaseStudy> = {
   [megathilCaseStudy.slug]: megathilCaseStudy,
   [mglivingCaseStudy.slug]: mglivingCaseStudy,
   [careSearchCaseStudy.slug]: careSearchCaseStudy,
+  [assuranceCaseStudy.slug]: assuranceCaseStudy,
 }
 
 export function hasCaseStudy(slug: string) {
