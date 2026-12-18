@@ -459,6 +459,68 @@ Assurance.describe = [
   "The auditor makes the final submission and the control is closed.",
 ]
 
+/* ------------------------------------------------ Healthcare Referral */
+
+const bids = [
+  ["Dr. A. Sharma", "Diabetes clinic · 4 days"],
+  ["Dr. S. Patel", "City endocrinology · 6 days"],
+] as const
+
+const Referral: Stage = ({ step }) => (
+  <Card className="max-w-[26rem]">
+    <div className="flex items-center justify-between gap-2 border-b border-border-subtle pb-1.5">
+      <span className="flex flex-col">
+        <span className="font-medium text-text-primary">#RF00120 · Endocrinology</span>
+        <span className="text-xs text-text-muted">Open referral · within 5 miles</span>
+      </span>
+      <Stack>
+        <Show when={step === 0}><Pill tone="neutral">Received</Pill></Show>
+        <Show when={step === 1}><Pill tone="warning">Queried</Pill></Show>
+        <Show when={step === 2}><Pill tone="live">2 bids</Pill></Show>
+        <Show when={step === 3}><Pill tone="success">Allocated</Pill></Show>
+      </Stack>
+    </div>
+    <Stack className="pt-1.5">
+      <Show when={step === 0} className="text-xs text-text-muted">
+        Visible to endocrinologists nearby. No questions yet.
+      </Show>
+      <Show when={step === 1} className="flex flex-col gap-0.5 text-xs">
+        <span className="text-text-secondary">Query · Request for insurance status</span>
+        <span className="text-text-primary">Referrer: private cover, no Workcover claim.</span>
+      </Show>
+      <Show when={step >= 2}>
+        <ul className="flex flex-col">
+          {bids.map(([name, detail], i) => (
+            <li
+              key={name}
+              className="flex items-center justify-between gap-2 border-b border-border-subtle py-1 last:border-0"
+            >
+              <span className="flex flex-col">
+                <span className="text-text-primary">{name}</span>
+                <span className="text-xs text-text-muted">{detail}</span>
+              </span>
+              <Show when={step === 3 && i === 0}>
+                <Check className="size-1.5 text-success" strokeWidth={2.5} />
+              </Show>
+            </li>
+          ))}
+        </ul>
+      </Show>
+    </Stack>
+    <div className="flex gap-1 pt-1.5">
+      <FakeButton muted={step !== 2} live={step === 2}>
+        {step === 3 ? <><Check className="size-1.5" strokeWidth={2.5} /> Specialist chosen</> : "Choose a bid"}
+      </FakeButton>
+    </div>
+  </Card>
+)
+Referral.describe = [
+  "The GP sends an open referral to specialists nearby.",
+  "A specialist asks a question, answered on the referral.",
+  "Two specialists bid for the referral.",
+  "The GP chooses one, and the referral is allocated.",
+]
+
 export const stages: Record<string, Stage> = {
   "shenll-hrms": Hrms,
   "mg-living-solutions": MgLiving,
@@ -466,4 +528,5 @@ export const stages: Record<string, Stage> = {
   megathil: Megathil,
   "care-search": CareSearch,
   "affirmative-assurance": Assurance,
+  "healthcare-referral": Referral,
 }

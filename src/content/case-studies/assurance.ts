@@ -1243,9 +1243,9 @@ export const assuranceCaseStudy: StoryCaseStudy = {
   },
 
   nextProject: {
-    slug: "shenll-hrms",
-    title: "Shenll HRMS",
-    line: "Building a customizable HR platform & AI knowledge experiences",
+    slug: "healthcare-referral",
+    title: "Healthcare Referral Platform",
+    line: "Routing a GP's referral to the right specialist, by name or in the open",
   },
 
   metadata: {

@@ -98,6 +98,23 @@ export const projects: Project[] = [
     coverLabel: "Final design · sample names",
     featured: true,
   },
+  {
+    slug: "healthcare-referral",
+    title: "Healthcare Referral Platform",
+    headline: "Routing a GP's referral to the right specialist, by name or in the open",
+    description:
+      "Referrer, specialist and patient portals for Australian healthcare: directed and open referrals, specialist bids, queries on the referral, and a six-step referral flow.",
+    role: "Product Designer, brief to hi-fi",
+    technologies: ["Figma", "Healthcare SaaS", "Information Architecture", "Workflow Design"],
+    proof: "Shenll client project · Hi-fi design delivered",
+    statement: "Refer. Query. Bid. Allocate.",
+    industries: ["Healthcare", "Marketplace", "SaaS"],
+    coverImage: "/images/projects/ref-specialist-open.webp",
+    coverAlt:
+      "Specialist referrals inbox: decision filters, Open Referrals and Directed to tabs, and rows with Info, Query and Hide actions and a status. Neutral logo, sample data.",
+    coverLabel: "Hi-fi design · sample data",
+    featured: true,
+  },
 ]
 
 export const featuredProjects = projects.filter((project) => project.featured)

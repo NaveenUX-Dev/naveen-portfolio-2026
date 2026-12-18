@@ -754,9 +754,9 @@ export const hrmsCaseStudy: StoryCaseStudy = {
   ],
 
   previousProject: {
-    slug: "affirmative-assurance",
-    title: "Hospital Affirmative Assurance System",
-    line: "Moving hospital auditors from spreadsheets to one consistent workflow",
+    slug: "healthcare-referral",
+    title: "Healthcare Referral Platform",
+    line: "Routing a GP's referral to the right specialist, by name or in the open",
   },
 
   nextProject: {

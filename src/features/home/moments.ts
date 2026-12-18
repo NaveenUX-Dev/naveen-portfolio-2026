@@ -24,4 +24,8 @@ export const moments: Record<string, { states: string[]; caption: string }> = {
     states: ["Tested", "Exception raised", "Response in", "Closed"],
     caption: "Every control is tested the same way, answered, then closed.",
   },
+  "healthcare-referral": {
+    states: ["Open referral", "Queried", "Bids in", "Allocated"],
+    caption: "An open referral is questioned, bid on, then given to one specialist.",
+  },
 }
