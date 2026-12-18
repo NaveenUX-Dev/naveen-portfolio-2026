@@ -106,7 +106,7 @@ export const profile = {
     {
       question: "What kind of products do you design?",
       answer:
-        "Enterprise SaaS, AI-powered products, conversational interfaces, and mobile apps. My flagship case study is Shenll HRMS (including its AI knowledge and report assistants), alongside Dopamint, Care Search, Megathil, and MG Living Solutions.",
+        "Enterprise SaaS, AI-powered products, conversational interfaces, and mobile apps. My flagship case study is Dopamint, alongside Shenll HRMS (including its AI knowledge and report assistants), Care Search, Megathil, and MG Living Solutions.",
       evidence: [
         { label: "Shenll HRMS", href: "/work/shenll-hrms" },
         { label: "Dopamint", href: "/work/dopamint" },

@@ -4,6 +4,7 @@ export const projects: Project[] = [
   {
     slug: "dopamint",
     title: "Dopamint",
+    flagship: true,
     headline: "Making AI-led crypto actions reviewable before anything moves",
     description:
       "Designing the transition from AI conversation to reviewed financial action, with clear wallet context and a recovery path when funds are insufficient.",
@@ -21,12 +22,11 @@ export const projects: Project[] = [
   {
     slug: "shenll-hrms",
     title: "Shenll HRMS",
-    flagship: true,
     headline: "Building a customizable HR platform & AI knowledge experiences",
     description:
       "A modern HRMS platform simplifying employee management, payroll, attendance, leave, recruitment, performance, and AI-assisted knowledge & report workflows.",
     role: "Lead Product Designer & Frontend Developer",
-    technologies: ["Figma", "React / Next.js", "LLM API", "RAG Pipeline"],
+    technologies: ["Angular", "Java", "Python", "RAG"],
     proof: "In production, 100+ customers · −35% admin steps · +22% HR task completion",
     statement: "Designing complexity out of everyday HR operations",
     industries: ["SaaS", "HR Technology", "AI"],
@@ -55,7 +55,7 @@ export const projects: Project[] = [
     description:
       "An AI-powered career platform connecting skill assessment, personalized learning, interview practice and progress tracking for students and early-career learners.",
     role: "Product Designer & Design System Lead",
-    technologies: ["Figma", "Design System", "Mobile & Web", "AI Career Coach"],
+    technologies: ["React.js", "Node.js", "Python", "LLM", "RAG"],
     proof: "Concept to MVP across 4 products · Live at megathil.com",
     statement: "Learn. Prepare. Grow.",
     industries: ["EdTech", "AI"],

@@ -1,7 +1,7 @@
 import type { StoryCaseStudy } from "@/types/story-case-study"
 
 /**
- * Shenll HRMS — Flagship SaaS & AI Product Design Case Study.
+ * Shenll HRMS — SaaS & AI Product Design Case Study.
  *
  * Verified facts & metrics:
  * - 100+ customers in production, −35% admin steps, +22% HR task completion,
@@ -15,7 +15,7 @@ import type { StoryCaseStudy } from "@/types/story-case-study"
  */
 export const hrmsCaseStudy: StoryCaseStudy = {
   slug: "shenll-hrms",
-  eyebrow: "Shenll HRMS · Flagship SaaS & AI Case Study",
+  eyebrow: "Shenll HRMS · SaaS & AI Case Study",
   title: "Shenll HRMS — Building a Customizable HR Management Platform",
   subtitle:
     "A modern HRMS platform designed to simplify employee management, payroll, attendance, leave, recruitment, performance, and everyday HR operations — paired with two distinct AI-powered conversational experiences.",
