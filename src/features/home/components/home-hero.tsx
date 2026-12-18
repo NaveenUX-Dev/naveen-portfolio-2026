@@ -22,7 +22,9 @@ export function HomeHero() {
           <span className="sr-only">
             {siteConfig.name}, {siteConfig.role}
           </span>
-          <ScrollMarquee start="top top" distance={22} className="pt-2 sm:pt-3">
+          {/* Slides from the first scroll until the line reaches the top of the screen,
+              ending with "Designer" in view. */}
+          <ScrollMarquee start={0} end="top top" fit className="pt-2 sm:pt-3">
             <span
               aria-hidden
               className="-ml-[0.06em] block text-[clamp(4.5rem,15vw,12rem)] font-bold uppercase leading-[0.84] tracking-[-0.045em]"

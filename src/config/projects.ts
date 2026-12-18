@@ -2,23 +2,6 @@ import type { Project } from "@/types/project"
 
 export const projects: Project[] = [
   {
-    slug: "shenll-hrms",
-    title: "Shenll HRMS",
-    flagship: true,
-    headline: "Building a customizable HR platform & AI knowledge experiences",
-    description:
-      "A modern HRMS platform simplifying employee management, payroll, attendance, leave, recruitment, performance, and AI-assisted knowledge & report workflows.",
-    role: "Lead Product Designer & Frontend Developer",
-    technologies: ["Figma", "React / Next.js", "LLM API", "RAG Pipeline"],
-    proof: "In production, 100+ customers · −35% admin steps · +22% HR task completion",
-    statement: "Designing complexity out of everyday HR operations",
-    industries: ["SaaS", "HR Technology", "AI"],
-    coverImage: "/images/projects/shenll-hrms-dashboard.webp",
-    coverAlt:
-      "Shenll HRMS on a laptop: the HR dashboard with workforce totals, candidate summary, a leave request status chart and upcoming holidays, beside the mobile view of leave balances and monthly working hours.",
-    featured: true,
-  },
-  {
     slug: "dopamint",
     title: "Dopamint",
     headline: "Making AI-led crypto actions reviewable before anything moves",
@@ -33,6 +16,23 @@ export const projects: Project[] = [
     coverAlt:
       "Dopamint chat: the user asks to swap 100 USDC to ETH and the reply is a swap confirmation card showing about 0.02865 ETH on Base, with wallet, route, fee and rate details and Cancel and Confirm swap buttons.",
     coverLabel: "Product UI · sample data",
+    featured: true,
+  },
+  {
+    slug: "shenll-hrms",
+    title: "Shenll HRMS",
+    flagship: true,
+    headline: "Building a customizable HR platform & AI knowledge experiences",
+    description:
+      "A modern HRMS platform simplifying employee management, payroll, attendance, leave, recruitment, performance, and AI-assisted knowledge & report workflows.",
+    role: "Lead Product Designer & Frontend Developer",
+    technologies: ["Figma", "React / Next.js", "LLM API", "RAG Pipeline"],
+    proof: "In production, 100+ customers · −35% admin steps · +22% HR task completion",
+    statement: "Designing complexity out of everyday HR operations",
+    industries: ["SaaS", "HR Technology", "AI"],
+    coverImage: "/images/projects/shenll-hrms-dashboard.webp",
+    coverAlt:
+      "Shenll HRMS on a laptop: the HR dashboard with workforce totals, candidate summary, a leave request status chart and upcoming holidays, beside the mobile view of leave balances and monthly working hours.",
     featured: true,
   },
   {
