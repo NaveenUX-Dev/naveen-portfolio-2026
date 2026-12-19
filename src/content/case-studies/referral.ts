@@ -729,9 +729,9 @@ export const referralCaseStudy: StoryCaseStudy = {
   },
 
   nextProject: {
-    slug: "shenll-hrms",
-    title: "Shenll HRMS",
-    line: "Building a customizable HR platform & AI knowledge experiences",
+    slug: "ai-agent-workflow",
+    title: "Directing an AI agent to build and fix UI",
+    line: "One real fix on this site, from bug report to live, with Claude Code",
   },
 
   metadata: {

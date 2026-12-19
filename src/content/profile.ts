@@ -131,6 +131,7 @@ export const profile = {
       evidence: [
         { label: "Shenll HRMS: from static handoff to working prototypes", href: "/work/shenll-hrms#design-to-code" },
         { label: "Dopamint: connecting design to implementation", href: "/work/dopamint#implementation" },
+        { label: "Directing an AI agent to build and fix UI", href: "/work/ai-agent-workflow" },
       ],
     },
   ],

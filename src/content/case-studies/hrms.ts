@@ -754,9 +754,9 @@ export const hrmsCaseStudy: StoryCaseStudy = {
   ],
 
   previousProject: {
-    slug: "healthcare-referral",
-    title: "Healthcare Referral Platform",
-    line: "Routing a GP's referral to the right specialist, by name or in the open",
+    slug: "ai-agent-workflow",
+    title: "Directing an AI agent to build and fix UI",
+    line: "One real fix on this site, from bug report to live, with Claude Code",
   },
 
   nextProject: {
