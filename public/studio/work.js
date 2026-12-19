@@ -222,7 +222,7 @@ export function createWork({ renderer, reduceMotion, onExit }) {
     card.querySelector(".tile-kicker").textContent = project.name
     card.querySelector(".tile-title").textContent = t.item.title
     const link = card.querySelector(".tile-link")
-    link.textContent = `Read the ${project.name} case study`
+    link.textContent = project.linkText ?? `Read the ${project.name} case study`
     link.href = project.href
     card.hidden = false
     gsap.fromTo(card, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: dur(0.4), delay: dur(0.6), clearProps: "y" })
