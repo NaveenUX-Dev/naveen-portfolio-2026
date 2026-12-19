@@ -4,6 +4,9 @@
  * 2026-12-05. Titles follow the case-study captions. Shenll CRM screens
  * (Figma file CRM 26-09-2024, Final Design page) were picked by Naveen on
  * 2026-12-19; Settings is left out because it shows real company logos.
+ * HRMS invoice line items and board stages, and the Megathil admin MCQ
+ * editor, were picked by Naveen on 2026-12-19 from the HRMS and Megathil
+ * LMS Figma files.
  */
 const SITE = "https://naveenkumar-designs.vercel.app"
 
@@ -41,6 +44,8 @@ export const WORK = [
   { src: "hrms-asset-registry", project: "hrms", title: "Asset registry" },
   { src: "hrms-asset-report", project: "hrms", title: "Asset lifecycle report" },
   { src: "hrms-tickets", project: "hrms", title: "Support tickets" },
+  { src: "hrms-invoice-line-items", project: "hrms", title: "Invoice line items with GST split" },
+  { src: "hrms-board-stages", project: "hrms", title: "Workflow stages and who can move work" },
   { src: "mg-cover", project: "mg", title: "Home, alerts and notifications" },
   { src: "mg-claim", project: "mg", title: "Claiming an alert: On My Way" },
   { src: "mg-triage", project: "mg", title: "Emergency first, then everything else" },
@@ -50,4 +55,5 @@ export const WORK = [
   { src: "mg-platforms", project: "mg", title: "The Android app" },
   { src: "dopamint-swap-review", project: "dopamint", title: "Reviewing an AI-prepared swap" },
   { src: "megathil-platform", project: "megathil", title: "Learning path on web and mobile" },
+  { src: "megathil-mcq-editor", project: "megathil", title: "Admin question editor with code blocks" },
 ]
