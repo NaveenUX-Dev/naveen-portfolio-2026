@@ -15,7 +15,7 @@ import type { StoryCaseStudy } from "@/types/story-case-study"
  * - Survey, competitive analysis, usability testing, WCAG audit and KPIs are
  *   shown as proposed or not measured, never as completed work.
  * - "Image to add" callouts mark where Naveen will supply screens.
- * - Journey, state-model and UX-process images are redrawn in FigJam
+ * - Journey, state-model, UX-process and stepper-wireframe images are redrawn in FigJam
  *   ("Shenll HRMS · Case Study Flows & State Models", key 4mNMW0LaiXCvSsoKfU5mQa)
  *   with the same steps and wording the page used as coded blocks.
  */
@@ -751,38 +751,14 @@ export const hrmsCaseStudy: StoryCaseStudy = {
               annotations: [],
             },
             {
-              type: "wireframe",
-              title: "Structural wireframe: employee lifecycle stepper",
-              caption:
-                "Low-fidelity layout used to check step progression and status visibility before visual styling.",
-              frames: [
-                {
-                  name: "Employee Lifecycle Stepper",
-                  role: "HR Admin & Employee",
-                  zones: [
-                    {
-                      label: "Top Stepper",
-                      detail: "Lifecycle stages: Basic → Onboarding → Salary & Bank → Offboarding",
-                      span: "full",
-                    },
-                    {
-                      label: "Left Rail",
-                      detail: "Record status badge, current owner, and blocker alert",
-                      span: "half",
-                    },
-                    {
-                      label: "Main Form",
-                      detail: "Single-concern fields per step + self-service toggle",
-                      span: "half",
-                    },
-                    {
-                      label: "Footer Bar",
-                      detail: "Previous / Save & Continue + validation summary",
-                      span: "full",
-                    },
-                  ],
-                },
-              ],
+              type: "figure",
+              src: "/images/projects/hrms-wireframe-stepper.webp",
+              width: 1600,
+              height: 1152,
+              alt: "Low-fidelity wireframe of the Employee Lifecycle Stepper, for HR Admin and Employee. Top Stepper across the full width: lifecycle stages Basic, Onboarding, Salary & Bank, Offboarding, with Basic active. Below, two halves. Left Rail: record status badge, current owner, and a blocker alert. Main Form: single-concern fields per step and a self-service toggle. Footer Bar across the full width: Previous and Save & Continue buttons, plus a validation summary.",
+              label: "Redrawn in FigJam from the design document",
+              caption: "Low-fidelity layout used to check step progression and status visibility before visual styling.",
+              annotations: [],
             },
             {
               type: "callout",
