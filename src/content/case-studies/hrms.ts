@@ -734,9 +734,15 @@ export const hrmsCaseStudy: StoryCaseStudy = {
               ],
             },
             {
-              type: "callout",
-              label: "Image to add",
-              text: "Information architecture diagram or sitemap from Figma / FigJam.",
+              type: "figure",
+              src: "/images/projects/hrms-information-architecture.webp",
+              width: 1600,
+              height: 947,
+              alt: "Information architecture of Shenll HRMS. The root, Shenll HRMS, branches into five navigation groups. Dashboard: dashboards for Admin, Staff and Team Lead, and Finance; project progress; notifications. Employee management: candidates, employees, attendance and leave, payroll, performance. Work management: clients and vendors, projects, tasks, invoices, reports. Asset and support: assets, tickets. Administration: organization, policies, configuration. A note says employees see a reduced set of these.",
+              label: "Admin / HR view · modules taken from the final design file",
+              caption:
+                "The five navigation groups and the modules each one holds. Employees get a smaller menu built from the same groups.",
+              annotations: [],
             },
           ],
         },
