@@ -697,12 +697,30 @@ export const hrmsCaseStudy: StoryCaseStudy = {
       sections: [
         {
           id: "information-architecture",
-          label: "Ideation",
-          heading: "From findings to one information architecture",
+          label: "Information architecture",
+          heading: "From findings to five navigation groups",
           blocks: [
             {
+              type: "prose",
+              paragraphs: [
+                "Ideation turned the research findings into one information architecture. Modules are grouped by what each role needs to get done, so an employee, a team leader and the MD each find their work in the same structure.",
+              ],
+            },
+            {
+              type: "tree",
+              root: "Shenll HRMS",
+              items: [
+                "Dashboard",
+                "Employee management",
+                "Work management",
+                "Asset and support",
+                "Administration",
+              ],
+              caption: "Information architecture: five navigation groups.",
+            },
+            {
               type: "table",
-              caption: "Navigation groups from ideation",
+              caption: "What each navigation group holds",
               columns: ["Navigation group", "Modules"],
               rows: [
                 ["Dashboard", "Role-specific dashboard and notifications."],
@@ -714,6 +732,11 @@ export const hrmsCaseStudy: StoryCaseStudy = {
                 ["Asset and support", "Asset management, asset requests, support tickets."],
                 ["Administration", "Departments, roles and permissions, settings."],
               ],
+            },
+            {
+              type: "callout",
+              label: "Image to add",
+              text: "Information architecture diagram or sitemap from Figma / FigJam.",
             },
           ],
         },
