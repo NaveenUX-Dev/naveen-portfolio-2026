@@ -8,10 +8,12 @@ import {
   ArchitectureDiagram,
   ChallengeCard,
   ContributionBreakdown,
+  FigJamBoard,
   ImageGallery,
   OutcomeSection,
   ProcessFlow,
   TechnologyStack,
+  WireframeBlueprint,
 } from "@/features/case-study/components/case-study-primitives"
 import { RecoveryDemo } from "@/features/case-study/components/recovery-demo"
 import { SearchDemo } from "@/features/case-study/components/search-demo"
@@ -199,6 +201,24 @@ export function StoryBlockView({ block }: { block: StoryBlock }) {
       return <ImageGallery caption={block.caption} items={block.items} />
     case "outcome":
       return <OutcomeSection verified={block.verified} placeholders={block.placeholders} />
+    case "figjam":
+      return (
+        <FigJamBoard
+          title={block.title}
+          caption={block.caption}
+          phases={block.phases}
+          flowTitle={block.flowTitle}
+          flowNodes={block.flowNodes}
+        />
+      )
+    case "wireframe":
+      return (
+        <WireframeBlueprint
+          title={block.title}
+          caption={block.caption}
+          frames={block.frames}
+        />
+      )
   }
 }
 

@@ -82,6 +82,8 @@ export type StoryBlock =
   | StoryChallenges
   | StoryGallery
   | StoryOutcome
+  | StoryFigJam
+  | StoryWireframe
 
 export interface StoryArchitecture {
   type: "architecture"
@@ -123,6 +125,34 @@ export interface StoryOutcome {
   type: "outcome"
   verified: { value: string; label: string; note: string }[]
   placeholders?: { label: string; prompt: string }[]
+}
+
+export interface StoryFigJam {
+  type: "figjam"
+  title: string
+  caption: string
+  phases: {
+    phase: string
+    notes: string[]
+    accent?: "default" | "cobalt"
+  }[]
+  flowTitle?: string
+  flowNodes?: {
+    label: string
+    kind?: "start" | "step" | "decision" | "end"
+    branch?: string
+  }[]
+}
+
+export interface StoryWireframe {
+  type: "wireframe"
+  title: string
+  caption: string
+  frames: {
+    name: string
+    role: string
+    zones: { label: string; detail: string; span?: "full" | "half" }[]
+  }[]
 }
 
 export interface StoryFigure {

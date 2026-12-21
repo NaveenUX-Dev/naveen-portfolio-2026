@@ -562,3 +562,183 @@ export function NextProjectNavigation({
     </div>
   )
 }
+
+/**
+ * FigJam-style UX Process & User Flow Creation board: dot-grid canvas with
+ * sticky-note process phases and a connected user-flow strip.
+ */
+export function FigJamBoard({
+  title,
+  caption,
+  phases,
+  flowTitle,
+  flowNodes,
+}: {
+  title: string
+  caption: string
+  phases: { phase: string; notes: string[]; accent?: "default" | "cobalt" }[]
+  flowTitle?: string
+  flowNodes?: {
+    label: string
+    kind?: "start" | "step" | "decision" | "end"
+    branch?: string
+  }[]
+}) {
+  return (
+    <figure className="flex flex-col gap-3 rounded-xl border border-border-subtle bg-[radial-gradient(var(--border-subtle)_1px,transparent_1px)] [background-size:16px_16px] bg-surface-sunken/70 p-3 sm:p-5">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-col gap-0.5">
+          <span className="text-[11px] font-medium uppercase tracking-wider text-accent-strong">
+            FigJam · UX Process &amp; User Flow
+          </span>
+          <p className="font-display text-lg text-text-primary sm:text-xl">{title}</p>
+        </div>
+        <span className="rounded-full border border-border-subtle bg-surface-elevated px-2 py-0.5 text-[11px] text-text-muted">
+          Process canvas
+        </span>
+      </div>
+
+      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+        {phases.map((col, idx) => (
+          <div
+            key={col.phase}
+            className={cn(
+              "flex flex-col gap-2 rounded-lg border p-2.5 shadow-sm",
+              col.accent === "cobalt"
+                ? "border-accent-strong/40 bg-surface-elevated"
+                : "border-border-subtle bg-surface-elevated",
+            )}
+          >
+            <div className="flex items-center justify-between gap-1 border-b border-border-subtle pb-1.5">
+              <span className="text-xs font-semibold text-text-primary">{col.phase}</span>
+              <span className="text-[11px] tabular-nums text-text-muted">
+                {String(idx + 1).padStart(2, "0")}
+              </span>
+            </div>
+            <ul className="flex flex-col gap-1.5">
+              {col.notes.map((note) => (
+                <li
+                  key={note}
+                  className={cn(
+                    "rounded-md border px-2 py-1.5 text-xs leading-snug",
+                    col.accent === "cobalt"
+                      ? "border-accent-strong/25 bg-accent-strong/5 text-text-primary"
+                      : "border-border-subtle bg-surface-sunken text-text-secondary",
+                  )}
+                >
+                  {note}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+
+      {flowNodes?.length ? (
+        <div className="flex flex-col gap-2 rounded-lg border border-border-subtle bg-surface-elevated p-3">
+          {flowTitle ? (
+            <p className="text-xs font-medium uppercase tracking-wider text-text-muted">
+              {flowTitle}
+            </p>
+          ) : null}
+          <ol className="flex flex-wrap items-center gap-2">
+            {flowNodes.map((item, i) => (
+              <li key={item.label} className="flex items-center gap-2">
+                <div className="flex flex-col gap-0.5">
+                  <span
+                    className={cn(
+                      "inline-flex items-center rounded-md border px-2.5 py-1 text-xs font-medium",
+                      item.kind === "decision"
+                        ? "border-accent-strong/50 bg-accent-strong/10 text-accent-strong"
+                        : item.kind === "end"
+                          ? "border-border-strong bg-text-primary text-text-inverse"
+                          : "border-border-subtle bg-surface text-text-primary",
+                    )}
+                  >
+                    {item.label}
+                  </span>
+                  {item.branch ? (
+                    <span className="text-[11px] text-text-muted">↳ {item.branch}</span>
+                  ) : null}
+                </div>
+                {i < flowNodes.length - 1 ? (
+                  <ArrowRight aria-hidden className="size-2 shrink-0 text-text-muted" />
+                ) : null}
+              </li>
+            ))}
+          </ol>
+        </div>
+      ) : null}
+
+      <figcaption className="text-sm leading-relaxed text-text-secondary">
+        {caption}
+      </figcaption>
+    </figure>
+  )
+}
+
+/**
+ * Low-fidelity structural wireframe blueprint showing layout zones and
+ * hierarchy before high-fidelity visual design.
+ */
+export function WireframeBlueprint({
+  title,
+  caption,
+  frames,
+}: {
+  title: string
+  caption: string
+  frames: {
+    name: string
+    role: string
+    zones: { label: string; detail: string; span?: "full" | "half" }[]
+  }[]
+}) {
+  return (
+    <figure className="flex flex-col gap-3 rounded-xl border border-border-subtle bg-surface p-3 sm:p-5">
+      <div className="flex flex-col gap-0.5">
+        <span className="text-[11px] font-medium uppercase tracking-wider text-text-muted">
+          Low-Fidelity Wireframes · Structure
+        </span>
+        <p className="font-display text-lg text-text-primary sm:text-xl">{title}</p>
+      </div>
+
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+        {frames.map((frame) => (
+          <div
+            key={frame.name}
+            className="flex flex-col gap-2 rounded-lg border border-dashed border-border-strong bg-surface-sunken/50 p-3"
+          >
+            <div className="flex items-center justify-between gap-2 border-b border-dashed border-border-strong pb-1.5">
+              <span className="text-xs font-semibold text-text-primary">{frame.name}</span>
+              <span className="text-[11px] text-text-muted">{frame.role}</span>
+            </div>
+            <div className="grid grid-cols-2 gap-1.5">
+              {frame.zones.map((zone) => (
+                <div
+                  key={zone.label}
+                  className={cn(
+                    "flex flex-col gap-0.5 rounded-md border border-dashed border-border-strong bg-surface-elevated p-2",
+                    zone.span === "full" ? "col-span-2" : "col-span-2 sm:col-span-1",
+                  )}
+                >
+                  <span className="text-[11px] font-medium uppercase tracking-wider text-text-muted">
+                    {zone.label}
+                  </span>
+                  <span className="text-xs leading-snug text-text-secondary">
+                    {zone.detail}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <figcaption className="text-sm leading-relaxed text-text-secondary">
+        {caption}
+      </figcaption>
+    </figure>
+  )
+}
+
