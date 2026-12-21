@@ -15,6 +15,9 @@ import type { StoryCaseStudy } from "@/types/story-case-study"
  * - Survey, competitive analysis, usability testing, WCAG audit and KPIs are
  *   shown as proposed or not measured, never as completed work.
  * - "Image to add" callouts mark where Naveen will supply screens.
+ * - Journey, state-model and UX-process images are redrawn in FigJam
+ *   ("Shenll HRMS · Case Study Flows & State Models", key 4mNMW0LaiXCvSsoKfU5mQa)
+ *   with the same steps and wording the page used as coded blocks.
  */
 export const hrmsCaseStudy: StoryCaseStudy = {
   slug: "shenll-hrms",
@@ -438,28 +441,14 @@ export const hrmsCaseStudy: StoryCaseStudy = {
           heading: "Employee leave request",
           blocks: [
             {
-              type: "flow",
-              label: "Leave request",
+              type: "figure",
+              src: "/images/projects/hrms-journey-leave.webp",
+              width: 1600,
+              height: 1640,
+              alt: "Leave request swimlane with lanes Employee, System and Approver. 1 Employee opens Leave Management. 2 Selects leave type, dates and reason. 3 System records the request and its status. 4 Notifies the designated approver. 5 Approver reviews dates, leave balance, team availability and applicable policies. 6 Approves or rejects, and may add comments; if rejected, the employee is notified with the decision. 7 System: the employee gets the decision, and approved leave updates the leave balance and attendance records.",
+              label: "Redrawn in FigJam from the design document",
               caption: "Illustrative: the approval hierarchy and leave-policy rules vary by company.",
-              steps: [
-                { actor: "Employee", text: "Opens Leave Management." },
-                { actor: "Employee", text: "Selects leave type, dates and reason." },
-                { actor: "System", text: "Records the request and its status." },
-                { actor: "System", text: "Notifies the designated approver." },
-                {
-                  actor: "Approver",
-                  text: "Reviews dates, leave balance, team availability and applicable policies.",
-                },
-                {
-                  actor: "Approver",
-                  text: "Approves or rejects, and may add comments.",
-                  branch: { when: "Rejected", path: ["Employee notified with the decision"] },
-                },
-                {
-                  actor: "System",
-                  text: "Employee gets the decision. Approved leave updates the leave balance and attendance records.",
-                },
-              ],
+              annotations: [],
             },
             {
               type: "callout",
@@ -474,29 +463,14 @@ export const hrmsCaseStudy: StoryCaseStudy = {
           heading: "Task assignment and management",
           blocks: [
             {
-              type: "flow",
-              label: "Task lifecycle",
+              type: "figure",
+              src: "/images/projects/hrms-journey-task.webp",
+              width: 1600,
+              height: 2124,
+              alt: "Task lifecycle swimlane with lanes Manager / TL, Employee, Team Leader and System. 1 Manager creates a task with title, description, priority, project, owner and deadline. 2 Assigns the responsible team member. 3 Employee receives the task in their assigned-task list. 4 Starts work and sets the status to In Progress. 5 Adds comments, attachments and progress. 6 Team Leader reviews the work and gives feedback; if changes are requested, the task returns to In Progress. 7 Marks the task Completed after review. 8 System counts completed work toward project progress.",
+              label: "Redrawn in FigJam from the design document",
               caption: "From assignment to completed work counting toward project progress.",
-              steps: [
-                {
-                  actor: "Manager / TL",
-                  text: "Creates a task with title, description, priority, project, owner and deadline.",
-                },
-                { actor: "Manager / TL", text: "Assigns the responsible team member." },
-                { actor: "Employee", text: "Receives the task in their assigned-task list." },
-                { actor: "Employee", text: "Starts work and sets the status to In Progress." },
-                { actor: "Employee", text: "Adds comments, attachments and progress." },
-                {
-                  actor: "Team Leader",
-                  text: "Reviews the work and gives feedback.",
-                  branch: { when: "Changes requested", path: ["Task returns to In Progress"] },
-                },
-                { actor: "Team Leader", text: "Marks the task Completed after review." },
-                {
-                  actor: "System",
-                  text: "Completed work counts toward project progress, by the product's calculation rules.",
-                },
-              ],
+              annotations: [],
             },
             {
               type: "callout",
@@ -511,29 +485,14 @@ export const hrmsCaseStudy: StoryCaseStudy = {
           heading: "Employee asset request",
           blocks: [
             {
-              type: "flow",
-              label: "Asset request",
+              type: "figure",
+              src: "/images/projects/hrms-journey-asset.webp",
+              width: 1600,
+              height: 2060,
+              alt: "Asset request swimlane with lanes Employee, System, Manager / HR and IT / Admin. 1 Employee opens Asset Requests. 2 Picks a device category: laptop, monitor, keyboard or mouse. 3 Gives the reason, required specifications and urgency. 4 System creates a unique request ID and initial status. 5 Manager or HR reviews the business need and authorization, if required. 6 IT checks inventory availability; if unavailable, the request moves to procurement or waiting. 7 IT allocates the device and records the assignment. 8 Employee receives the equipment and acknowledges receipt.",
+              label: "Redrawn in FigJam from the design document",
               caption: "Illustrative: who approves and who allocates can differ by company.",
-              steps: [
-                { actor: "Employee", text: "Opens Asset Requests." },
-                {
-                  actor: "Employee",
-                  text: "Picks a device category: laptop, monitor, keyboard or mouse.",
-                },
-                { actor: "Employee", text: "Gives the reason, required specifications and urgency." },
-                { actor: "System", text: "Creates a unique request ID and initial status." },
-                {
-                  actor: "Manager / HR",
-                  text: "Reviews the business need and authorization, if required.",
-                },
-                {
-                  actor: "IT / Admin",
-                  text: "Checks inventory availability.",
-                  branch: { when: "Unavailable", path: ["Request moves to procurement or waiting"] },
-                },
-                { actor: "IT / Admin", text: "Allocates the device and records the assignment." },
-                { actor: "Employee", text: "Receives the equipment and acknowledges receipt." },
-              ],
+              annotations: [],
             },
             {
               type: "callout",
@@ -548,29 +507,14 @@ export const hrmsCaseStudy: StoryCaseStudy = {
           heading: "Employee device support ticket",
           blocks: [
             {
-              type: "flow",
-              label: "Support ticket",
+              type: "figure",
+              src: "/images/projects/hrms-journey-ticket.webp",
+              width: 1600,
+              height: 2124,
+              alt: "Support ticket swimlane with lanes Employee, System, IT / Admin and Support. 1 Employee opens Support and selects Raise a Ticket. 2 Picks a category: hardware, software, network, account access or other. 3 Enters issue details, device name or asset ID, impact and attachments. 4 System creates a unique ticket ID and initial status. 5 IT assigns the ticket to a support person. 6 Support investigates and updates progress, comments and resolution. 7 Employee verifies whether the issue is resolved; if not, the ticket goes back to support. 8 System closes the ticket with a resolution record.",
+              label: "Redrawn in FigJam from the design document",
               caption: "From raising an issue to a closed ticket with a resolution record.",
-              steps: [
-                { actor: "Employee", text: "Opens Support and selects Raise a Ticket." },
-                {
-                  actor: "Employee",
-                  text: "Picks a category: hardware, software, network, account access or other.",
-                },
-                {
-                  actor: "Employee",
-                  text: "Enters issue details, device name or asset ID, impact and attachments.",
-                },
-                { actor: "System", text: "Creates a unique ticket ID and initial status." },
-                { actor: "IT / Admin", text: "Assigns the ticket to a support person." },
-                { actor: "Support", text: "Investigates and updates progress, comments and resolution." },
-                {
-                  actor: "Employee",
-                  text: "Verifies whether the issue is resolved.",
-                  branch: { when: "Not resolved", path: ["Ticket goes back to support"] },
-                },
-                { actor: "System", text: "Closes the ticket with a resolution record." },
-              ],
+              annotations: [],
             },
             {
               type: "callout",
@@ -787,60 +731,24 @@ export const hrmsCaseStudy: StoryCaseStudy = {
               ],
             },
             {
-              type: "figjam",
-              title: "HRMS UX process & user flow mapping",
-              caption:
-                "How discovery, lifecycle states, information architecture and user flows were mapped in FigJam before high-fidelity UI.",
-              phases: [
-                {
-                  phase: "Discover",
-                  notes: [
-                    "Interviewed the HR team and the Managing Director",
-                    "Identified dependencies between attendance, leave & pay",
-                    "Listed blockers where records waited without an owner",
-                  ],
-                },
-                {
-                  phase: "Define States & IA",
-                  notes: [
-                    "Grouped navigation by weekly jobs, not DB tables",
-                    "Defined employee lifecycle states",
-                    "Separated HR Admin, Manager & Employee permissions",
-                  ],
-                  accent: "cobalt",
-                },
-                {
-                  phase: "User Flows & Wireframes",
-                  notes: [
-                    "Mapped onboarding branches (HR-filled vs self-service)",
-                    "Drafted leave, task, asset and ticket flows",
-                    "Drafted lo-fi stepper & payroll review wireframes",
-                  ],
-                },
-                {
-                  phase: "Prototype & Hand Off",
-                  notes: [
-                    "Standardized status badges across modules",
-                    "Shared interactive prototypes with engineering",
-                  ],
-                },
-              ],
-              flowTitle: "Employee onboarding user flow",
-              flowNodes: [
-                { label: "HR creates record", kind: "start" },
-                {
-                  label: "Self-service invite?",
-                  kind: "decision",
-                  branch: "If no: HR enters full profile",
-                },
-                { label: "Employee completes profile", kind: "step" },
-                {
-                  label: "HR reviews",
-                  kind: "decision",
-                  branch: "If rejected: return for edit",
-                },
-                { label: "Employee activated", kind: "end" },
-              ],
+              type: "figure",
+              src: "/images/projects/hrms-ux-process.webp",
+              width: 1600,
+              height: 716,
+              alt: "UX process board in four phases. 01 Discover: interviewed the HR team and the Managing Director; identified dependencies between attendance, leave and pay; listed blockers where records waited without an owner. 02 Define States and IA (highlighted): grouped navigation by weekly jobs, not database tables; defined employee lifecycle states; separated HR Admin, Manager and Employee permissions. 03 User Flows and Wireframes: mapped onboarding branches; drafted leave, task, asset and ticket flows; drafted lo-fi stepper and payroll review wireframes. 04 Prototype and Hand Off: standardized status badges across modules; shared interactive prototypes with engineering.",
+              label: "Redrawn in FigJam from the design document",
+              caption: "How discovery, lifecycle states, information architecture and user flows were mapped in FigJam before high-fidelity UI.",
+              annotations: [],
+            },
+            {
+              type: "figure",
+              src: "/images/projects/hrms-onboarding-flow.webp",
+              width: 1600,
+              height: 486,
+              alt: "Employee onboarding flow: HR creates record, then the decision Self-service invite? If no, HR enters the full profile. Then Employee completes profile, then the decision HR reviews. If rejected, the profile returns to the employee for edit. Finally, Employee activated.",
+              label: "Redrawn in FigJam from the design document",
+              caption: "Employee onboarding user flow: HR-filled and self-service branches, with a review loop before activation.",
+              annotations: [],
             },
             {
               type: "wireframe",
@@ -1083,42 +991,34 @@ export const hrmsCaseStudy: StoryCaseStudy = {
           heading: "Workflow state models",
           blocks: [
             {
-              type: "states",
-              label: "Leave approval",
+              type: "figure",
+              src: "/images/projects/hrms-states-leave.webp",
+              width: 1600,
+              height: 394,
+              alt: "Leave approval states in order: Draft, Submitted, Pending Approval, Approved, Leave Balance Updated. From Pending Approval the alternative outcome is Rejected, with the employee notified, or Cancelled.",
+              label: "Redrawn in FigJam from the design document",
               caption: "Leave request states, with the alternative outcomes.",
-              states: [
-                { name: "Draft" },
-                { name: "Submitted" },
-                { name: "Pending Approval", exception: "Rejected → employee notified; or Cancelled" },
-                { name: "Approved" },
-                { name: "Leave Balance Updated" },
-              ],
+              annotations: [],
             },
             {
-              type: "states",
-              label: "Asset request",
+              type: "figure",
+              src: "/images/projects/hrms-states-asset.webp",
+              width: 1600,
+              height: 394,
+              alt: "Asset request states in order: Submitted, Pending Review, Approved, Availability Check, Allocation, Acknowledged. Pending Review can end in Rejected. Availability Check, if unavailable, goes to Procurement Pending.",
+              label: "Redrawn in FigJam from the design document",
               caption: "Asset request states, with the alternative outcomes.",
-              states: [
-                { name: "Submitted" },
-                { name: "Pending Review", exception: "Rejected" },
-                { name: "Approved" },
-                { name: "Availability Check", exception: "Unavailable → Procurement Pending" },
-                { name: "Allocation" },
-                { name: "Acknowledged" },
-              ],
+              annotations: [],
             },
             {
-              type: "states",
-              label: "Task lifecycle",
+              type: "figure",
+              src: "/images/projects/hrms-states-task.webp",
+              width: 1600,
+              height: 394,
+              alt: "Task states in order: Created, Assigned, To Do, In Progress, In Review, Completed. From In Review, Changes Requested sends the task back to In Progress.",
+              label: "Redrawn in FigJam from the design document",
               caption: "Task states, with the review loop.",
-              states: [
-                { name: "Created" },
-                { name: "Assigned" },
-                { name: "To Do" },
-                { name: "In Progress" },
-                { name: "In Review", exception: "Changes Requested → back to In Progress" },
-                { name: "Completed" },
-              ],
+              annotations: [],
             },
             {
               type: "callout",
