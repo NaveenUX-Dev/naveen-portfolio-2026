@@ -1,0 +1,59 @@
+/* Linear — applied to case-study pages only (from agents/awesome-design-md,
+   design-md/linear.app/DESIGN.md). Always dark: near-black canvas, a charcoal
+   surface ladder, hairline borders, one lavender accent, no shadows.
+   Activated by any element with data-theme="linear" on the page, so the
+   header and footer switch with it. */
+
+html:has([data-theme="linear"]) {
+  --background: #010102;
+  --background-alt: #0f1011;
+  --foreground: #f7f8f8;
+
+  --surface: #0f1011;
+  --surface-elevated: #141516;
+  --surface-sunken: #08090a;
+
+  --text-primary: #f7f8f8;
+  --text-secondary: #d0d6e0;
+  --text-muted: #8a8f98;
+  --text-inverse: #010102;
+
+  --border-subtle: #23252a;
+  --border-strong: #34343a;
+
+  /* Linear's #5e6ad2 is only 4.4:1 against the dark text this site puts on
+     accent fills, so fills use its lighter #828fff (7.3:1); #5e6ad2 stays
+     on the focus ring. */
+  --accent: #9aa3ff;
+  --accent-strong: #828fff;
+  --focus-ring: #5e6ad2;
+
+  --success: #27a644;
+  --warning: #e0a84f;
+  --danger: #f08a74;
+
+  --glass-fill: rgba(255, 255, 255, 0.04);
+  --glass-border: rgba(255, 255, 255, 0.08);
+
+  /* Depth comes from the surface ladder and hairlines, not shadows. */
+  --shadow-sm: 0 0 #0000;
+  --shadow-md: 0 0 #0000;
+  --shadow-lg: 0 0 #0000;
+
+  /* 6 / 8 / 12 / 16: tags, buttons, cards, screenshot panels. */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 16px;
+
+  /* Inter is the substitute Linear's DESIGN.md names for its display face. */
+  --font-heading: var(--font-neutral);
+
+  /* next-themes writes color-scheme inline on <html>. */
+  color-scheme: dark !important;
+}
+
+html:has([data-theme="linear"]) :is(h1, h2) {
+  letter-spacing: -0.035em;
+}

@@ -38,7 +38,7 @@ export function StoryCaseStudyPage({ study }: { study: StoryCaseStudy }) {
     <>
       <ChapterProgress chapters={chapters} />
 
-      <ContentContainer className="py-8 sm:py-12">
+      <ContentContainer data-theme="linear" className="py-8 sm:py-12">
         <CaseStudyLayout
           title={study.eyebrow.split(" · ")[0]}
           sidebar={<ChapterNav chapters={chapters} />}
