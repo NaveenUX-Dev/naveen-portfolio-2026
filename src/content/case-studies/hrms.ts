@@ -18,6 +18,9 @@ import type { StoryCaseStudy } from "@/types/story-case-study"
  * - Journey, state-model, UX-process and stepper-wireframe images are redrawn in FigJam
  *   ("Shenll HRMS · Case Study Flows & State Models", key 4mNMW0LaiXCvSsoKfU5mQa)
  *   with the same steps and wording the page used as coded blocks.
+ * - Design system images come from the "Design System" page of the HRMS design file
+ *   (key t4oceSIW4MplzZiHjDJAvv). Audit counts were measured on 2026-12-22 over 158
+ *   full-size frames. Existing screens are not migrated; no adoption is claimed.
  */
 export const hrmsCaseStudy: StoryCaseStudy = {
   slug: "shenll-hrms",
@@ -73,6 +76,10 @@ export const hrmsCaseStudy: StoryCaseStudy = {
       {
         text: "Explicit states for leave, asset requests and tasks.",
         target: "state-models",
+      },
+      {
+        text: "Six status tones shared by every module, chosen by meaning.",
+        target: "design-system",
       },
     ],
   },
@@ -797,6 +804,93 @@ export const hrmsCaseStudy: StoryCaseStudy = {
           ],
         },
         {
+          id: "design-system",
+          label: "Design system",
+          heading: "One system, built from the screens we already had",
+          blocks: [
+            {
+              type: "prose",
+              paragraphs: [
+                "The product grew module by module, and the design file grew with it. There were badges, alerts, dialogs and an icon set, but no shared colour or text styles, so each new screen copied values from an older one.",
+                "I did not start the system from a blank page. I counted what the finished screens were using, kept the values that worked, and merged the near-duplicates.",
+              ],
+            },
+            {
+              type: "figure",
+              src: "/images/projects/hrms-ds-audit.webp",
+              width: 1920,
+              height: 1336,
+              alt: "Audit table comparing 158 full-size screens with the new system. Colours: 310 found, 26 in the system. Type settings: 123 found, 8 in the system. Corner radii: 49 found, 4 in the system. Shadows: 50 found, 2 in the system. Badge labels: 49 found, 6 tones in the system. Below, the On-Hold badge is shown in two yellows and a grey, replaced by one amber badge.",
+              label: "Design system page in the HRMS Figma file",
+              caption: "Step 1, audit. The same On-Hold label had been drawn in three colours.",
+              annotations: [],
+            },
+            {
+              type: "figure",
+              src: "/images/projects/hrms-ds-colour.webp",
+              width: 1920,
+              height: 1840,
+              alt: "Colour sheet. Blue, gray, green, amber, red and purple swatches with their hex values. Below, six roles with measured contrast: primary text 15.4 to 1, secondary text 6.5, muted text 5.1, primary action 6.4, danger action 4.8, selected item 5.8.",
+              label: "Design system page in the HRMS Figma file",
+              caption: "Step 2, foundations. The brand blue stayed. Components use a role such as primary action, never a raw value.",
+              annotations: [],
+            },
+            {
+              type: "figure",
+              src: "/images/projects/hrms-ds-type.webp",
+              width: 1920,
+              height: 1628,
+              alt: "Type and layout sheet. Eight Inter text styles from Heading/Page at 20 px to Caption/Default at 12 px, each with its use. Spacing steps of 4, 8, 12, 16, 20, 24, 32 and 40. Corner radii of 4, 8, 12 and full. Two shadows, Card and Overlay.",
+              label: "Design system page in the HRMS Figma file",
+              caption: "Eight text styles with a 12 px minimum. Many table labels had been smaller than that.",
+              annotations: [],
+            },
+            {
+              type: "figure",
+              src: "/images/projects/hrms-ds-components.webp",
+              width: 1920,
+              height: 2148,
+              alt: "Component sheet. Primary, secondary and danger buttons in default, hover, keyboard focus and disabled states. Checkboxes, tabs with counts, form steps and priority badges. Text fields in default, focus and error states. Info, success, warning and danger alerts. A confirm dialog for approving leave and a destructive dialog for deleting a record.",
+              label: "Design system page in the HRMS Figma file",
+              caption: "Step 3, components. Eleven component sets, including keyboard focus and error states.",
+              annotations: [],
+            },
+            { type: "subheading", text: "The decision that mattered most: one status language" },
+            {
+              type: "prose",
+              paragraphs: [
+                "Almost every HRMS screen shows a status. The old badges chose a colour per list, so people had to relearn colours between modules. I sorted every status by what it means for the person reading it, which left six tones.",
+                "The old badge text was also too pale. The four main colours measured between 2.1 and 3.4 to 1 against their backgrounds, where WCAG 2.2 AA asks for 4.5. The new ones measure 5.8 or higher.",
+              ],
+            },
+            {
+              type: "figure",
+              src: "/images/projects/hrms-ds-status.webp",
+              width: 1920,
+              height: 1664,
+              alt: "Status mapping. Info means moving along, for example New, Open and In progress. Success means finished with a good result, for example Approved and Completed. Warning means someone needs to act, for example Pending and On hold. Review means waiting for a judgement, for example Client review. Danger means stopped or failed, for example Rejected. Neutral means no longer active, for example Closed. Badge text contrast before and after: blue 2.9 to 5.8, green 2.6 to 6.3, amber 2.1 to 6.1, red 3.4 to 6.2.",
+              label: "Design system page in the HRMS Figma file",
+              caption: "38 status labels mapped to six tones. Priority has its own badge, with bars as well as colour.",
+              annotations: [],
+            },
+            {
+              type: "figure",
+              src: "/images/projects/hrms-ds-in-use.webp",
+              width: 1920,
+              height: 1480,
+              alt: "Example leave requests page with a side menu, an Add request button, a warning alert saying two requests are waiting, tabs for All, Pending and Approved, and a table of four sample employees with Pending, Approved and Declined badges.",
+              label: "Example composition · sample data",
+              caption: "Step 4, a test: one leave approval page built only from the components.",
+              annotations: [],
+            },
+            {
+              type: "callout",
+              label: "Where it stands",
+              text: "The system lives in the HRMS Figma file. Existing screens have not been moved to it yet, so I am not claiming time saved or adoption. The next step is to move one module, leave, and fix whatever the components cannot handle.",
+            },
+          ],
+        },
+        {
           id: "prototyping",
           label: "Prototyping",
           heading: "Prototypes of whole workflows, not single screens",
@@ -999,7 +1093,7 @@ export const hrmsCaseStudy: StoryCaseStudy = {
             {
               type: "callout",
               label: "Image to add",
-              text: "Developer handoff, component library, annotated design specifications, or implementation screenshots.",
+              text: "Developer handoff, annotated design specifications, or implementation screenshots.",
             },
           ],
         },
