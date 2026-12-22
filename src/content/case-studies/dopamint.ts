@@ -1,128 +1,107 @@
 import type { StoryCaseStudy } from "@/types/story-case-study"
 
 /**
- * Dopamint — AI Product Design + Design Engineering case study.
+ * Dopamint: product design and frontend engineering case study.
  *
- * Positioned around: "I used AI not only to design the product, but also to
- * research, explore interaction patterns, generate and refine UI, implement
- * the frontend, connect real APIs, and validate the product through an
- * AI-assisted development workflow."
+ * Source: "Dopamint_Storytelling_Case_Study.docx" (Naveen, 2026-12), sections
+ * 01–13. The guidance sections (screenshot plan, caption template, publishing
+ * checklist, appendix) are not published.
  *
- * Uses the same StoryCaseStudy format as HRMS and Megathil.
+ * Evidence rules carried over from the document:
+ * - No user interviews, usability results, launch metrics or completed QA are
+ *   claimed. Discovery and validation are presented as an approach and a plan.
+ * - The JSON-driven chat and the Qwen3 / OpenRouter context are project
+ *   context; typed contracts, validation and status reconciliation are
+ *   presented as the design direction, not as shipped guarantees.
+ * - "Image to add" callouts mark slots that need Naveen's own artefacts.
+ *
+ * Diagrams (complexity map, information architecture, journey map, status
+ * states, structural wireframe) are drawn in FigJam:
+ * "Dopamint · Case Study IA, Journeys & Wireframes" (key sblnsBzclQAN8sWIHo81LY).
+ * The information architecture follows the product's real primary navigation.
+ *
+ * The interactive deposit-recovery demo is kept from the earlier version.
  */
 export const dopamintCaseStudy: StoryCaseStudy = {
   slug: "dopamint",
   eyebrow: "Dopamint",
-  title: "Making AI-led crypto actions reviewable before anything moves",
+  title: "Making complex Web3 actions understandable and user-controlled",
   subtitle:
-    "Using AI to research, design, build, and iterate on a product where conversational intent becomes financial action.",
+    "A product design and frontend engineering story about an AI-powered Web3 product, and keeping consequential decisions with the user.",
   intro: [
-    "Dopamint is an AI-powered Web3 financial platform designed to make complex crypto interactions easier through conversational AI. Instead of forcing users to navigate multiple Web3 interfaces, Dopamint allows users to interact with financial functionality through natural language.",
-    "The challenge wasn't simply creating a chat interface. The real challenge was designing everything that happens after the user asks — the system needs to understand, collect information, retrieve trusted data, present an action, get confirmation, execute, communicate status, and update the user.",
-    "I worked across product design and implementation — owning UX architecture, AI interaction design, the design system, frontend development, and API integration. I used AI not just to build the product, but as part of the research, exploration, and design process itself.",
+    "I was working on Dopamint, an AI-powered Web3 product exploring how people could interact with wallets, portfolio information, agents and trading-related workflows through a more conversational experience.",
+    "At first glance the opportunity looked like a chat interface: let people describe what they want and let an AI assistant help. The deeper design challenge was not making chat look intelligent. It was making complicated and potentially consequential actions easier to understand without taking control away from the user.",
+    "Someone dealing with Web3 may need to think about an asset, wallet, network, permissions, fees, order details and transaction status. If those details are hidden inside a conversational reply, the experience may feel simple while the actual decision becomes harder to inspect. That became the lens for my work: simplify the journey, make important information visible at the right moment, and keep the user in control of decisions that matter.",
   ],
   question: {
-    label: "My design challenge",
-    text: "How can we make an AI-led financial journey easy to follow while keeping meaningful decisions with the user — and how can AI itself accelerate the design and development of that experience?",
+    label: "The problem I framed",
+    text: "How might I help users express Web3 intent naturally while making the assistant\u2019s interpretation, the data behind it and any consequential action clear enough for the user to review and control?",
   },
 
   facts: [
     {
       label: "Product",
-      value: "AI-powered Web3 financial platform — conversational crypto research and actions",
+      value: "Dopamint, an AI-powered Web3 / DeFi product",
     },
-    {
-      label: "Intended users",
-      value:
-        "People researching crypto and acting on their wallets through an AI chat, with different levels of crypto knowledge",
-    },
-    {
-      label: "My role",
-      value:
-        "AI Product Designer / Design Engineer — product UX, AI interaction design, UX architecture, UI design, design system, frontend development, API integration",
-    },
+    { label: "My role", value: "Product Designer + Frontend Developer" },
     { label: "Platform", value: "Web" },
     {
-      label: "Technology",
+      label: "Work areas",
       value:
-        "Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, TanStack Query, Vercel AI SDK, OpenRouter, Privy, viem, FastAPI, REST APIs, SSE/Streaming, Claude Code",
-    },
-    {
-      label: "Project stage",
-      value:
-        "Product in development; this case study presents design decisions, implementation direction, and the AI-assisted workflow behind it",
-    },
-    {
-      label: "Main problem",
-      value:
-        "A question and a financial transaction look alike in a chat. AI can understand intent but should not invent financial truth. The experience needs to translate conversational intent into safe, understandable workflows where the user retains control over consequential decisions.",
+        "Product framing, UX strategy, information architecture, user journeys, interaction design, Figma exploration and React / Next.js frontend work",
       wide: true,
     },
     {
-      label: "Key contributions",
+      label: "AI in the product",
       value:
-        "An AI-native interaction model for financial workflows. Intent-driven conversational UX with progressive information collection. Clear trust boundaries between AI interpretation and system-verified data. A design-to-code workflow using Claude Code with engineering discipline. Reusable frontend architecture for AI and Web3 experiences.",
+        "Qwen3 accessed through OpenRouter. The chat renders interface elements from JSON returned with the model response.",
       wide: true,
     },
     {
-      label: "Outcomes and limits",
+      label: "Design direction",
       value:
-        "A documented interaction model, working frontend architecture, and AI-assisted development workflow. The product is in development, so there are no verified launch metrics or usability-study results. Impact is demonstrated through the breadth of the system designed and the reasoning behind decisions.",
+        "A premium, compact Web3 / fintech UI: dark charcoal surfaces, emerald and mint accents, clear hierarchy and restrained decoration",
+      wide: true,
+    },
+    {
+      label: "Evidence boundary",
+      value:
+        "No verified user interviews, usability-study results, launch metrics or completed QA are claimed. The story describes design reasoning and product direction without inventing outcomes.",
       wide: true,
     },
   ],
 
   keyDecisions: {
-    heading: "Three decisions that shaped the product",
+    heading: "Decisions that shaped the experience",
     items: [
       {
-        text: "AI should understand intent — it should not invent financial truth.",
-        target: "trust-boundaries",
+        text: "Interpretation, review, approval and execution are separate steps, so convenience never removes control.",
+        target: "intent-to-action",
       },
       {
-        text: "Complex actions should become progressive, guided workflows.",
-        target: "ai-to-ui",
+        text: "The model chooses from supported components; the application owns data, rendering and execution.",
+        target: "ai-as-interface",
       },
       {
-        text: "AI-assisted development requires human ownership of product decisions and quality.",
-        target: "ai-dev-workflow",
+        text: "Status comes from the execution service, never from assistant text. Pending is not success.",
+        target: "action-status",
       },
     ],
   },
 
   groups: [
-    /* ================================================================
-       01 — THE PRODUCT & CHALLENGE
-       ================================================================ */
+    /* 01 — STORY */
     {
-      id: "product",
+      id: "story",
       index: "01",
-      label: "The product",
+      label: "Snapshot",
       sections: [
         {
-          id: "what-is-dopamint",
+          id: "snapshot",
           index: "01",
-          label: "What is Dopamint",
-          heading:
-            "An AI experience where users express intent and the system handles complexity.",
+          label: "Project snapshot",
+          heading: "One conversational home for questions, data and actions.",
           blocks: [
-            {
-              type: "prose",
-              paragraphs: [
-                "Dopamint brings crypto research and financial actions into a conversational interface. A person might ask about a token, inspect their wallet, request a swap, or deposit funds — all from the same chat.",
-                "For example, a user might say:",
-              ],
-            },
-            {
-              type: "quote",
-              text: "\u201cSwap 5 USDC to ETH.\u201d",
-            },
-            {
-              type: "prose",
-              paragraphs: [
-                "The product should translate that intent into a safe, understandable workflow — without requiring the user to understand wallets, networks, gas fees, slippage, or transaction signing.",
-              ],
-            },
             {
               type: "figure",
               src: "/images/projects/dopamint-dashboard.webp",
@@ -131,405 +110,234 @@ export const dopamintCaseStudy: StoryCaseStudy = {
               alt: "Dopamint home screen titled Ask Dope, greeting wallet 0x123…cdef. A large composer asks anything about crypto and financial markets, with starter chips for Swap Tokens, Explore Crypto and My Portfolio. Below are reward cards for XP points, daily streak, referral earnings and leaderboard rank, and a Refer and earn banner. A left sidebar lists pinned and recent chats.",
               label: "Product UI · sample data",
               caption:
-                "One conversational home for research, wallet questions and actions.",
+                "Dopamint explores a conversational interface for navigating AI-assisted Web3 workflows.",
+              annotations: [],
+            },
+            {
+              type: "prose",
+              paragraphs: [
+                "My role combined product design and frontend development: product framing, UX structure, information architecture, user journeys, interaction design, Figma exploration and the React / Next.js frontend.",
+                "This case study reads as a sequence of design decisions. A few large screens and diagrams carry the evidence rather than a gallery of every screen.",
+              ],
+            },
+          ],
+        },
+      ],
+    },
+
+    /* 02 — COMPLEXITY */
+    {
+      id: "complexity",
+      index: "02",
+      label: "Complexity",
+      sections: [
+        {
+          id: "complexity-to-solve",
+          index: "02",
+          label: "The complexity I needed to solve",
+          heading:
+            "Not every message carries the same risk, so not every message should look like chat.",
+          blocks: [
+            {
+              type: "prose",
+              paragraphs: [
+                "The product brought several mental models into one experience. Users might be asking a question, reviewing data, choosing an agent, connecting a wallet or preparing a trade. Those activities do not carry the same level of risk, and they should not all look like ordinary chat messages.",
+              ],
+            },
+            {
+              type: "figure",
+              src: "/images/projects/dopamint-complexity-map.webp",
+              width: 1600,
+              height: 1414,
+              alt: "Diagram titled From intent to outcome: where complexity appears. Seven workflow steps run top to bottom: user intent, wallet and asset context, AI interpretation, review, approval, execution and status. Five steps point to a red risk box and a green design response. Context: which wallet, asset, account or network is meant; keep account context visible and name the data source. Ambiguity: a plain-language request may leave out an asset, amount or preference; ask one focused question instead of guessing. Trust: a generated answer is not verified financial or blockchain data; separate interpretation from trusted data. Control: asking a question is not intending to approve; show a structured preview and require explicit approval. State: submitted, pending, confirmed and failed differ; show the authoritative status and a next step.",
+              label: "Drawn in FigJam · working hypothesis",
+              caption:
+                "The challenge was connecting conversational intent to real Web3 context and action states.",
+              annotations: [],
+            },
+            {
+              type: "callout",
+              label: "The question that changed",
+              text: "From \u201cHow can I make the chat more engaging?\u201d to \u201cHow can I make each step understandable, inspectable and recoverable?\u201d",
+            },
+          ],
+        },
+      ],
+    },
+
+    /* 03 — PROBLEM & PRINCIPLES */
+    {
+      id: "problem",
+      index: "03",
+      label: "Problem",
+      sections: [
+        {
+          id: "problem-framed",
+          index: "03",
+          label: "The problem I framed",
+          heading: "A product hypothesis, and six principles to design by.",
+          blocks: [
+            {
+              type: "prose",
+              paragraphs: [
+                "I treated the problem as a product hypothesis rather than a proven research finding. The likely friction points came from the workflow itself: multiple systems, technical concepts, uncertain states and the need to decide with confidence. They still need to be tested with target users before they can be called validated pain points.",
+              ],
+            },
+            { type: "subheading", text: "The principles that guided the experience" },
+            {
+              type: "list",
+              items: [
+                "Clarify before assuming. If a request is incomplete or ambiguous, ask one useful question.",
+                "Show context before action. Make the relevant wallet, network, asset and parameters visible.",
+                "Separate generated language from verified data. A model response should not become the source of truth for execution.",
+                "Preview before commitment. Let users inspect the exact action and its important details.",
+                "Keep the user in control. Approval, rejection and editing should be explicit.",
+                "Be honest about status. Pending is not success, unknown is not failure, and nothing implies completion without verification.",
+              ],
+            },
+          ],
+        },
+      ],
+    },
+
+    /* 04 — DISCOVERY */
+    {
+      id: "discovery",
+      index: "04",
+      label: "Discovery",
+      sections: [
+        {
+          id: "discovery-approach",
+          index: "04",
+          label: "Discovery and design decisions",
+          heading: "A discovery approach, not a completed research study.",
+          blocks: [
+            {
+              type: "prose",
+              paragraphs: [
+                "The project record includes a competitor shortlist and a set of research questions, but no interview transcripts or usability-study report. So this is the discovery approach and how it informs the design, not research results.",
+              ],
+            },
+            {
+              type: "table",
+              caption: "What I needed to understand, and how it shapes the design",
+              columns: ["Question", "How I'd check it · what it informs"],
+              rows: [
+                [
+                  "How people complete Web3 tasks today",
+                  "Walk through portfolio review, wallet connection and transaction preparation · map real steps, workarounds and hesitation.",
+                ],
+                [
+                  "What users expect an agent to do",
+                  "Ask where people want automation and where they expect confirmation · define delegation and approval boundaries.",
+                ],
+                [
+                  "What information supports trust",
+                  "Check which details people need before acting: account, network, asset, fee, destination, status · prioritise decision-critical information.",
+                ],
+                [
+                  "How users recover from problems",
+                  "Explore pending, failed, rejected, disconnected and unknown outcomes · design useful recovery states, not generic errors.",
+                ],
+                [
+                  "How other products communicate complex actions",
+                  "Review conversational AI, wallet and trading patterns · borrow conventions only when they fit Dopamint.",
+                ],
+              ],
+            },
+            {
+              type: "prose",
+              paragraphs: [
+                "References in the project included Minara AI, ChatGPT Apps and other tool-based assistants, Vercel AI SDK, assistant-ui, Coinbase, Hyperliquid, Aster and Privy. They are research references, not a completed comparison.",
+              ],
+            },
+            {
+              type: "callout",
+              label: "Image to add",
+              text: "Research and reference board: competitor screenshots with source names, capture dates, short notes and the interaction patterns studied.",
+            },
+          ],
+        },
+      ],
+    },
+
+    /* 05 — STRUCTURE */
+    {
+      id: "structure",
+      index: "05",
+      label: "Structure",
+      sections: [
+        {
+          id: "information-architecture",
+          index: "05",
+          label: "Turning the product into a clearer structure",
+          heading:
+            "Navigation for finding things; a workspace for the task in hand.",
+          blocks: [
+            {
+              type: "prose",
+              paragraphs: [
+                "Dopamint spans several related activities: conversation, agents, wallet context, portfolio information, and trading or payment workflows. The structure has to tell people where they are and what kind of task they are doing, while keeping a consistent sense of account context.",
+                "The direction was compact and task-focused. Navigation makes major destinations discoverable, the working area prioritises the current task, and secondary details appear when they help a decision rather than compete with it.",
+              ],
+            },
+            {
+              type: "figure",
+              src: "/images/projects/dopamint-information-architecture.webp",
+              width: 1600,
+              height: 1078,
+              alt: "Information architecture diagram. Dopamint sits above a persistent account context bar: signed-in account and connected wallet, credits and saved conversations stay available in every area. Six groups branch from it. Workspace: Dashboard (AI chat home and saved conversations), Institution (AI roundtable), Paper Trading. Trade: Hyperliquid perpetuals, Coinbase, Aster perpetuals, Lighter Binary Options. AI Messaging: iMessage, WhatsApp (soon), Telegram (soon). Ecosystem: x402 Marketplace, Agent Tools (automations), Webhooks. Rewards: Leaderboard, Refer and Earn, Points and XP, Spin and Earn. Account: Subscription, Buy Credits, Portfolio (wallet details), Settings. Dashed items are behind a feature flag or marked Soon.",
+              label: "Drawn in FigJam · current navigation",
+              caption:
+                "The current structure, taken from the product\u2019s primary navigation. Account context stays constant while the workspace changes with the task.",
               annotations: [],
             },
           ],
         },
-        {
-          id: "challenge",
-          index: "02",
-          label: "The challenge",
-          heading:
-            "Web3 financial products expose users to unnecessary complexity.",
-          blocks: [
-            {
-              type: "prose",
-              paragraphs: [
-                "A simple task such as swapping tokens can require users to understand wallets, networks, token balances, token addresses, gas fees, slippage, price impact, minimum received, transaction signing, and blockchain confirmation.",
-                "For experienced crypto users, these concepts are familiar. For mainstream users, they create significant cognitive load.",
-                "Instead of making the user understand the underlying infrastructure, Dopamint should allow the user to express their **intent** — and the product should handle the rest.",
-              ],
-            },
-            {
-              type: "compare",
-              caption: "The traditional approach versus the AI-native approach Dopamint chose.",
-              sides: [
-                {
-                  label: "Traditional Web3",
-                  steps: [
-                    "Open dashboard",
-                    "Connect wallet",
-                    "Select token",
-                    "Select network",
-                    "Enter amount",
-                    "Review details",
-                    "Confirm transaction",
-                  ],
-                  note: "User must navigate every technical layer.",
-                },
-                {
-                  label: "Dopamint AI-native",
-                  steps: [
-                    "Express intent",
-                    "AI understands request",
-                    "Missing information collected",
-                    "Interactive UI presented",
-                    "Quote retrieved",
-                    "User confirms",
-                    "Transaction executed",
-                  ],
-                  note: "Complexity is handled by the system, not the user.",
-                },
-              ],
-            },
-          ],
-        },
       ],
     },
 
-    /* ================================================================
-       02 — MY ROLE
-       ================================================================ */
+    /* 06 — INTENT TO CONTROLLED ACTION */
     {
-      id: "role",
-      index: "02",
-      label: "My role",
+      id: "interaction",
+      index: "06",
+      label: "Key interaction",
       sections: [
         {
-          id: "what-i-did",
-          index: "03",
-          label: "Product + AI + UX + Engineering",
+          id: "intent-to-action",
+          index: "06",
+          label: "From intent to controlled action",
           heading:
-            "I worked across product design, AI interaction design, and frontend implementation.",
-          blocks: [
-            {
-              type: "prose",
-              paragraphs: [
-                "This project expanded my role beyond traditional product design. I worked at the intersection of UX, product thinking, AI behaviour, data architecture, and frontend engineering.",
-              ],
-            },
-            {
-              type: "clusters",
-              caption: "Responsibilities across three disciplines.",
-              groups: [
-                {
-                  name: "Product design",
-                  items: [
-                    "Product requirements analysis",
-                    "User flows and information architecture",
-                    "Conversational UX",
-                    "Interaction design",
-                    "Web3/FinTech workflows",
-                    "Edge cases and error states",
-                    "Responsive design",
-                  ],
-                },
-                {
-                  name: "AI product design",
-                  items: [
-                    "Intent-driven interactions",
-                    "AI → UI state mapping",
-                    "Structured AI responses",
-                    "Streaming response UX",
-                    "Missing-information flows",
-                    "Human-in-the-loop confirmations",
-                    "Tool/action states",
-                  ],
-                },
-                {
-                  name: "Design engineering",
-                  items: [
-                    "Next.js / React / TypeScript",
-                    "Tailwind CSS / shadcn/ui / design tokens",
-                    "TanStack Query",
-                    "Vercel AI SDK / OpenRouter",
-                    "Privy / viem (Web3)",
-                    "FastAPI / REST / SSE integration",
-                    "BFF architecture",
-                  ],
-                },
-              ],
-            },
-            {
-              type: "figjam",
-              title: "Dopamint UX Process & Conversational Action Flow",
-              caption:
-                "FigJam mapping of how natural-language crypto intent is separated from verified wallet quotes and user-signed execution.",
-              phases: [
-                {
-                  phase: "Intent & Trust Boundaries",
-                  notes: [
-                    "Separated read-only research from wallet transactions",
-                    "Defined rule: AI interprets intent, backend verifies quotes",
-                    "Mapped insufficient-balance and slippage edge cases",
-                  ],
-                },
-                {
-                  phase: "Information Architecture",
-                  notes: [
-                    "Unified Chat Workspace + persistent Wallet Context",
-                    "Inline Structured Action Cards (Swap / Bundle / Market)",
-                    "Dedicated Deposit Recovery flow when funds are short",
-                  ],
-                  accent: "cobalt",
-                },
-                {
-                  phase: "User Flows & Wireframes",
-                  notes: [
-                    "Ask → Collect missing params → Review quote → Sign",
-                    "Recovery branch: Insufficient funds → QR / Deposit → Retry",
-                    "Lo-fi wireframes for chat stream + confirmation card states",
-                  ],
-                },
-                {
-                  phase: "Design-to-Code",
-                  notes: [
-                    "Built streaming chat UI in Next.js + Vercel AI SDK",
-                    "Connected OpenRouter LLM + Privy/viem wallet signing",
-                    "Verified loading, pending, signed, and error states",
-                  ],
-                },
-              ],
-              flowTitle: "Conversational Swap & Deposit Recovery User Flow",
-              flowNodes: [
-                { label: "User asks to swap", kind: "start" },
-                { label: "AI parses intent", kind: "step" },
-                { label: "Sufficient balance?", kind: "decision", branch: "If no: Deposit recovery card" },
-                { label: "Review quote & fee", kind: "step" },
-                { label: "User confirms & signs", kind: "end" },
-              ],
-            },
-            {
-              type: "tree",
-              root: "Dopamint Information Architecture",
-              items: [
-                "Conversational Workspace · Natural-language prompt, streaming replies, thread history",
-                "Wallet Context · Connected address, network (Base), token balances",
-                "Market Intelligence · Token lookup, price/route cards, sourced market data",
-                "Action Review Cards · Swap confirmation, fee/rate breakdown, Cancel / Confirm",
-                "Deposit Recovery · Shortfall alert, QR / address copy, resume swap state",
-              ],
-              caption:
-                "Information architecture keeping wallet truth, market research, and transaction confirmation distinct inside one conversational workspace.",
-            },
-            {
-              type: "wireframe",
-              title: "Structural Wireframes — Chat Stream & Inline Action Review",
-              caption:
-                "Low-fidelity wireframe structure separating conversational prose from high-stakes transaction review and recovery cards.",
-              frames: [
-                {
-                  name: "Conversational Swap Review",
-                  role: "Wallet User",
-                  zones: [
-                    { label: "Top Bar", detail: "Active wallet badge, network selector, balance summary", span: "full" },
-                    { label: "Message Thread", detail: "User intent prompt + AI reasoning / parameter check", span: "half" },
-                    { label: "Structured Review Card", detail: "Pay/Receive amounts, route, gas fee, Cancel & Confirm", span: "half" },
-                    { label: "Composer", detail: "Prompt input + suggested follow-up actions", span: "full" },
-                  ],
-                },
-                {
-                  name: "Insufficient Balance Recovery",
-                  role: "Wallet User",
-                  zones: [
-                    { label: "Warning Header", detail: "Exact shortfall amount vs available wallet balance", span: "full" },
-                    { label: "Deposit Panel", detail: "Wallet address + QR stand-in for funding", span: "half" },
-                    { label: "Resume Action", detail: "Recheck balance & return to pending swap quote", span: "half" },
-                  ],
-                },
-              ],
-            },
-          ],
-        },
-      ],
-    },
-
-    /* ================================================================
-       03 — THE AI-FIRST APPROACH
-       ================================================================ */
-    {
-      id: "ai-approach",
-      index: "03",
-      label: "AI-first approach",
-      sections: [
-        {
-          id: "ai-first-methodology",
-          index: "04",
-          label: "My AI-first methodology",
-          heading:
-            "AI became part of the design process — not a separate tool at the end.",
-          blocks: [
-            {
-              type: "prose",
-              paragraphs: [
-                "One of the most interesting aspects of this project was that I didn't use AI only for development. I used AI throughout the product design process — for research, UX exploration, concept generation, critique, and iteration.",
-              ],
-            },
-            {
-              type: "flow",
-              label: "My AI-assisted design workflow",
-              caption:
-                "AI accelerated every phase, from research through implementation.",
-              steps: [
-                { text: "Research with AI", actor: "AI" },
-                { text: "Understand the problem" },
-                { text: "Define product requirements" },
-                { text: "Explore UX with AI", actor: "AI" },
-                { text: "Generate concepts" },
-                { text: "Critique and refine" },
-                { text: "Design in Figma" },
-                { text: "Prototype" },
-                { text: "Build with AI-assisted code", actor: "AI" },
-                { text: "Test with real APIs" },
-                {
-                  text: "Iterate",
-                  branch: {
-                    when: "When feedback changes the approach",
-                    path: ["Revisit the design or implementation"],
-                  },
-                },
-              ],
-            },
-            {
-              type: "prose",
-              paragraphs: [
-                "I used AI to accelerate research around AI financial assistants, crypto wallets, Web3 onboarding, conversational interfaces, portfolio experiences, swap and deposit flows, reward systems, and AI agent interactions.",
-                "Rather than asking \u201cDesign a crypto dashboard,\u201d I broke the problem down into product reasoning questions:",
-              ],
-            },
-            {
-              type: "list",
-              items: [
-                "What information does a user need before confirming a token swap?",
-                "What information should be trusted from the blockchain versus generated by the AI?",
-                "What should happen if the user provides an incomplete swap request?",
-                "How should the interface communicate a pending versus confirmed transaction?",
-              ],
-            },
-            {
-              type: "prose",
-              paragraphs: [
-                "This helped me move from **visual inspiration to product reasoning** — and the AI became a thinking partner rather than just a code generator.",
-              ],
-            },
-          ],
-        },
-      ],
-    },
-
-    /* ================================================================
-       04 — AI → UI ARCHITECTURE
-       ================================================================ */
-    {
-      id: "ai-ui",
-      index: "04",
-      label: "AI → UI",
-      sections: [
-        {
-          id: "ai-to-ui",
-          index: "05",
-          label: "The core product architecture",
-          heading:
-            "From conversation to interface: structured data drives interactive UI.",
+            "Interpretation, review, approval and execution as separate steps.",
           variant: "decision",
           blocks: [
             {
               type: "prose",
               paragraphs: [
-                "One of the key design decisions was: **don\u2019t make the user type everything.** If the user says \u201cSwap,\u201d the AI shouldn\u2019t respond with technical terminology. Instead, the experience should progressively collect missing information through interactive UI.",
-                "This became the most important pattern in the product — the AI provides structured information that the frontend interprets and renders as the appropriate UI component.",
+                "The clearest way to explain the design is one end-to-end journey. A person expresses an intent in natural language. The system interprets it, asks for missing details, retrieves the relevant context and presents a structured proposal. The person reviews it and explicitly approves or rejects it. Only then does the execution layer proceed, and the interface reports the verified result.",
               ],
             },
             {
-              type: "flow",
-              label: "AI → UI → Action pipeline",
+              type: "figure",
+              src: "/images/projects/dopamint-journey-map.webp",
+              width: 1600,
+              height: 1274,
+              alt: "Journey map titled From intent to controlled action, with three columns: step, what the user needs, and what the interface communicates. 1 Express intent: a natural way to describe the task; the request was received and nothing has executed. 2 Interpret: confidence the assistant understood; a concise interpretation and one focused question if something is missing. 3 Verify context: confidence the right account and data are used; wallet, network, asset and data source. 4 Preview: a chance to inspect exact parameters; asset, side, amount, order type, wallet, network and costs. 5 Approve or reject: control over whether the action proceeds; clear Approve, Edit and Reject, no implied consent. A dashed Edit loop returns from step 5 to step 4. A red execution boundary follows: nothing runs until the user approves. 6 Track outcome: pending, confirmed, failed or unknown, with a next step and a reference.",
+              label: "Drawn in FigJam",
               caption:
-                "The AI doesn't draw the entire experience — it provides structured intent that the frontend transforms.",
-              steps: [
-                { text: "User expresses intent", actor: "User" },
-                { text: "AI interprets request", actor: "AI" },
-                { text: "Intent detection and classification" },
-                { text: "Structured action generated" },
-                {
-                  text: "Missing information?",
-                  branch: {
-                    when: "If yes",
-                    path: ["Interactive UI collects details", "Back to step 04"],
-                  },
-                },
-                {
-                  text: "Trusted data retrieved",
-                  inputs: ["Wallet balance", "Swap quote", "Network data"],
-                },
-                { text: "UI component rendered" },
-                { text: "User confirms action", actor: "User" },
-                { text: "System executes" },
-                { text: "Transaction state communicated" },
-              ],
+                "I separated interpretation, review, approval and execution so conversational convenience would not remove user control.",
+              annotations: [],
             },
             {
-              type: "prose",
-              paragraphs: [
-                "For example, the AI might return structured intent like:",
-              ],
-            },
-            {
-              type: "callout",
-              label: "Structured AI response",
-              text: "intent: swap · from_token: USDC · to_token: ETH · amount: 5",
-            },
-            {
-              type: "prose",
-              paragraphs: [
-                "The frontend then transforms that structured intent into a swap review card with real wallet data, a live quote, and explicit confirmation controls.",
-                "This created a **progressive disclosure model**: Intent → Missing information → Action → Confirmation. The conversational interface became a product experience rather than a generic chatbot.",
-              ],
-            },
-          ],
-        },
-      ],
-    },
-
-    /* ================================================================
-       05 — KEY EXPERIENCES
-       ================================================================ */
-    {
-      id: "experiences",
-      index: "05",
-      label: "Key experiences",
-      sections: [
-        {
-          id: "swap-experience",
-          index: "06",
-          label: "Swap experience",
-          heading:
-            "A conversational request evolves into a structured financial workflow.",
-          blocks: [
-            {
-              type: "prose",
-              paragraphs: [
-                "The swap experience demonstrates how AI UX and financial UX intersect. The user expresses an intent, and the system builds a complete review workflow.",
-              ],
-            },
-            {
-              type: "states",
-              label: "Swap workflow states",
-              states: [
-                { name: "Intent expressed", exception: "Incomplete request" },
-                { name: "AI interprets", exception: "Ambiguous intent" },
-                { name: "Information validated", exception: "Missing fields" },
-                { name: "Wallet/balance retrieved", exception: "Wallet disconnected" },
-                { name: "Quote generated", exception: "Quote unavailable" },
-                { name: "Review presented" },
-                { name: "User confirms", exception: "User cancels" },
-                { name: "Wallet signs", exception: "Rejected signature" },
-                { name: "Transaction submitted", exception: "Transaction failed" },
-                { name: "Processing" },
-              ],
-              outcome: "Success — balance updated and confirmation shown.",
+              type: "figure",
+              src: "/images/projects/dopamint-wireframe.webp",
+              width: 1600,
+              height: 1180,
+              alt: "Low-fidelity structural wireframe of the chat workspace. A left rail holds primary navigation and saved conversations. A top bar shows account context: signed-in account, connected wallet, network and credits (3). In the thread, a user message states intent in plain language (1) and an assistant interpretation reads the request back with clarification chips (2). An action preview card lists asset, side, amount, order type, wallet, network, estimated cost and data source (4), with Reject, Edit and Approve buttons (5). Beside it sit a dashed tool-selected structured card and a status panel for pending, confirmed, failed or unknown with a reference (6). A composer runs along the bottom.",
+              label: "Drawn in FigJam · structural wireframe",
               caption:
-                "Each state has a defined exception path. The UI must handle every one.",
+                "Structure before style: numbers match the journey steps, so each decision point has a fixed place in the workspace.",
+              annotations: [],
             },
             {
               type: "figure",
@@ -539,7 +347,7 @@ export const dopamintCaseStudy: StoryCaseStudy = {
               alt: "Dopamint chat. The user writes Swap 100 USDC to ETH. The reply is a Swap Confirmation card on Base: from 100 USDC to about 0.02865 ETH, worth about $99.70. Below are the wallet 0x1234…cdef, route (best price via Relay), estimated time of 6 seconds, rate, protocol fee of $0.01, app fee of $0.30 (0.3%) and estimated value, with Cancel and Confirm swap buttons.",
               label: "Product UI · sample data",
               caption:
-                "The AI introduces the action; the user reviews its verified details.",
+                "The preview turns a conversational suggestion into something the user can inspect before deciding.",
               annotations: [
                 {
                   text: "From and to amounts, with each network, show exactly what will move.",
@@ -552,44 +360,45 @@ export const dopamintCaseStudy: StoryCaseStudy = {
                   y: 72.8,
                 },
                 {
-                  text: "Explicit confirmation separates requesting information from authorizing action.",
+                  text: "Explicit confirmation separates requesting information from authorising action.",
                   x: 55.5,
                   y: 94.9,
                 },
               ],
             },
-            {
-              type: "figure",
-              src: "/images/projects/dopamint-chat-bundle.webp",
-              width: 1640,
-              height: 1010,
-              alt: "Dopamint chat. The user writes Swap 200 USDC into ETH and cbBTC, half each. The reply explains it split 200 USDC into two swaps on Base sent as one transaction, followed by a card titled 2 swaps in one transaction: 100 USDC to about 0.02865 ETH and 100 USDC to about 0.001025 cbBTC, an estimated value received of about $199.38, and Cancel and Confirm 2 swaps buttons. The card says all swaps go through together, or none do.",
-              label: "Product UI · sample data",
-              caption:
-                "Several swaps are reviewed and confirmed as one all-or-nothing action.",
-              annotations: [],
-            },
-            {
-              type: "prose",
-              paragraphs: [
-                "The confirmation UI communicates: from token, to token, amount, network, estimated receive and its value, wallet, route, estimated time, rate, and fees. This is where AI UX and financial UX intersect — the review step adds friction, but that friction gives the user a chance to understand a consequential action.",
-              ],
-            },
           ],
         },
         {
-          id: "deposit-recovery",
-          index: "07",
-          label: "Deposit & recovery",
-          heading:
-            "\u201cInsufficient funds\u201d should explain how to continue.",
+          id: "action-status",
+          label: "Execution and status",
+          heading: "Pending is not success, and unknown is not failure.",
           blocks: [
             {
               type: "prose",
               paragraphs: [
-                "The deposit experience was designed around the user's wallet rather than asking the AI to generate an address. The AI explains the action, the wallet provides the address, and the blockchain provides the transaction truth.",
-                "The most useful design scenario was a swap that could not proceed. If someone requested 100 USDC but had only 20 USDC available, a generic error would explain the failure without resolving their task.",
-                "I defined a recovery flow that keeps the original intent in view — showing the required amount, available amount, missing amount, and source network, then offering a specific action such as **Deposit USDC**.",
+                "I treated transaction status as part of the experience, not as a final line of assistant copy. A submitted action is not a confirmed outcome, and the interface should never imply completion without verification.",
+              ],
+            },
+            {
+              type: "figure",
+              src: "/images/projects/dopamint-status-states.webp",
+              width: 1600,
+              height: 862,
+              alt: "State model titled Action status: what the interface is allowed to claim. Approved leads to Submitted, then Pending. Pending branches to Confirmed (show the result with a reference), Failed (explain why, then offer Edit or a new preview) and a dashed Unknown. Unknown leads to Reconcile first: check the execution service, then resolve to Confirmed or Failed before offering a retry. A note reads: Pending is not success; copy never says done until the service confirms it.",
+              label: "Drawn in FigJam · proposed target state",
+              caption:
+                "Status comes from the trusted execution service. Unknown outcomes are reconciled before a retry is offered.",
+              annotations: [],
+            },
+            {
+              type: "callout",
+              label: "Implementation guardrail",
+              text: "The interface should not treat model-generated text as proof that an action succeeded. Status must come from the trusted execution or data service.",
+            },
+            {
+              type: "prose",
+              paragraphs: [
+                "Recovery follows the same rule. When a swap needs more funds than the wallet holds, the product keeps the swap in view, names the exact shortfall and leads to one next step. The concept below walks through it; success appears only after a trusted confirmation, and the user reviews a fresh quote before anything moves.",
               ],
             },
             {
@@ -667,185 +476,55 @@ export const dopamintCaseStudy: StoryCaseStudy = {
               annotations: [],
             },
             {
-              type: "table",
-              caption: "What each recovery state communicates",
-              columns: ["State", "What the interface needs to communicate"],
-              rows: [
-                [
-                  "Insufficient balance",
-                  "What is missing and which asset/network to fund",
-                ],
-                [
-                  "Waiting for deposit",
-                  "Where to send funds and that receipt is still pending",
-                ],
-                [
-                  "Confirming receipt",
-                  "What is known about the incoming transfer",
-                ],
-                [
-                  "Deposit received",
-                  "The verified amount, network, and updated balance",
-                ],
-                [
-                  "Ready to review again",
-                  "A refreshed quote and a new opportunity to confirm",
-                ],
-              ],
-            },
-            {
-              type: "prose",
-              paragraphs: [
-                "The 100 / 20 / 80 USDC example is illustrative, not customer transaction data.",
-                "**The trade-off:** showing success immediately would feel faster, but it could misrepresent the state of the user\u2019s funds. I prioritized an accurate state and a clear next action.",
-              ],
-            },
-          ],
-        },
-        {
-          id: "wallet-portfolio",
-          index: "08",
-          label: "Wallet & portfolio",
-          heading:
-            "Users shouldn\u2019t need to understand blockchain infrastructure to start using the product.",
-          blocks: [
-            {
-              type: "prose",
-              paragraphs: [
-                "For wallet functionality, I worked with **Privy** to handle the authentication and wallet layer. The experience included social login, email authentication, embedded wallets, network awareness, and transaction signing — all abstracted behind a familiar sign-in journey.",
-                "A key architectural decision was separating **wallet identity** from **portfolio data**. This separation clarified which system was responsible for each piece of information.",
-              ],
-            },
-            {
-              type: "swimlane",
-              caption: "Which layer is responsible for each piece of wallet/portfolio data.",
-              lanes: ["Privy", "Blockchain data", "Dopamint data layer", "UI / AI"],
-              steps: [
-                { lane: "Privy", text: "Authentication" },
-                { lane: "Privy", text: "Wallet creation / connection" },
-                { lane: "Privy", text: "Wallet address" },
-                { lane: "Privy", text: "Transaction signing" },
-                { lane: "Blockchain data", text: "Token balances" },
-                { lane: "Blockchain data", text: "Transaction history" },
-                { lane: "Blockchain data", text: "Network state" },
-                { lane: "Dopamint data layer", text: "Portfolio aggregation" },
-                { lane: "Dopamint data layer", text: "Price data" },
-                { lane: "UI / AI", text: "Conversational interface" },
-                { lane: "UI / AI", text: "Portfolio display" },
-              ],
-            },
-            {
-              type: "prose",
-              paragraphs: [
-                "The wallet view needed recognizable asset names, amounts, and network context — with pricing information when available. I also distinguished an unavailable balance from a zero balance. If data has not loaded, presenting \u201c0\u201d would make an unknown state look like a confirmed fact.",
-              ],
-            },
-            {
-              type: "figure",
-              src: "/images/projects/dopamint-wallet.webp",
-              width: 1600,
-              height: 1000,
-              alt: "Dopamint Portfolio page, marked as an embedded wallet managed by Privy. A green panel shows wallet 0x1234…cdef on Base and a total net balance of $649.43. A Where your funds sit panel splits it into USDC $250.00, ETH $249.86 and cbBTC $149.57. A holdings table lists each asset's balance, price, value and share, and an Activity list starts with a Dec 5 swap of 150 USDC to 0.001538 cbBTC, marked Completed.",
-              label: "Product UI · sample data",
-              caption:
-                "Wallet identity, holdings and on-chain activity each come from the layer that owns them.",
-              annotations: [],
-            },
-          ],
-        },
-        {
-          id: "spin-earn",
-          index: "09",
-          label: "Spin & earn",
-          heading:
-            "The interface should visualize system truth, not create it.",
-          blocks: [
-            {
-              type: "prose",
-              paragraphs: [
-                "Another product area involved rewards and gamification. The Spin & Earn experience required understanding the backend contract rather than simply designing a visual wheel.",
-                "The backend determines: available spins, rewards, reward weights, winning reward, cooldown, new balance, and winning slice index. The frontend visualizes the result — it doesn\u2019t determine it.",
-              ],
-            },
-            {
-              type: "flow",
-              label: "Spin & Earn data flow",
-              caption:
-                "The same trust principle as swap: the interface reflects system-verified truth.",
-              steps: [
-                { text: "GET spin state", actor: "System" },
-                { text: "User clicks Spin", actor: "User" },
-                { text: "POST spin request" },
-                { text: "Backend selects reward", actor: "System" },
-                { text: "Reward + slice_index returned" },
-                { text: "Wheel animation plays" },
-                { text: "Exact winning slice lands" },
-                { text: "Reward celebration" },
-                { text: "Balance update" },
-              ],
-            },
-            {
-              type: "figure",
-              src: "/images/projects/dopamint-spin-earn.webp",
-              width: 1600,
-              height: 1000,
-              alt: "Dopamint Spin and Earn page. A balance card shows 12,450 points above a Spin Now button. To the right, a green and cream prize wheel with slices of 10, 100, 200, 250, 500 and 1000 points, the Dopamint logo at its hub, and the hamster mascot in a Dopamint cap beside it.",
-              label: "Product UI · sample data",
-              caption:
-                "The wheel only animates to the slice the backend returns. This screen is built but not yet switched on in the product.",
-              annotations: [],
-            },
-            {
-              type: "prose",
-              paragraphs: [
-                "This reinforced the same principle from the swap and deposit experiences: **the interface should visualize system truth, not create it.** The animation is choreography around a verified outcome, not a random visual that determines the reward.",
-              ],
+              type: "callout",
+              label: "Image to add",
+              text: "Pending, success, failure and unknown-state screens, if they exist. Any state not yet designed is labelled as future work.",
             },
           ],
         },
       ],
     },
 
-    /* ================================================================
-       06 — DESIGNING TRUST
-       ================================================================ */
+    /* 07 — AI AS INTERFACE */
     {
-      id: "trust",
-      index: "06",
-      label: "Designing trust",
+      id: "generative-ui",
+      index: "07",
+      label: "AI as interface",
       sections: [
         {
-          id: "trust-boundaries",
-          index: "10",
-          label: "AI vs trusted data",
+          id: "ai-as-interface",
+          index: "07",
+          label: "Making AI responses useful as interface",
           heading:
-            "AI should understand intent. It should not invent financial truth.",
+            "The model picks from supported components; the application owns the rest.",
           variant: "decision",
           blocks: [
             {
               type: "prose",
               paragraphs: [
-                "One of my biggest learnings from this project was the importance of **trust boundaries in AI products.** I categorized information into two groups — and this distinction directly influenced the UX.",
+                "A chat transcript is not always the best way to communicate structured information. A token overview, a comparison, a portfolio allocation or a list of news items can be easier to scan as a dedicated component. In Dopamint the chat renders interface elements from JSON returned with the model response.",
+                "I explored two patterns to make this interaction more predictable.",
               ],
             },
             {
               type: "table",
-              caption: "The trust boundary between AI-generated and system-verified information",
-              columns: ["AI-generated / probabilistic", "Trusted / deterministic"],
+              caption: "Two patterns for structured AI responses",
+              columns: ["Pattern", "How it works · when it helps"],
               rows: [
-                ["Intent interpretation", "Wallet address"],
-                ["Natural language responses", "Token balance"],
-                ["Suggested actions", "Token price"],
-                ["Explanations", "Swap quote"],
-                ["Conversational context", "Network / gas fee"],
-                ["User intent classification", "Transaction hash"],
-                ["Formatting and display logic", "Transaction status"],
+                [
+                  "Tool-selected ready-made cards",
+                  "The orchestration layer chooses a known component type and the frontend renders a validated data contract · for predictable information such as a token overview, comparison table, allocation chart or news list.",
+                ],
+                [
+                  "Pause \u2192 ask \u2192 resume",
+                  "The assistant pauses when it needs a choice or confirmation, presents clear options, then continues after the user responds · when a request is ambiguous, a preference is missing or a consequential step needs approval.",
+                ],
               ],
             },
             {
               type: "prose",
               paragraphs: [
-                "This became a design rule: the model\u2019s response could introduce an action, but it could not invent the balance, quote, or transaction outcome shown in the interface.",
+                "The implication: the model should not be free to invent arbitrary interface structures. It selects from a controlled set of supported components and provides data the application validates. The frontend owns rendering, interaction states and visual consistency; trusted backend services own permissions and execution.",
               ],
             },
             {
@@ -854,203 +533,64 @@ export const dopamintCaseStudy: StoryCaseStudy = {
               width: 1640,
               height: 1190,
               alt: "Dopamint chat answer to How has ETH done this week. A collapsible Thought about this panel holds the model's reasoning. The answer says ETH is up 5.1% this week, from $3,312 on Nov 30 to $3,480 today, with the weekly range, last 24 hours and the user's 0.0718 ETH exposure. Below is a 7-day ETH price chart card with a View data toggle and the line Source: CoinGecko, as of Dec 7, 3:00 PM.",
-              label: "Product UI \u00b7 sample data",
+              label: "Product UI · sample data",
               caption:
-                "The model's reasoning stays in its own panel; market data names its source and time, so it reads as fetched fact rather than model output.",
+                "A market answer as a chart card: the model\u2019s reasoning stays in its own panel, and the data names its source and time.",
               annotations: [],
             },
             {
-              type: "table",
-              caption: "Which layer answers each question in the product",
-              columns: ["Question", "Source of the answer"],
-              rows: [
-                [
-                  "What does the user want to do?",
-                  "AI interpretation of the request",
-                ],
-                [
-                  "Which wallet and network are involved?",
-                  "Authenticated application context",
-                ],
-                ["What funds are available?", "Wallet or backend data"],
-                ["What are the current exchange terms?", "Swap quote provider"],
-                [
-                  "Should the transaction proceed?",
-                  "The user\u2019s explicit confirmation",
-                ],
-              ],
-            },
-            {
-              type: "prose",
-              paragraphs: [
-                "The review also needed to account for change. A displayed quote can become stale, and wallet context can change. The design therefore calls for renewed review when the terms are no longer current, rather than allowing an old chat card to imply that its details are still valid.",
-                "**The trade-off:** a review step adds friction. Here, that friction gives the user a chance to understand a consequential action. In an AI product, interaction design includes deciding who is allowed to decide.",
-              ],
-            },
-          ],
-        },
-      ],
-    },
-
-    /* ================================================================
-       07 — FROM DESIGN → CODE
-       ================================================================ */
-    {
-      id: "design-to-code",
-      index: "07",
-      label: "Design → code",
-      sections: [
-        {
-          id: "ai-dev-workflow",
-          index: "11",
-          label: "AI development workflow",
-          heading:
-            "Use AI to reduce implementation friction while keeping human ownership of product decisions.",
-          variant: "decision",
-          blocks: [
-            {
-              type: "prose",
-              paragraphs: [
-                "One of the biggest changes in my workflow was using **Claude Code** as part of development. I didn't use it to build the entire application — I used it as an engineering assistant inside the existing codebase.",
-                "My prompts became much more structured. Instead of \"Create a wallet page,\" I would provide context, objective, architecture constraints, behaviour expectations, and acceptance criteria.",
-              ],
-            },
-            {
-              type: "flow",
-              label: "AI-assisted development loop",
+              type: "figure",
+              src: "/images/projects/dopamint-chat-bundle.webp",
+              width: 1640,
+              height: 1010,
+              alt: "Dopamint chat. The user writes Swap 200 USDC into ETH and cbBTC, half each. The reply explains it split 200 USDC into two swaps on Base sent as one transaction, followed by a card titled 2 swaps in one transaction: 100 USDC to about 0.02865 ETH and 100 USDC to about 0.001025 cbBTC, an estimated value received of about $199.38, and Cancel and Confirm 2 swaps buttons. The card says all swaps go through together, or none do.",
+              label: "Product UI · sample data",
               caption:
-                "AI accelerated implementation. I remained responsible for product decisions and quality.",
-              steps: [
-                { text: "Understand architecture" },
-                { text: "Give Claude context and constraints" },
-                { text: "Define objective and acceptance criteria" },
-                { text: "Implement feature", actor: "AI" },
-                { text: "Inspect generated code" },
-                { text: "Run application" },
-                { text: "Test behaviour" },
-                {
-                  text: "Find issues?",
-                  branch: {
-                    when: "If yes",
-                    path: ["Prompt refinement", "Iterate"],
-                  },
-                },
-              ],
+                "A multi-step request becomes one reviewable card: all swaps go through together, or none do.",
+              annotations: [],
             },
             {
-              type: "prose",
-              paragraphs: [
-                "This approach — what I call \"vibe coding with engineering discipline\" — means using AI to reduce implementation friction while keeping human ownership of product decisions, architecture, security boundaries, API contracts, edge cases, and quality.",
-              ],
+              type: "callout",
+              label: "Image to add",
+              text: "JSON response to rendered component: a sanitised payload on the left and the component it renders on the right, with wallet addresses and API values removed.",
             },
             {
-              type: "clusters",
-              caption: "What the AI handles versus what I own.",
-              groups: [
-                {
-                  name: "AI accelerates",
-                  items: [
-                    "Boilerplate and scaffolding",
-                    "Component implementation",
-                    "API integration code",
-                    "State management patterns",
-                    "Style and layout implementation",
-                  ],
-                },
-                {
-                  name: "I own",
-                  items: [
-                    "Product decisions",
-                    "UX decisions",
-                    "Architecture",
-                    "Security boundaries",
-                    "API contracts",
-                    "Edge cases and error handling",
-                    "Final implementation quality",
-                  ],
-                },
-              ],
+              type: "callout",
+              label: "Maturity",
+              text: "The JSON-driven chat and the Qwen3 / OpenRouter context are part of the project. A typed component contract, strict validation, versioning and server-side permission enforcement are the recommended direction, not claims of what is implemented.",
             },
           ],
         },
       ],
     },
 
-    /* ================================================================
-       08 — TECHNICAL ARCHITECTURE
-       ================================================================ */
+    /* 08 — VISUAL SYSTEM */
     {
-      id: "architecture",
+      id: "visual-system",
       index: "08",
-      label: "Architecture",
+      label: "Visual system",
       sections: [
         {
-          id: "streaming-ai",
-          index: "12",
-          label: "AI & streaming architecture",
-          heading:
-            "The AI response is not a single static block — it\u2019s a stream of events.",
+          id: "clarity-over-decoration",
+          index: "08",
+          label: "The visual system",
+          heading: "Clarity over decoration.",
           blocks: [
             {
               type: "prose",
               paragraphs: [
-                "For the AI layer, I worked with **OpenRouter** to access LLM models through a unified API layer, and **Vercel AI SDK** for the streaming interaction architecture. The streaming experience allows responses to appear progressively rather than presenting a large response after a long loading state.",
-                "The interface handles distinct events: start, conversation, structured data, text-start, text-delta, text-end, interrupt/action, and finish. This allows the UI to distinguish between AI thinking, structured information, user input requirements, action states, and completed responses.",
+                "The direction was a premium Web3 / fintech interface: dark charcoal surfaces, restrained emerald and mint accents, compact layouts and a clear type hierarchy. The goal was for information to feel organised and dependable rather than futuristic or noisy.",
               ],
             },
             {
-              type: "strata",
-              caption: "What the visible interface sits on top of.",
-              surface: "Dopamint conversational UI",
-              layers: [
-                "assistant-ui (conversational components)",
-                "Vercel AI SDK (streaming and structured AI)",
-                "Next.js /api (BFF server layer)",
-                "FastAPI (AI orchestration and business rules)",
-                "OpenRouter (unified LLM access)",
-              ],
-            },
-            {
-              type: "prose",
-              paragraphs: [
-                "The important design principle was keeping the AI transport separate from the actual financial action. The AI doesn\u2019t execute the financial transaction simply because it understood the intent.",
-                "I also explored **assistant-ui** to create a more structured conversational experience supporting streaming, message states, structured responses, interactive UI, action components, tool/data states, regeneration, and stop/cancel behaviour. The goal was to make the chat feel like a **product interface**, rather than a generic AI chatbot.",
-              ],
-            },
-          ],
-        },
-        {
-          id: "bff-architecture",
-          index: "13",
-          label: "BFF & design system",
-          heading:
-            "Reusable product primitives — not independent screen designs.",
-          blocks: [
-            {
-              type: "prose",
-              paragraphs: [
-                "A key technical/product decision was protecting internal backend architecture from unnecessary browser exposure through a Backend-for-Frontend (BFF) pattern.",
-              ],
-            },
-            {
-              type: "flow",
-              label: "BFF request flow",
-              caption:
-                "The Next.js server layer creates a clean application boundary.",
-              steps: [
-                { text: "Browser request", actor: "User" },
-                { text: "Next.js /api route" },
-                { text: "FastAPI backend" },
-                { text: "AI / Backend services" },
-                { text: "Streaming response" },
-                { text: "Dopamint UI", actor: "User" },
-              ],
-            },
-            {
-              type: "prose",
-              paragraphs: [
-                "For the design system, instead of designing every screen independently, I worked toward reusable product primitives: design tokens → UI primitives → shared components → feature components → product experiences.",
-                "This allowed the same visual language to be reused across chat, wallet, portfolio, swap, deposit, rewards, referral, dashboard, and transaction states. The goal was not only visual consistency — it was **implementation consistency.**",
+              type: "list",
+              items: [
+                "Use contrast and spacing to separate primary actions from supporting information.",
+                "Keep financial and account details readable at the point of decision.",
+                "Use compact groupings or bento layouts only when they improve scanning.",
+                "Avoid excessive neon gradients, glassmorphism and gaming-style decoration.",
+                "Keep buttons, hover and focus states, radii and spacing consistent across surfaces.",
+                "Preserve the task hierarchy on smaller screens instead of shrinking the desktop layout.",
               ],
             },
             {
@@ -1061,7 +601,75 @@ export const dopamintCaseStudy: StoryCaseStudy = {
               alt: "The Dopamint Portfolio page in the dark theme: the same balance panel, funds breakdown, holdings table and activity list as the light theme, on a near-black background with green accents.",
               label: "Product UI · sample data",
               caption:
-                "The same tokens drive the light and dark themes, so screens don't need redrawing.",
+                "The same tokens drive the light and dark themes, so screens don\u2019t need redrawing.",
+              annotations: [],
+            },
+            {
+              type: "callout",
+              label: "Image to add",
+              text: "Design system: the colour tokens, type scale, spacing, radii, buttons, cards, form fields and status colours actually used.",
+            },
+            {
+              type: "callout",
+              label: "Image to add",
+              text: "Before and after: one early and one later version of the same screen, annotated for hierarchy, grouping, information priority, action clarity and responsive behaviour.",
+            },
+          ],
+        },
+      ],
+    },
+
+    /* 09 — ACROSS THE PRODUCT */
+    {
+      id: "across-product",
+      index: "09",
+      label: "Across the product",
+      sections: [
+        {
+          id: "same-thinking",
+          index: "09",
+          label: "Applying the same thinking across the product",
+          heading: "Each surface answers its own question.",
+          blocks: [
+            {
+              type: "prose",
+              paragraphs: [
+                "The same principles extend beyond the main chat journey. Each surface answers a different question while the product stays coherent.",
+              ],
+            },
+            {
+              type: "table",
+              caption: "Surfaces and the question each one answers",
+              columns: ["Surface", "Question the design should answer"],
+              rows: [
+                [
+                  "Agent management",
+                  "What can this agent do, what access does it have and what has it done?",
+                ],
+                ["Wallet details", "Which wallet and network are active?"],
+                [
+                  "Portfolio / overview",
+                  "What is happening with my account, and how current is this information?",
+                ],
+                [
+                  "Settings / preferences",
+                  "Where can I manage account, appearance and session preferences?",
+                ],
+                [
+                  "Rewards / social tasks",
+                  "What task can I complete, what is its state and what happens after completion?",
+                ],
+              ],
+            },
+            {
+              type: "figure",
+              src: "/images/projects/dopamint-wallet.webp",
+              width: 1600,
+              height: 1000,
+              alt: "Dopamint Portfolio page, marked as an embedded wallet managed by Privy. A green panel shows wallet 0x1234…cdef on Base and a total net balance of $649.43. A Where your funds sit panel splits it into USDC $250.00, ETH $249.86 and cbBTC $149.57. A holdings table lists each asset's balance, price, value and share, and an Activity list starts with a Dec 5 swap of 150 USDC to 0.001538 cbBTC, marked Completed.",
+              label: "Product UI · sample data",
+              caption:
+                "The same emphasis on context, hierarchy and clear state carries into the portfolio.",
               annotations: [],
             },
           ],
@@ -1069,205 +677,230 @@ export const dopamintCaseStudy: StoryCaseStudy = {
       ],
     },
 
-    /* ================================================================
-       09 — CHALLENGES
-       ================================================================ */
+    /* 10 — AI IN MY PROCESS */
     {
-      id: "challenges",
-      index: "09",
-      label: "Challenges",
+      id: "ai-process",
+      index: "10",
+      label: "AI in my process",
       sections: [
         {
-          id: "design-challenges",
-          index: "14",
-          label: "Challenges faced",
-          heading:
-            "Financial products can\u2019t only be designed around the happy path.",
+          id: "ai-agents-in-ux",
+          index: "10",
+          label: "How I used AI agents in my own UX process",
+          heading: "AI sped up the work; the decisions stayed mine.",
           blocks: [
             {
               type: "prose",
               paragraphs: [
-                "This project surfaced challenges that live at the intersection of AI, Web3, and financial UX.",
+                "There are two AI stories in this project and they should not be mixed. The first is AI inside the Dopamint product. This section is about the second: AI as a tool in my own design and frontend workflow.",
+                "I used AI-assisted workflows to speed up exploration, structure technical questions and support implementation. An AI answer was never the design decision. I still had to judge whether a suggestion solved the user problem, fit the product direction and could be built reliably.",
               ],
             },
             {
               type: "table",
-              caption: "Four key challenges and how I addressed them",
-              columns: ["Challenge", "Solution"],
+              caption: "Where an agent helped, and what I still owned",
+              columns: ["Stage", "How an agent helps · my responsibility"],
               rows: [
                 [
-                  "Designing around incomplete AI responses",
-                  "Created structured states for missing information instead of relying only on conversational text",
+                  "Understand the problem",
+                  "Organise notes, find themes, turn a broad brief into questions · check the summary against the product; generated assumptions are not research findings.",
                 ],
                 [
-                  "AI vs trusted data boundaries",
-                  "Defined explicit boundaries between AI-generated intent and trusted wallet/backend data",
+                  "Explore patterns",
+                  "Summarise reference products and explain technical concepts · inspect the source product myself and decide what fits Dopamint.",
                 ],
                 [
-                  "Web3 complexity for mainstream users",
-                  "Hide unnecessary blockchain complexity and expose only the information needed for each decision",
+                  "Develop UX structure",
+                  "Draft flows, edge cases, empty states and state lists · choose the journey, prioritise states, validate language and hierarchy.",
                 ],
                 [
-                  "Designing while building",
-                  "Used AI-assisted development to rapidly test design ideas in the actual product rather than relying on static prototypes",
+                  "Translate design to code",
+                  "Use Claude Code and IDE assistance to scaffold or change React / Next.js components · review boundaries, accessibility, responsiveness, data handling and code quality.",
+                ],
+                [
+                  "Check the experience",
+                  "Draft Playwright-oriented prompts and test plans for layouts, themes, translations and interactions · run the checks and verify in the app; a test plan is not evidence.",
+                ],
+                [
+                  "Iterate",
+                  "Explain errors, suggest alternatives, refine a component · accept, reject or change it based on product intent and observed behaviour.",
                 ],
               ],
             },
             {
-              type: "prose",
-              paragraphs: [
-                "I also had to design for a wide range of system states beyond the happy path:",
-              ],
+              type: "callout",
+              label: "Image to add",
+              text: "One complete, redacted example: the problem given to the agent, the prompt, its output, what I changed or rejected, and the final Figma or code result.",
             },
             {
-              type: "list",
-              items: [
-                "Loading and empty states",
-                "Missing information from user",
-                "Invalid input and insufficient balance",
-                "Quote expired and stale data",
-                "Wallet disconnected and wrong network",
-                "Transaction pending, failed, and rejected",
-                "API error and AI response failure",
-                "Network timeout and recovery",
-              ],
-            },
-            {
-              type: "prose",
-              paragraphs: [
-                "This changed the way I approached product design. Instead of asking \"What should this screen look like?\" I increasingly asked: **\"What states can this system be in?\"**",
-              ],
+              type: "callout",
+              label: "Image to add",
+              text: "AI-assisted frontend iteration: a Claude Code or IDE screenshot or Git diff for a meaningful UI change, paired with the resulting browser screenshot.",
             },
           ],
         },
       ],
     },
 
-    /* ================================================================
-       10 — REFLECTION
-       ================================================================ */
+    /* 11 — FRONTEND */
     {
-      id: "reflection",
-      index: "10",
-      label: "Reflection",
+      id: "frontend",
+      index: "11",
+      label: "Frontend",
       sections: [
         {
-          id: "outcomes",
-          index: "15",
-          label: "What the work produced",
-          heading:
-            "The strongest evidence is the breadth of the system designed and the reasoning behind the decisions.",
+          id: "working-frontend",
+          index: "11",
+          label: "Translating the design into a working frontend",
+          heading: "The work didn\u2019t stop at the Figma frame.",
           blocks: [
             {
               type: "prose",
               paragraphs: [
-                "Instead of claiming artificial metrics that weren\u2019t measured, I present the outcome honestly. The product is in development, so there are no verified launch metrics or usability-study results to report.",
+                "Because my role combined design and frontend development, I also worked out how the experience would be structured as reusable React / Next.js components and how dynamic states would appear in the browser.",
+                "The frontend is built in Next.js, with Privy authentication and a chat integration using Qwen3 through OpenRouter, along with wallet and network context, session handling and backend integration.",
               ],
             },
-            { type: "subheading", text: "Product impact" },
             {
-              type: "list",
-              items: [
-                "Created an AI-native interaction model for financial workflows",
-                "Reduced complex Web3 actions into guided conversational experiences",
-                "Connected AI responses with structured product UI",
-                "Established clear AI vs trusted-data boundaries",
-                "Built reusable frontend architecture for AI and Web3 workflows",
-                "Integrated real wallet and backend systems rather than relying on static prototypes",
+              type: "table",
+              caption: "Design concerns and what they meant for the frontend",
+              columns: ["Design concern", "Frontend implication"],
+              rows: [
+                [
+                  "Reusable visual patterns",
+                  "Shared components for cards, buttons, status, inputs and layouts.",
+                ],
+                [
+                  "Dynamic chat content",
+                  "Render known response types with their loading, error and empty states.",
+                ],
+                [
+                  "Authentication and wallet context",
+                  "Make connection and account states understandable to the user.",
+                ],
+                [
+                  "Responsive behaviour",
+                  "Adapt navigation, cards and action previews to smaller screens.",
+                ],
+                [
+                  "Reliable action status",
+                  "Display service-backed status instead of assuming success from assistant copy.",
+                ],
               ],
             },
-            { type: "subheading", text: "Personal impact" },
             {
-              type: "prose",
-              paragraphs: [
-                "The project expanded my role from **UI/UX Designer** to **Product Designer → AI Product Designer → Design Engineer.** I became more involved in product logic, APIs, architecture, AI behaviour, frontend implementation, and system states.",
-              ],
+              type: "callout",
+              label: "Image to add",
+              text: "Figma to browser: the same screen in Figma and in the running frontend, side by side at the same viewport, with intentional differences annotated.",
             },
-            { type: "subheading", text: "How I would evaluate the experience" },
             {
-              type: "prose",
-              paragraphs: [
-                "The next step would be task-based evaluation across first-time entry, swap review, and insufficient-funds recovery. I would look for whether participants could explain the selected network, distinguish an estimate from a confirmed transaction, and understand that a deposit had not automatically executed their swap.",
-                "The product measurement plan would track sign-in completion, progression from quote review to confirmation, and return to swap review after a verified deposit — paired with observed hesitation and misunderstanding, rather than treating completion alone as evidence of informed use.",
-              ],
+              type: "callout",
+              label: "Image to add",
+              text: "Responsive implementation: one key flow at desktop and mobile widths, including a meaningful interaction state.",
             },
           ],
         },
+      ],
+    },
+
+    /* 12 — VALIDATION */
+    {
+      id: "validation",
+      index: "12",
+      label: "Validation",
+      sections: [
         {
-          id: "learnings",
-          index: "16",
-          label: "Learnings & reflection",
-          heading:
-            "AI Product Design sits between multiple disciplines.",
+          id: "validation-plan",
+          index: "12",
+          label: "What I checked and what still needs proof",
+          heading: "A validation plan, kept separate from finished QA.",
           blocks: [
             {
               type: "prose",
               paragraphs: [
-                "The biggest lesson wasn\u2019t a specific technology. It was that **AI Product Design requires thinking across UX, product, AI, data, engineering, security, and systems simultaneously.**",
+                "The project includes a proposed quality-audit scope covering responsive behaviour, localisation, light and dark themes, accessibility, UX details and micro-interactions. Without published test results, it is presented here as a validation plan.",
               ],
             },
             {
-              type: "clusters",
-              caption: "The questions I learned to ask at each layer.",
-              groups: [
-                {
-                  name: "UX",
-                  items: ["What does the user need?", "What state is the system in?"],
-                },
-                {
-                  name: "Product",
-                  items: ["Why should the user do it?", "What\u2019s the workflow?"],
-                },
-                {
-                  name: "AI",
-                  items: ["What can the model understand?", "What should it not decide?"],
-                },
-                {
-                  name: "Data",
-                  items: ["Where does the truth come from?", "What\u2019s stale or missing?"],
-                },
-                {
-                  name: "Engineering",
-                  items: ["How does the experience actually work?", "What are the system boundaries?"],
-                },
-                {
-                  name: "Security",
-                  items: ["What should never be trusted from the client or AI?", "Where are the attack surfaces?"],
-                },
-              ],
-            },
-            {
-              type: "prose",
-              paragraphs: [
-                "Before this project, I often thought of product design as: Research → Wireframes → UI → Prototype → Handoff. This project changed that model.",
+              type: "table",
+              caption: "Validation plan",
+              columns: ["Area", "What to verify"],
+              rows: [
+                [
+                  "Responsive",
+                  "Navigation, cards, forms and previews at key breakpoints.",
+                ],
+                [
+                  "Accessibility",
+                  "Keyboard access, focus visibility, labels, contrast and semantic structure.",
+                ],
+                [
+                  "Themes",
+                  "Light and dark appearance and consistent semantic colour use.",
+                ],
+                [
+                  "Localisation",
+                  "Text expansion, translated labels, number and currency formatting, and layout.",
+                ],
+                [
+                  "Interaction states",
+                  "Loading, empty, error, pending, success and disabled states.",
+                ],
+                [
+                  "AI and data states",
+                  "Invalid schema, missing fields, slow responses and untrusted output.",
+                ],
               ],
             },
             {
               type: "callout",
-              label: "My AI Product Design framework",
-              text: "User Intent → AI Understands → Structured Data → Trusted System → Product UI → User Decision → Action → System State → Outcome",
+              label: "Image to add",
+              text: "Validation evidence: only real output, such as a Playwright report, an accessibility audit, dated responsive screenshots or a short before-and-after issue log.",
             },
+          ],
+        },
+      ],
+    },
+
+    /* 13 — OUTCOME */
+    {
+      id: "outcome",
+      index: "13",
+      label: "Outcome",
+      sections: [
+        {
+          id: "outcome-reflection",
+          index: "13",
+          label: "Outcome and reflection",
+          heading: "A product direction and a frontend, without invented numbers.",
+          blocks: [
             {
               type: "prose",
               paragraphs: [
-                "Working on Dopamint changed how I think about product design. I started with questions like \"How should this screen look?\" and ended up asking: What does the user intend? What does the AI understand? Where does the data come from? What should the system do? What should the user confirm? What happens if something fails? How does the interface communicate that state?",
-                "That shift — from **designing screens to designing systems** — has been one of the most valuable parts of this project.",
+                "What I can substantiate is a product direction and frontend effort that connect conversational AI with structured Web3 workflows. My contribution spans product framing, UX structure, interaction design, visual exploration and frontend implementation.",
+                "I am not including adoption, conversion, retention, task-completion or revenue figures, because no verified numbers exist for this case study.",
+              ],
+            },
+            { type: "subheading", text: "What I learned" },
+            {
+              type: "list",
+              items: [
+                "Conversational UI is not automatically simpler. It needs structure when the user is making a decision.",
+                "In financial workflows, the boundary between suggestion and execution must be visible.",
+                "Generative UI works best when the model chooses from controlled patterns and the application validates the data.",
+                "AI tools can speed up design and implementation, but the designer still owns the quality of the decision.",
+                "Combining design and frontend work makes it easier to consider component behaviour, states and constraints early.",
               ],
             },
             {
-              type: "callout",
-              text: "Today, the direction I\u2019m building toward is AI-first Product Design — designing products where AI, UX, product thinking, and engineering work together.",
+              type: "quote",
+              text: "My goal with Dopamint was not to put a chatbot on top of Web3. It was to make complex workflows easier to understand while keeping the user informed and in control.",
             },
           ],
         },
       ],
     },
   ],
-
-  closingNote: {
-    heading: "Selected work beyond this case study",
-    body: "The broader product discussions also covered referrals, XP, daily rewards, and additional gamification features. I kept the main story focused on AI product design and financial actions so the most consequential product decisions remain clear. Those supporting features can be presented separately when their implementation and outcomes are ready to demonstrate.",
-  },
 
   previousProject: {
     slug: "shenll-hrms",
@@ -1282,8 +915,8 @@ export const dopamintCaseStudy: StoryCaseStudy = {
   },
 
   metadata: {
-    title: "Dopamint: AI Product Design & Design Engineering case study",
+    title: "Dopamint: product design & frontend engineering case study",
     description:
-      "How Naveen Kumar designed and built Dopamint, an AI-powered Web3 financial product: AI interaction design, trust boundaries and conversational UX.",
+      "How Naveen Kumar designed and built Dopamint, an AI-powered Web3 product: turning conversational intent into reviewable, user-controlled actions.",
   },
 }
