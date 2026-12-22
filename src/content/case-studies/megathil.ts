@@ -505,6 +505,92 @@ export const megathilCaseStudy: StoryCaseStudy = {
                 "The product ecosystem was separated into distinct experiences so each user type could focus on relevant tasks. Key flows were mapped before moving into detailed UI, and wireframes were used to validate information hierarchy, navigation, content structure, and task flows before visual refinement.",
               ],
             },
+            {
+              type: "figjam",
+              title: "Megathil UX Process & Multi-Surface Flow Mapping",
+              caption:
+                "FigJam mapping across four connected products (Mobile App, Web, Admin Panel, LMS Admin) before UI design.",
+              phases: [
+                {
+                  phase: "Discovery & Roles",
+                  notes: [
+                    "Identified 3 distinct roles: Learner, Admin, LMS Content Team",
+                    "Mapped learner drop-off between courses and interview prep",
+                    "Defined career-readiness loop: Assess → Learn → Practise",
+                  ],
+                },
+                {
+                  phase: "Information Architecture",
+                  notes: [
+                    "Separated Learner Mobile/Web from Admin & LMS Admin",
+                    "Unified skill assessment, learning path & mock interviews",
+                    "Placed AI Career Coach as an interaction layer in mobile",
+                  ],
+                  accent: "cobalt",
+                },
+                {
+                  phase: "User Flows & Wireframes",
+                  notes: [
+                    "Mapped onboarding assessment → personalized path flow",
+                    "Wireframed 4-step web path & mobile coach home",
+                    "Validated content hierarchy & progress indicators",
+                  ],
+                },
+                {
+                  phase: "MVP Delivery",
+                  notes: [
+                    "Built shared design system across web & mobile",
+                    "Partnered with engineering on LMS & AI integration",
+                    "Shipped live MVP at megathil.com",
+                  ],
+                },
+              ],
+              flowTitle: "Learner Career-Readiness User Flow",
+              flowNodes: [
+                { label: "Skill assessment", kind: "start" },
+                { label: "Personalized path", kind: "step" },
+                { label: "AI coach & practice", kind: "decision", branch: "Low score? Recommend module" },
+                { label: "Mock interview", kind: "step" },
+                { label: "Interview-ready", kind: "end" },
+              ],
+            },
+            {
+              type: "tree",
+              root: "Megathil 4-Product Information Architecture",
+              items: [
+                "Learner Mobile App · Home, AI Career Coach, Continue Learning, Interview Prep, Gamification",
+                "Learner Web Platform · 4-Step Learning Path, Course Catalog, Progress Tracker",
+                "Admin Panel · User Management, Cohort Analytics, Platform Operations",
+                "LMS Admin · Curriculum Builder, Assessments, Content Publishing",
+              ],
+              caption:
+                "Information architecture separating learner-facing experiences from administrative and LMS content operations.",
+            },
+            {
+              type: "wireframe",
+              title: "Structural Wireframes — Learner Web & Mobile Coach",
+              caption:
+                "Low-fidelity wireframe structure validating the 4-step readiness path on desktop and AI coach focus on mobile.",
+              frames: [
+                {
+                  name: "Learner Web Dashboard",
+                  role: "Student / Early-Career",
+                  zones: [
+                    { label: "4-Step Path Header", detail: "Assess → Learn → Practise → Interview progress bar", span: "full" },
+                    { label: "Recommended Courses", detail: "Skill-gap matched modules with completion status", span: "half" },
+                    { label: "Upcoming Milestones", detail: "Scheduled mock interviews & readiness score", span: "half" },
+                  ],
+                },
+                {
+                  name: "Learner Mobile Home",
+                  role: "Student / Early-Career",
+                  zones: [
+                    { label: "AI Career Coach", detail: "Contextual prompt card for daily study & interview prep", span: "full" },
+                    { label: "Continue Learning", detail: "Resume active module + streak / XP indicator", span: "full" },
+                  ],
+                },
+              ],
+            },
           ],
         },
         {

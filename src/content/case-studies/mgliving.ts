@@ -190,6 +190,79 @@ export const mglivingCaseStudy: StoryCaseStudy = {
               caption:
                 "The app's main screens, the same on iOS and Android: urgency counts on Home, who and where on New Alert, every alert and its record in the histories, and each resident's location, contact, device and medical information.",
             },
+            {
+              type: "figjam",
+              title: "MGLiving UX Process & Alert-Claim Flow",
+              caption:
+                "FigJam mapping of the shift-wide alert broadcast, nearest-caregiver claim model, and monitoring center escalation.",
+              phases: [
+                {
+                  phase: "Domain & Benchmark",
+                  notes: [
+                    "Reviewed senior-living alert apps (RCare, PalCare, Arial)",
+                    "Identified delay risk when alerts route to one fixed assignee",
+                    "Mapped physical movement across floors & buildings",
+                  ],
+                },
+                {
+                  phase: "Claim & Triage Model",
+                  notes: [
+                    "Broadcast alerts to all on-shift staff",
+                    "Let nearest caregiver claim with one tap ('On My Way')",
+                    "Separate Emergency vs Non-Emergency visually & by copy",
+                  ],
+                  accent: "cobalt",
+                },
+                {
+                  phase: "IA & Wireframes",
+                  notes: [
+                    "5-screen flat IA: Home, New Alert, Alert/Event History, Residents",
+                    "Put resident bed, room, floor & building at top of alert",
+                    "Added 'Unavailable to Assist' & 24/7 Monitoring Center escalation",
+                  ],
+                },
+                {
+                  phase: "iOS & Android Delivery",
+                  notes: [
+                    "Designed unified iOS & Android flows in Figma",
+                    "Created distinct QA app icon marks for test builds",
+                    "Shipped live on App Store and Google Play",
+                  ],
+                },
+              ],
+              flowTitle: "Resident Alert to Caregiver Resolution Flow",
+              flowNodes: [
+                { label: "Resident triggers alert", kind: "start" },
+                { label: "Broadcast to shift", kind: "step" },
+                { label: "Nearest taps On My Way", kind: "decision", branch: "Unavailable? Stays open for others" },
+                { label: "Escalate to 24/7 center?", kind: "decision", branch: "If needed: handoff logged" },
+                { label: "Resolved & archived", kind: "end" },
+              ],
+            },
+            {
+              type: "wireframe",
+              title: "Structural Wireframes — Alert Triage & Location Card",
+              caption:
+                "Low-fidelity wireframe hierarchy ensuring exact resident location and one-tap claim sit above secondary history.",
+              frames: [
+                {
+                  name: "Home Triage Dashboard",
+                  role: "Nurse / Caregiver",
+                  zones: [
+                    { label: "Urgency Counters", detail: "Emergency vs Non-Emergency active alert counts", span: "full" },
+                    { label: "Active Alert List", detail: "Time elapsed, alert source (pendant/cord/fall), claim status", span: "full" },
+                  ],
+                },
+                {
+                  name: "New Alert Detail",
+                  role: "Nearest Caregiver",
+                  zones: [
+                    { label: "Exact Location", detail: "Building → Floor → Room → Bed + Resident name", span: "full" },
+                    { label: "Primary Action", detail: "On My Way (1-tap claim) + Unavailable to Assist", span: "full" },
+                  ],
+                },
+              ],
+            },
           ],
         },
         {

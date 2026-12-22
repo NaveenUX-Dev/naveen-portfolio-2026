@@ -251,6 +251,95 @@ export const dopamintCaseStudy: StoryCaseStudy = {
                 },
               ],
             },
+            {
+              type: "figjam",
+              title: "Dopamint UX Process & Conversational Action Flow",
+              caption:
+                "FigJam mapping of how natural-language crypto intent is separated from verified wallet quotes and user-signed execution.",
+              phases: [
+                {
+                  phase: "Intent & Trust Boundaries",
+                  notes: [
+                    "Separated read-only research from wallet transactions",
+                    "Defined rule: AI interprets intent, backend verifies quotes",
+                    "Mapped insufficient-balance and slippage edge cases",
+                  ],
+                },
+                {
+                  phase: "Information Architecture",
+                  notes: [
+                    "Unified Chat Workspace + persistent Wallet Context",
+                    "Inline Structured Action Cards (Swap / Bundle / Market)",
+                    "Dedicated Deposit Recovery flow when funds are short",
+                  ],
+                  accent: "cobalt",
+                },
+                {
+                  phase: "User Flows & Wireframes",
+                  notes: [
+                    "Ask → Collect missing params → Review quote → Sign",
+                    "Recovery branch: Insufficient funds → QR / Deposit → Retry",
+                    "Lo-fi wireframes for chat stream + confirmation card states",
+                  ],
+                },
+                {
+                  phase: "Design-to-Code",
+                  notes: [
+                    "Built streaming chat UI in Next.js + Vercel AI SDK",
+                    "Connected OpenRouter LLM + Privy/viem wallet signing",
+                    "Verified loading, pending, signed, and error states",
+                  ],
+                },
+              ],
+              flowTitle: "Conversational Swap & Deposit Recovery User Flow",
+              flowNodes: [
+                { label: "User asks to swap", kind: "start" },
+                { label: "AI parses intent", kind: "step" },
+                { label: "Sufficient balance?", kind: "decision", branch: "If no: Deposit recovery card" },
+                { label: "Review quote & fee", kind: "step" },
+                { label: "User confirms & signs", kind: "end" },
+              ],
+            },
+            {
+              type: "tree",
+              root: "Dopamint Information Architecture",
+              items: [
+                "Conversational Workspace · Natural-language prompt, streaming replies, thread history",
+                "Wallet Context · Connected address, network (Base), token balances",
+                "Market Intelligence · Token lookup, price/route cards, sourced market data",
+                "Action Review Cards · Swap confirmation, fee/rate breakdown, Cancel / Confirm",
+                "Deposit Recovery · Shortfall alert, QR / address copy, resume swap state",
+              ],
+              caption:
+                "Information architecture keeping wallet truth, market research, and transaction confirmation distinct inside one conversational workspace.",
+            },
+            {
+              type: "wireframe",
+              title: "Structural Wireframes — Chat Stream & Inline Action Review",
+              caption:
+                "Low-fidelity wireframe structure separating conversational prose from high-stakes transaction review and recovery cards.",
+              frames: [
+                {
+                  name: "Conversational Swap Review",
+                  role: "Wallet User",
+                  zones: [
+                    { label: "Top Bar", detail: "Active wallet badge, network selector, balance summary", span: "full" },
+                    { label: "Message Thread", detail: "User intent prompt + AI reasoning / parameter check", span: "half" },
+                    { label: "Structured Review Card", detail: "Pay/Receive amounts, route, gas fee, Cancel & Confirm", span: "half" },
+                    { label: "Composer", detail: "Prompt input + suggested follow-up actions", span: "full" },
+                  ],
+                },
+                {
+                  name: "Insufficient Balance Recovery",
+                  role: "Wallet User",
+                  zones: [
+                    { label: "Warning Header", detail: "Exact shortfall amount vs available wallet balance", span: "full" },
+                    { label: "Deposit Panel", detail: "Wallet address + QR stand-in for funding", span: "half" },
+                    { label: "Resume Action", detail: "Recheck balance & return to pending swap quote", span: "half" },
+                  ],
+                },
+              ],
+            },
           ],
         },
       ],

@@ -121,6 +121,91 @@ export const careSearchCaseStudy: StoryCaseStudy = {
                 ],
               ],
             },
+            {
+              type: "figjam",
+              title: "Care Search UX Process & Escalating Search Flow",
+              caption:
+                "FigJam process mapping how one search input transitions seamlessly from keyword filtering to sourced AI answers and consented agentic booking.",
+              phases: [
+                {
+                  phase: "Frame Three Jobs",
+                  notes: [
+                    "Analyzed member journeys: browse, ask, delegate",
+                    "Identified friction of restarting context across 3 tools",
+                    "Set rule: preserve filters & intent across mode shifts",
+                  ],
+                },
+                {
+                  phase: "Information Architecture",
+                  notes: [
+                    "Single Search Entry → 3 Escalating Modes",
+                    "Keyword Directory + Filter Recovery",
+                    "Sourced Answer + Agent Plan + Consent Gate",
+                  ],
+                  accent: "cobalt",
+                },
+                {
+                  phase: "User Flows & Wireframes",
+                  notes: [
+                    "Mapped zero-result recovery (name the blocking filter)",
+                    "Designed citation markers [1][2] tied to verified systems",
+                    "Added explicit human-in-the-loop consent before booking",
+                  ],
+                },
+                {
+                  phase: "Interactive Prototype",
+                  notes: [
+                    "Built stepped React walkthrough in the case study",
+                    "Tested mode transitions & disabled consent preview",
+                    "Prepared for moderated member sessions",
+                  ],
+                },
+              ],
+              flowTitle: "One Search Box Escalation Flow",
+              flowNodes: [
+                { label: "Enter query", kind: "start" },
+                { label: "Keyword results", kind: "step", branch: "0 matches? Explain filter" },
+                { label: "Ask follow-up", kind: "decision", branch: "Cite verified sources" },
+                { label: "Agent plans booking", kind: "step" },
+                { label: "Stop for user consent", kind: "end" },
+              ],
+            },
+            {
+              type: "tree",
+              root: "Care Search Information Architecture",
+              items: [
+                "Unified Search Bar · Persistent query, active filters, mode indicator",
+                "Mode 1: Keyword Directory · Ranked provider cards, distance/network filters, zero-result recovery",
+                "Mode 2: Conversational Answer · Synthesized cost/coverage answer with inline source citations",
+                "Mode 3: Agentic Delegation · Step-by-step booking plan, slot hold, explicit consent gate",
+              ],
+              caption:
+                "Information architecture unifying keyword search, sourced Q&A, and agentic booking under one persistent context.",
+            },
+            {
+              type: "wireframe",
+              title: "Structural Wireframes — Escalating Search & Consent Gate",
+              caption:
+                "Low-fidelity wireframe structure showing how the same search container adapts across keyword, conversational, and agentic states.",
+              frames: [
+                {
+                  name: "Keyword + Filter Recovery",
+                  role: "Health-Plan Member",
+                  zones: [
+                    { label: "Search & Filter Bar", detail: "Specialty query + in-network, distance, and availability chips", span: "full" },
+                    { label: "Result / Recovery Zone", detail: "Provider cards OR zero-result explanation naming the blocking filter", span: "full" },
+                  ],
+                },
+                {
+                  name: "Agent Plan + Consent Gate",
+                  role: "Health-Plan Member",
+                  zones: [
+                    { label: "Progress Checklist", detail: "Step 1: Verify network · Step 2: Hold slot · Step 3: Book", span: "full" },
+                    { label: "Consent Card", detail: "Doctor, clinic, time, estimated copay + Allow / Not now", span: "full" },
+                  ],
+                },
+              ],
+            },
           ],
         },
       ],
