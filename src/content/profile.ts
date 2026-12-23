@@ -80,19 +80,19 @@ export const profile = {
       name: "AI & RAG product experiences",
       detail:
         "Conversational AI interfaces, RAG-based knowledge assistants, and database-driven report assistants with clear trust boundaries.",
-      evidence: { label: "Shenll HRMS", href: "/work/shenll-hrms#ai-experiences" },
+      evidence: { label: "Care Search", href: "/work/care-search#sources" },
     },
     {
       name: "Design systems & React UI",
       detail:
         "Reusable Figma and React/Next.js component patterns that encode product states and reduce repeated design-development decisions.",
-      evidence: { label: "Shenll HRMS", href: "/work/shenll-hrms#consistency" },
+      evidence: { label: "Shenll HRMS", href: "/work/shenll-hrms#design-system" },
     },
     {
       name: "AI interaction & consent",
       detail:
         "Separating what an AI suggests from what the user authorises, and designing recovery when a task cannot continue.",
-      evidence: { label: "Dopamint", href: "/work/dopamint#answers-actions" },
+      evidence: { label: "Dopamint", href: "/work/dopamint#intent-to-action" },
     },
     {
       name: "Multi-surface UX architecture",
@@ -120,8 +120,8 @@ export const profile = {
       answer:
         "Both. I design conversational UX, trust boundaries, and state flows in Figma, and implement React/Next.js chat interfaces, LLM API integrations, and RAG pipelines (PDF extraction, chunking, embeddings, vector retrieval, and context injection).",
       evidence: [
-        { label: "Shenll HRMS: AI experiences", href: "/work/shenll-hrms#ai-experiences" },
-        { label: "Dopamint: separating answers from actions", href: "/work/dopamint#answers-actions" },
+        { label: "Care Search: AI explains, systems supply the facts", href: "/work/care-search#sources" },
+        { label: "Dopamint: from intent to controlled action", href: "/work/dopamint#intent-to-action" },
       ],
     },
     {
@@ -129,8 +129,8 @@ export const profile = {
       answer:
         "Through the build, not just at handoff: delivering live prototypes and React/Next.js UI modules, defining validation, permissions, loading and failure states, and partnering on API integration.",
       evidence: [
-        { label: "Shenll HRMS: from static handoff to working prototypes", href: "/work/shenll-hrms#design-to-code" },
-        { label: "Dopamint: connecting design to implementation", href: "/work/dopamint#implementation" },
+        { label: "Shenll HRMS: development handoff", href: "/work/shenll-hrms#handoff" },
+        { label: "Dopamint: connecting design to implementation", href: "/work/dopamint#working-frontend" },
         { label: "Directing an AI agent to build and fix UI", href: "/work/ai-agent-workflow" },
       ],
     },

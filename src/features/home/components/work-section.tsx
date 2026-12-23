@@ -27,7 +27,7 @@ export function WorkSection() {
             <ScrollMarquee distance={30} className="py-2 sm:py-3">
               <span
                 aria-hidden
-                className="-ml-[0.06em] block text-[clamp(4.5rem,15vw,12rem)] font-bold uppercase leading-[0.84] tracking-[-0.045em]"
+                className="-ml-[0.06em] block text-[clamp(4.5rem,15vw,12rem)] font-bold leading-[0.84] tracking-[-0.045em]"
               >
                 Work <span className="font-normal">✱</span>{" "}
                 <span className="text-text-muted">Selected</span>{" "}
@@ -60,13 +60,13 @@ export function WorkSection() {
                         </Kicker>
                         {project.flagship ? (
                           <span className="rounded-full bg-accent-strong/10 px-1.5 py-0.5 text-xs font-medium text-accent-strong">
-                            Flagship Case Study
+                            Flagship case study
                           </span>
                         ) : null}
                       </div>
                       <h3
                         id={`work-${project.slug}`}
-                        className="text-3xl font-bold uppercase leading-[0.95] tracking-[-0.03em] sm:text-4xl"
+                        className="text-3xl font-bold leading-[1.05] tracking-[-0.03em] sm:text-4xl"
                       >
                         {project.title}
                       </h3>
@@ -80,7 +80,7 @@ export function WorkSection() {
 
                     <div className="flex flex-col gap-2">
                       {project.role ? (
-                        <p className="text-xs font-medium uppercase tracking-wider text-text-muted">
+                        <p className="text-xs font-medium text-text-muted">
                           Role: <span className="text-text-primary">{project.role}</span>
                         </p>
                       ) : null}
@@ -122,9 +122,9 @@ export function WorkSection() {
                   <Kicker>{project.statement}</Kicker>
                   <Link
                     href={`/work/${project.slug}/`}
-                    className="group inline-flex items-center gap-1 rounded-full bg-text-primary px-2 py-1 text-xs font-medium uppercase tracking-wider text-text-inverse transition-standard hover:bg-accent-strong focus-ring"
+                    className="group inline-flex items-center gap-1 rounded-full bg-text-primary px-2 py-1 text-xs font-medium text-text-inverse transition-standard hover:bg-accent-strong focus-ring"
                   >
-                    View Case Study
+                    View case study
                     <span className="sr-only">: {project.title}</span>
                     <ArrowRight
                       aria-hidden

@@ -29,7 +29,7 @@ export function RailCard({
         className="flex flex-col items-center justify-between border-r border-border-subtle py-3"
       >
         <span className="text-2xl leading-none text-text-primary">✱</span>
-        <span className="rotate-180 text-xs font-medium uppercase tracking-widest text-text-muted [writing-mode:vertical-rl]">
+        <span className="rotate-180 text-xs font-medium text-text-muted [writing-mode:vertical-rl]">
           {label}
         </span>
       </div>
@@ -38,7 +38,7 @@ export function RailCard({
   )
 }
 
-/** Small uppercase line used as a kicker above content: "[+] A bit more about me". */
+/** Small muted line used as a kicker above content: "[+] A bit more about me". */
 export function Kicker({
   children,
   className,
@@ -49,7 +49,7 @@ export function Kicker({
   return (
     <p
       className={cn(
-        "text-xs font-medium uppercase tracking-wider text-text-muted",
+        "text-xs font-medium text-text-muted",
         className,
       )}
     >

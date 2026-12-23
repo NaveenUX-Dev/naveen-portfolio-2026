@@ -7,7 +7,7 @@ import { mainNavigation } from "@/config/navigation"
 import { siteConfig, socialLinks } from "@/config/site"
 
 const pill =
-  "inline-flex items-center gap-0.5 rounded-full border border-border-subtle bg-surface px-2 py-1 text-xs font-medium uppercase tracking-wider text-text-primary transition-standard hover:border-border-strong focus-ring"
+  "inline-flex items-center gap-0.5 rounded-full border border-border-subtle bg-surface px-2 py-1 text-xs font-medium text-text-primary transition-standard hover:border-border-strong focus-ring"
 
 /**
  * Contact, on every page: an oversized "Let's talk" line, the email, pill
@@ -30,7 +30,7 @@ export function SiteFooter() {
           >
             <p
               aria-hidden
-              className="-ml-[0.06em] text-[clamp(4.5rem,15vw,12rem)] font-bold uppercase leading-[0.84] tracking-[-0.045em]"
+              className="-ml-[0.06em] text-[clamp(4.5rem,15vw,12rem)] font-bold leading-[0.84] tracking-[-0.045em]"
             >
               Let&apos;s talk <span className="font-normal">✱</span>{" "}
               <span className="text-text-muted">Let&apos;s talk</span>{" "}
@@ -98,7 +98,7 @@ export function SiteFooter() {
                   className="object-cover"
                 />
               </div>
-              <figcaption className="text-xs uppercase tracking-wider text-text-muted">
+              <figcaption className="text-xs text-text-muted">
                 {siteConfig.name} · {siteConfig.role}
               </figcaption>
             </figure>

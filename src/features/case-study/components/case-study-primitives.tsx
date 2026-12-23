@@ -81,7 +81,7 @@ export function SectionHeading({
   return (
     <div className="flex flex-col gap-2">
       {kicker ? (
-        <p className="text-xs font-medium uppercase tracking-wider text-text-muted">
+        <p className="text-xs font-medium text-text-muted">
           {kicker}
         </p>
       ) : null}
@@ -120,7 +120,7 @@ export function CaseStudyHero({
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-1">
-        <p className="text-sm font-medium uppercase tracking-wider text-text-muted">{eyebrow}</p>
+        <p className="text-sm font-medium text-text-muted">{eyebrow}</p>
         <h1 className="max-w-[22ch] text-balance text-2xl leading-title xs:text-3xl sm:text-5xl lg:text-6xl">
           {title}
         </h1>
@@ -166,7 +166,7 @@ export function ProjectOverview({
             fact.wide && "max-w-[52ch] sm:col-span-2 lg:col-span-3",
           )}
         >
-          <dt className="text-xs font-medium uppercase tracking-wider text-text-muted">
+          <dt className="text-xs font-medium text-text-muted">
             {fact.label}
           </dt>
           <dd className="text-sm leading-relaxed text-text-primary">{fact.value}</dd>
@@ -268,7 +268,7 @@ export function ArchitectureDiagram({
   return (
     <figure className="flex flex-col gap-3 rounded-xl border border-border-subtle bg-surface p-3 sm:p-5">
       <div className="flex flex-col gap-1">
-        <p className="text-xs font-medium uppercase tracking-wider text-accent-strong">
+        <p className="text-xs font-medium text-accent-strong">
           Architecture
         </p>
         <p className="font-display text-lg text-text-primary sm:text-xl">{title}</p>
@@ -325,7 +325,7 @@ export function ProcessFlow({
 }) {
   return (
     <figure className="flex flex-col gap-3 rounded-xl border border-border-subtle bg-surface p-3 sm:p-5">
-      <p className="text-xs font-medium uppercase tracking-wider text-text-muted">
+      <p className="text-xs font-medium text-text-muted">
         {title}
       </p>
       <ol className="flex flex-wrap items-stretch gap-2">
@@ -395,7 +395,7 @@ export function TechnologyStack({
           key={group.label}
           className="flex flex-col gap-2 rounded-xl border border-border-subtle bg-surface p-3"
         >
-          <h3 className="text-xs font-medium uppercase tracking-wider text-text-muted">
+          <h3 className="text-xs font-medium text-text-muted">
             {group.label}
           </h3>
           <ul className="flex flex-wrap gap-1.5">
@@ -486,7 +486,7 @@ export function OutcomeSection({
               key={p.label}
               className="flex flex-col gap-1 rounded-xl border border-dashed border-border-strong bg-surface-sunken/60 p-3"
             >
-              <p className="text-xs font-medium uppercase tracking-wider text-text-muted">
+              <p className="text-xs font-medium text-text-muted">
                 {p.label} · Editable placeholder
               </p>
               <p className="text-sm leading-relaxed text-text-secondary">{p.prompt}</p>
@@ -513,7 +513,7 @@ export function NextProjectNavigation({
             href={`/work/${previous.slug}/`}
             className="group flex flex-col gap-1 rounded-xl border border-border-subtle bg-surface p-3 transition-standard hover:border-border-strong focus-ring sm:p-4"
           >
-            <span className="inline-flex items-center gap-1 text-xs uppercase tracking-wider text-text-muted">
+            <span className="inline-flex items-center gap-1 text-xs text-text-muted">
               <ArrowLeft aria-hidden className="size-1.5" /> Previous case study
             </span>
             <span className="font-display text-xl text-text-primary group-hover:text-accent-strong">
@@ -530,7 +530,7 @@ export function NextProjectNavigation({
             href={`/work/${next.slug}/`}
             className="group flex flex-col gap-1 rounded-xl border border-border-subtle bg-surface p-3 text-left transition-standard hover:border-border-strong focus-ring sm:p-4 sm:text-right"
           >
-            <span className="inline-flex items-center gap-1 text-xs uppercase tracking-wider text-text-muted sm:justify-end">
+            <span className="inline-flex items-center gap-1 text-xs text-text-muted sm:justify-end">
               Next case study <ArrowRight aria-hidden className="size-1.5" />
             </span>
             <span className="font-display text-xl text-text-primary group-hover:text-accent-strong">
@@ -543,7 +543,7 @@ export function NextProjectNavigation({
 
       <aside className="flex flex-col items-start justify-between gap-3 rounded-2xl border border-border-subtle bg-surface-elevated p-4 sm:flex-row sm:items-center sm:p-5">
         <div className="flex flex-col gap-1">
-          <p className="text-xs font-medium uppercase tracking-wider text-accent-strong">
+          <p className="text-xs font-medium text-accent-strong">
             Let&apos;s work together
           </p>
           <p className="font-display text-xl text-text-primary sm:text-2xl">
@@ -553,7 +553,7 @@ export function NextProjectNavigation({
         </div>
         <a
           href={`mailto:${siteConfig.email}`}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-text-primary px-3 py-1.5 text-xs font-medium uppercase tracking-wider text-text-inverse transition-standard hover:bg-accent-strong focus-ring"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-text-primary px-3 py-1.5 text-xs font-medium text-text-inverse transition-standard hover:bg-accent-strong focus-ring"
         >
           <Mail aria-hidden className="size-2" />
           Get in touch
@@ -588,8 +588,8 @@ export function FigJamBoard({
     <figure className="flex flex-col gap-3 rounded-xl border border-border-subtle bg-[radial-gradient(var(--border-subtle)_1px,transparent_1px)] [background-size:16px_16px] bg-surface-sunken/70 p-3 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-col gap-0.5">
-          <span className="text-[11px] font-medium uppercase tracking-wider text-accent-strong">
-            FigJam · UX Process &amp; User Flow
+          <span className="text-[11px] font-medium text-accent-strong">
+            FigJam · UX process &amp; user flow
           </span>
           <p className="font-display text-lg text-text-primary sm:text-xl">{title}</p>
         </div>
@@ -637,7 +637,7 @@ export function FigJamBoard({
       {flowNodes?.length ? (
         <div className="flex flex-col gap-2 rounded-lg border border-border-subtle bg-surface-elevated p-3">
           {flowTitle ? (
-            <p className="text-xs font-medium uppercase tracking-wider text-text-muted">
+            <p className="text-xs font-medium text-text-muted">
               {flowTitle}
             </p>
           ) : null}
@@ -697,8 +697,8 @@ export function WireframeBlueprint({
   return (
     <figure className="flex flex-col gap-3 rounded-xl border border-border-subtle bg-surface p-3 sm:p-5">
       <div className="flex flex-col gap-0.5">
-        <span className="text-[11px] font-medium uppercase tracking-wider text-text-muted">
-          Low-Fidelity Wireframes · Structure
+        <span className="text-[11px] font-medium text-text-muted">
+          Low-fidelity wireframes · Structure
         </span>
         <p className="font-display text-lg text-text-primary sm:text-xl">{title}</p>
       </div>
@@ -722,7 +722,7 @@ export function WireframeBlueprint({
                     zone.span === "full" ? "col-span-2" : "col-span-2 sm:col-span-1",
                   )}
                 >
-                  <span className="text-[11px] font-medium uppercase tracking-wider text-text-muted">
+                  <span className="text-[11px] font-medium text-text-muted">
                     {zone.label}
                   </span>
                   <span className="text-xs leading-snug text-text-secondary">

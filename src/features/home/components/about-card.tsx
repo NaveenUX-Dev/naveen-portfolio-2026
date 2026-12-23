@@ -31,7 +31,7 @@ export function AboutCard() {
             <div className="flex flex-wrap items-center gap-2">
               <Link
                 href="/about"
-                className="group inline-flex items-center gap-1 rounded-full bg-text-primary px-2.5 py-1 text-xs font-medium uppercase tracking-wider text-text-inverse transition-standard hover:bg-accent-strong focus-ring"
+                className="group inline-flex items-center gap-1 rounded-full bg-text-primary px-2.5 py-1 text-xs font-medium text-text-inverse transition-standard hover:bg-accent-strong focus-ring"
               >
                 More about me
                 <ArrowRight aria-hidden className="size-2 transition-standard group-hover:translate-x-0.5" strokeWidth={1.75} />
@@ -55,7 +55,7 @@ function StudioEntry() {
       <span className="relative block h-4 w-6 overflow-hidden rounded-full bg-surface-sunken">
         <Image src="/studio/assets/room.webp" alt="" fill sizes="48px" className="object-cover" />
       </span>
-      <span className="text-xs font-medium uppercase tracking-wider text-text-primary">
+      <span className="text-xs font-medium text-text-primary">
         Step into my 3D studio
       </span>
       <ArrowUpRight

@@ -24,7 +24,7 @@ export function WhatIDo() {
                 <span aria-hidden className="text-xs tabular-nums text-text-muted">
                   ✱ {String(index + 1).padStart(2, "0")}
                 </span>
-                <h3 className="text-base font-bold uppercase tracking-tight">{item.name}</h3>
+                <h3 className="text-base font-bold tracking-tight">{item.name}</h3>
                 <p className="text-pretty text-sm leading-relaxed text-text-secondary">{item.detail}</p>
                 <Link
                   href={item.evidence.href}
@@ -37,7 +37,7 @@ export function WhatIDo() {
           </ul>
 
           <div className="flex flex-col gap-3 border-t border-border-subtle pt-4">
-            <h3 className="text-xs font-medium uppercase tracking-wider text-text-muted">
+            <h3 className="text-xs font-medium text-text-muted">
               [+] How I work
             </h3>
             <ol className="grid grid-cols-1 gap-x-4 gap-y-4 sm:grid-cols-2 lg:grid-cols-4">

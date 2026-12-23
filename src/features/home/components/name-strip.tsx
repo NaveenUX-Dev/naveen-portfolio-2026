@@ -24,7 +24,7 @@ export function NameStrip() {
               <li
                 key={`${name}-${index}`}
                 aria-hidden={index >= titles.length ? true : undefined}
-                className="flex items-center gap-3 px-3 py-1.5 text-xs font-medium uppercase tracking-widest sm:text-sm"
+                className="flex items-center gap-3 px-3 py-1.5 text-xs font-medium sm:text-sm"
               >
                 <span aria-hidden>✱</span>
                 {name}

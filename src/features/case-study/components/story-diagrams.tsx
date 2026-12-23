@@ -273,7 +273,7 @@ export function Tree({ block }: { block: StoryTree }) {
           className="hidden h-2 w-px bg-border-strong md:block"
         />
         {/* Narrow: an indented list. Wide: siblings hang from one bus. */}
-        <ul className="ml-2 flex flex-col border-l border-border-strong pt-1 md:ml-0 md:w-full md:flex-row md:justify-between md:border-l-0 md:border-t md:pt-0">
+        <ul className="ml-2 flex flex-col border-l border-border-strong pt-1 md:ml-0 md:w-full md:flex-row md:justify-between md:gap-1 md:border-l-0 md:border-t md:pt-0">
           {block.items.map((item) => (
             <li
               key={item}
@@ -283,7 +283,7 @@ export function Tree({ block }: { block: StoryTree }) {
                 aria-hidden
                 className="h-px w-2 shrink-0 bg-border-strong md:h-2 md:w-px"
               />
-              <span className={cn(node, "md:whitespace-nowrap")}>{item}</span>
+              <span className={cn(node, "md:text-center")}>{item}</span>
             </li>
           ))}
         </ul>
