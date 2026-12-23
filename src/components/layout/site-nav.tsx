@@ -65,7 +65,7 @@ export function SiteNav({ items }: { items: NavItem[] }) {
 
   return (
     <nav aria-label="Main">
-      <ul className="flex items-center gap-x-0.5 sm:gap-x-1">
+      <ul className="flex items-center gap-x-1">
         {items.map((item) => {
           const isActive = !item.external && item.href === active
 
@@ -77,10 +77,10 @@ export function SiteNav({ items }: { items: NavItem[] }) {
                 rel={item.external ? "noopener noreferrer" : undefined}
                 aria-current={isActive ? "location" : undefined}
                 className={cn(
-                  "relative isolate flex items-center gap-0.5 rounded-full border px-1 py-1 text-[11px] font-medium uppercase tracking-wide transition-standard focus-ring sm:px-2 sm:text-xs sm:tracking-wider",
+                  "relative isolate flex h-5 items-center rounded-full px-2 text-sm font-medium transition-standard focus-ring",
                   isActive
-                    ? "border-transparent text-text-inverse"
-                    : "border-border-subtle bg-surface-elevated text-text-secondary hover:border-border-strong hover:text-text-primary",
+                    ? "text-text-inverse"
+                    : "bg-surface-sunken text-text-secondary hover:text-text-primary",
                 )}
               >
                 {isActive ? (
@@ -96,9 +96,6 @@ export function SiteNav({ items }: { items: NavItem[] }) {
                   />
                 ) : null}
                 {item.label}
-                <span aria-hidden className="hidden sm:inline">
-                  {arrowFor(item)}
-                </span>
                 {item.external ? (
                   <span className="sr-only"> (opens in a new tab)</span>
                 ) : null}
@@ -109,11 +106,4 @@ export function SiteNav({ items }: { items: NavItem[] }) {
       </ul>
     </nav>
   )
-}
-
-/** Where the link goes: down the page, to another page, or off the site. */
-function arrowFor(item: NavItem) {
-  if (item.external) return "↗"
-  if (item.href.startsWith("/#")) return "↓"
-  return "→"
 }

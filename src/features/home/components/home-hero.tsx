@@ -1,41 +1,55 @@
-import { ScrollMarquee } from "@/components/motion/scroll-marquee"
-import { siteConfig } from "@/config/site"
-import { HeroScreens } from "@/features/home/components/hero-screens"
+import Link from "next/link"
 
 /**
- * Three small uppercase lines, then one card: the name as an oversized line
- * that bleeds off both edges, over a tilted wall of real product screens.
+ * A quiet opening screen: one sentence about who I am, one about where I
+ * work, and the site's ✱ mark as the way down to the work.
  */
 export function HomeHero() {
   return (
-    <section aria-labelledby="home-title" className="container-page flex flex-col gap-3 pt-4 sm:pt-6">
-      <div className="flex flex-col text-xs font-medium uppercase leading-relaxed tracking-wider text-text-secondary sm:text-sm">
-        <p>Product Strategy · UX Architecture · Conversational AI · React &amp; Next.js</p>
-        <p>
-          I&apos;m <span className="text-text-primary">{siteConfig.name}</span>, {siteConfig.role}
-        </p>
-        <p>Chennai, India · Scroll for the work ↓</p>
-      </div>
-
-      <div className="overflow-hidden rounded-2xl border border-border-subtle bg-surface-elevated">
-        <h1 id="home-title" className="m-0">
-          <span className="sr-only">
-            {siteConfig.name}, {siteConfig.role}
-          </span>
-          {/* Slides from the first scroll until the line reaches the top of the screen,
-              ending with "Designer" in view. */}
-          <ScrollMarquee start={0} end="top top" fit className="pt-2 sm:pt-3">
-            <span
-              aria-hidden
-              className="-ml-[0.06em] block text-[clamp(4.5rem,15vw,12rem)] font-bold uppercase leading-[0.84] tracking-[-0.045em]"
-            >
-              Naveen <span className="font-normal">✱</span>{" "}
-              <span className="text-text-muted">AI Product Designer</span>
-            </span>
-          </ScrollMarquee>
-        </h1>
-        <HeroScreens />
-      </div>
+    <section
+      aria-labelledby="home-title"
+      className="container-page flex min-h-[min(calc(100svh-80px),820px)] flex-col items-center justify-center gap-3 py-8 text-center"
+    >
+      <h1
+        id="home-title"
+        className="max-w-[24ch] text-[clamp(2.25rem,5vw,4.25rem)] font-medium leading-[1.1] tracking-[-0.025em]"
+      >
+        I&apos;m Naveen, a product designer who builds what he designs.
+      </h1>
+      <p className="max-w-[56ch] text-base leading-relaxed text-text-secondary sm:text-xl sm:leading-relaxed">
+        4+ years designing enterprise, healthcare and AI products, with hands-on React and Next.js work.
+        At Shenll Technology in Chennai, I lead product design for{" "}
+        <Link
+          href="/work/shenll-hrms"
+          className="text-text-primary underline decoration-border-strong underline-offset-4 transition-standard hover:decoration-current focus-ring"
+        >
+          an HR platform
+        </Link>
+        .
+      </p>
+      <Link
+        href="/#work"
+        className="group mt-3 flex flex-col items-center gap-1.5 text-sm font-medium text-text-secondary transition-standard hover:text-text-primary focus-ring"
+      >
+        <Mark />
+        See the work
+      </Link>
     </section>
+  )
+}
+
+/** The site's ✱, drawn as three rounded bars. Turns once on load, and on hover. */
+function Mark() {
+  return (
+    <svg
+      viewBox="0 0 64 64"
+      aria-hidden
+      fill="currentColor"
+      className="size-7 text-text-primary transition-transform duration-500 group-hover:rotate-60 motion-safe:animate-[mark-turn_1.2s_var(--ease-emphasized)]"
+    >
+      {[0, 60, 120].map((angle) => (
+        <rect key={angle} x="24" y="2" width="16" height="60" rx="8" transform={`rotate(${angle} 32 32)`} />
+      ))}
+    </svg>
   )
 }

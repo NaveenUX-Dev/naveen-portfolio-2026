@@ -5,23 +5,35 @@ import { SiteNav } from "@/components/layout/site-nav"
 import { mainNavigation } from "@/config/navigation"
 import { siteConfig } from "@/config/site"
 
-/** Pills on paper: the name on the left, the sections and theme on the right. */
+/** Contact is the one solid button, so it sits apart from the section links. */
+const CONTACT = "/#contact"
+const sections = mainNavigation.filter((item) => item.href !== CONTACT)
+
+/** Name on the left, sections centred, contact on the right. On phones the sections drop to a second row. */
 export function SiteHeader() {
   return (
     <header className="bg-background">
-      <ContentContainer className="flex h-8 items-center justify-between gap-1 sm:h-10">
+      <ContentContainer className="grid grid-cols-[1fr_auto] items-center gap-x-2 gap-y-1 py-2 sm:grid-cols-[1fr_auto_1fr]">
         <Link
           href="/"
-          className="flex shrink-0 items-center gap-1 rounded-full border border-border-subtle bg-surface-elevated px-1 py-1 text-xs sm:px-1.5 font-medium uppercase tracking-wider transition-standard hover:border-border-strong focus-ring"
+          className="flex items-center gap-1 justify-self-start rounded-full text-base font-semibold tracking-tight focus-ring"
         >
           <Monogram />
-          {/* Visible from sm; screen readers always get the name. */}
-          <span className="sr-only sm:not-sr-only">{siteConfig.name}</span>
+          {siteConfig.name}
         </Link>
 
-        <div className="flex min-w-0 items-center gap-0.5 sm:gap-1">
-          <SiteNav items={mainNavigation} />
+        <div className="col-span-2 row-start-2 justify-self-center sm:col-span-1 sm:col-start-2 sm:row-start-1">
+          <SiteNav items={sections} />
+        </div>
+
+        <div className="flex items-center gap-1 justify-self-end sm:col-start-3">
           <ThemeToggle />
+          <Link
+            href={CONTACT}
+            className="flex h-5 items-center rounded-full bg-text-primary px-2 text-sm font-medium text-text-inverse transition-standard hover:bg-accent-strong focus-ring"
+          >
+            Contact me
+          </Link>
         </div>
       </ContentContainer>
     </header>
