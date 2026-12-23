@@ -2,6 +2,8 @@ import type { Metadata } from "next"
 import { Inter, Inter_Tight } from "next/font/google"
 import { SiteFooter } from "@/components/layout/site-footer"
 import { SiteHeader } from "@/components/layout/site-header"
+import { ClarityInit } from "@/features/analytics/clarity"
+import { LinkTracker } from "@/features/analytics/link-tracker"
 import { ThemeProvider } from "@/features/theme/components/theme-provider"
 import { siteConfig } from "@/config/site"
 import { isIndexable, siteUrl } from "@/config/site-url"
@@ -70,6 +72,8 @@ export default function RootLayout({
           <SiteHeader />
           <main id="main">{children}</main>
           <SiteFooter />
+          <ClarityInit />
+          <LinkTracker />
         </ThemeProvider>
       </body>
     </html>
