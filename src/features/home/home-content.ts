@@ -65,8 +65,8 @@ export const moreWork: MoreWorkItem[] = [
   {
     slug: "megathil",
     title: "Megathil",
-    line: "Learning and interview practice for students",
-    image: "/images/projects/megathil-platform.webp",
+    line: "Brand and app for practising campus interviews",
+    image: "/images/projects/megathil-cover.webp",
   },
   {
     slug: "affirmative-assurance",

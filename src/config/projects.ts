@@ -38,17 +38,17 @@ export const projects: Project[] = [
   {
     slug: "megathil",
     title: "Megathil",
-    headline: "Connecting learning, practice and feedback into career readiness",
+    headline: "Practise the interview before the interview",
     description:
-      "An AI-powered career platform connecting skill assessment, personalized learning, interview practice and progress tracking for students and early-career learners.",
+      "The brand and app for Megathil, which helps final-year students learn interview skills, practise out loud and get AI feedback.",
     role: "Product Designer & Design System Lead",
     technologies: ["React.js", "Node.js", "Python", "LLM", "RAG"],
-    proof: "Concept to MVP across 4 products · Live at megathil.com",
+    proof: "Live on Android and iPhone, 1K+ Google Play downloads",
     statement: "Learn. Prepare. Grow.",
     industries: ["EdTech", "AI"],
-    coverImage: "/images/projects/megathil-platform.webp",
+    coverImage: "/images/projects/megathil-cover.webp",
     coverAlt:
-      "Megathil on a laptop and phone: the web dashboard with a four-step learning path and course recommendations, and the mobile home screen with an AI career coach, continue-learning progress and an upcoming interview.",
+      "The Megathil logo, a hummingbird wearing a graduation cap, beside three app screens: a lesson path, a quiz and a detailed analysis of a spoken answer.",
     featured: true,
   },
   {

@@ -514,7 +514,7 @@ export const mglivingCaseStudy: StoryCaseStudy = {
   previousProject: {
     slug: "megathil",
     title: "Megathil",
-    line: "Connecting learning, practice and feedback into career readiness",
+    line: "Practise the interview before the interview",
   },
 
   nextProject: {

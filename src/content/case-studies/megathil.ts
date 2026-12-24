@@ -1,330 +1,220 @@
 import type { StoryCaseStudy } from "@/types/story-case-study"
 
 /**
- * Source of truth: Megathil_AI_Career_Platform_Case_Study.md — a template.
+ * Megathil: brand and product design case study.
  *
- * Only statements the source gives as fact are used. Everything it marks as
- * "potential", "may include", "representative" or "verify before
- * publishing" is left out: placeholders, feature wishlists, the technology
- * stack, metrics and accessibility claims. Personal contribution is as
- * confirmed by Naveen on 27 September 2026 (the source leaves it blank).
+ * Sources, checked 24 December 2026:
+ * - Naveen's Figma file "Megathil Mobile App": directions, logo work, user
+ *   flow and final screens. The start date (7 March 2024) and the final logo
+ *   date (22 June 2024) are written in that file.
+ * - Google Play (India) and the App Store (India) for the store numbers, and
+ *   the App Store version history for the September 2024 release.
+ * - Contribution across the four products, confirmed by Naveen on
+ *   27 September 2026.
+ *
+ * The information architecture, journey and product flow are drawn in FigJam:
+ * "Megathil · Case Study IA, Journey & Product Flow" (key xcpiKw2DfZGO7tHuLyhGx3).
+ *
+ * Evidence rules:
+ * - Store numbers carry their date. "1K+ downloads" is Google's own band, not
+ *   a count of active users.
+ * - No learning results, interviews, user testing or hiring outcomes are
+ *   claimed. The Figma file holds no reason for choosing purple, so the page
+ *   gives none.
+ * - The client is not named. Portraits, sample names, QR codes and contact
+ *   details are left out of every image.
+ * - The Admin Panel and LMS are not in the Figma file, so they are described
+ *   and not shown.
  */
 export const megathilCaseStudy: StoryCaseStudy = {
   slug: "megathil",
-  eyebrow: "Megathil · End-to-end product design",
-  title: "Connecting learning, practice and feedback into career readiness",
-  subtitle:
-    "An AI-powered career platform for college students and early-career learners.",
+  eyebrow: "Megathil",
+  title: "Practise the interview before the interview",
+  subtitle: "Designing the brand and the app that help final-year students prepare for campus interviews.",
   intro: [
-    "Megathil was designed as an end-to-end career-development ecosystem for students and early-career learners. The product connected skill assessment, personalized learning, interview preparation, AI-assisted feedback, progress tracking, and gamification through a learner-facing mobile experience, supported by web, Admin, and LMS environments.",
+    "Megathil teaches interview skills in short lessons. Students then answer out loud and get feedback from AI on how they spoke.",
   ],
+  cover: {
+    src: "/images/projects/megathil-cover.webp",
+    alt: "The Megathil logo, a hummingbird wearing a graduation cap, beside three app screens: a home screen with lessons laid out as a path, a quiz that sorts outfits into appropriate and inappropriate, and a detailed analysis of a spoken answer.",
+    label: "Product UI \u00b7 sample data",
+  },
 
+  factsHeading: "In short",
   facts: [
-    { label: "Product type", value: "AI-powered career platform" },
     {
-      label: "Primary users",
-      value: "College students / learners / early-career users",
+      label: "Problem",
+      value: "Students can read interview tips, but reading is not the same as answering out loud.",
     },
     {
-      label: "Platforms",
-      value: "Mobile app + web, supported by an Admin Panel and LMS Admin",
-    },
-    { label: "Stage", value: "Taken from concept to MVP; live at megathil.com" },
-    { label: "AI scope", value: "Primarily the learner-facing mobile experience" },
-    {
-      label: "Team delivery",
-      value:
-        "End-to-end product development by Shenll; development, testing and deployment by the wider team",
+      label: "My role",
+      value: "Product designer. I led the brand design and worked on UX, UI and the design system.",
     },
     {
-      label: "My contribution",
-      value:
-        "Product / UX, UI & design system, and AI & backend collaboration, across all four products",
-      wide: true,
+      label: "Key decision",
+      value: "One path to follow, where each lesson opens the next.",
     },
     {
-      label: "Main problem",
-      value:
-        "Students have access to learning content but struggle to turn it into measurable career readiness.",
-      wide: true,
+      label: "Timeline",
+      value: "Started March 2024. On the App Store by September 2024.",
     },
     {
-      label: "Outcomes and limits",
-      value:
-        "Verified usage and outcome metrics are not available, so none are published.",
-      wide: true,
+      label: "Proof",
+      value: "1K+ downloads and 5.0 from 21 reviews on Google Play (24 December 2026).",
+    },
+    {
+      label: "Status",
+      value: "Live on Android, iPhone and the web. Learning results are not measured here.",
     },
   ],
 
   keyDecisions: {
-    heading: "Four decisions shaped the product",
+    heading: "Three decisions that shaped it",
     items: [
-      {
-        text: "Separate product experiences by role.",
-        target: "decision-roles",
-      },
-      { text: "Make progress actionable.", target: "decision-progress" },
-      {
-        text: "Connect assessment to action.",
-        target: "decision-assessment",
-      },
-      { text: "Treat AI as an interaction layer.", target: "decision-ai" },
+      { text: "A path to follow, not a list of courses.", target: "path-not-list" },
+      { text: "A wrong answer leads to another try.", target: "wrong-answers-teach" },
+      { text: "Say it out loud, then see what to work on.", target: "practise-aloud" },
     ],
   },
 
   groups: [
     {
-      id: "overview",
+      id: "problem",
       index: "01",
-      label: "Overview",
+      label: "The problem",
       sections: [
         {
-          id: "ecosystem",
-          index: "01",
-          label: "The ecosystem",
-          heading: "One product, with different experiences for different roles.",
+          id: "first-interview",
+          label: "The problem",
+          heading: "The first interview is often the first practice.",
           blocks: [
             {
               type: "prose",
               paragraphs: [
-                "Megathil focuses on helping learners improve interview readiness, communication, critical thinking, professional etiquette, job-oriented skills, and continuous learning through personalized experiences.",
-                "The product was not treated as a single interface. It was designed as an ecosystem with different experiences for different roles:",
+                "Megathil is for final-year college students in India who are getting ready for campus interviews. What to wear, how to introduce yourself and how to handle a video call are all things you can read about.",
+                "Speaking is harder to prepare for alone. You need to hear yourself answer, and someone has to tell you how it went. The app had to teach the basics and then get students talking.",
               ],
             },
+          ],
+        },
+      ],
+    },
+    {
+      id: "directions",
+      index: "02",
+      label: "Three directions",
+      sections: [
+        {
+          id: "three-directions",
+          label: "Early directions",
+          heading: "I designed the app three ways first.",
+          blocks: [
             {
-              type: "table",
-              caption: "The four Megathil products and what each is for",
-              columns: ["Product", "Role in the ecosystem"],
-              rows: [
-                ["Mobile App", "Deliver the AI-powered learner experience"],
-                ["Website", "Explain the platform and its value"],
-                ["Admin Panel", "Operate the platform"],
-                ["LMS Admin", "Manage learning content and learning operations"],
+              type: "prose",
+              paragraphs: [
+                "Each version covered the same main screens, from the first launch to the results. That made them easy to compare side by side.",
               ],
             },
             {
               type: "figure",
-              src: "/images/projects/megathil-platform.webp",
-              width: 1536,
-              height: 1024,
-              alt: "Megathil on a laptop and phone: the web dashboard with a four-step learning path and course recommendations, and the mobile home screen with an AI career coach, continue-learning progress and an upcoming interview.",
-              caption: "Megathil's learner experience on the web and on mobile.",
+              src: "/images/projects/megathil-directions.webp",
+              width: 1600,
+              height: 1070,
+              alt: "Three early home screens side by side. The first is a single column of coloured lesson cards. The second is a two-column grid of illustrated topic cards. The third has an In progress row above a list of topics.",
+              label: "Early exploration",
+              caption: "A list, a grid, and a home screen that starts with what is in progress.",
+              annotations: [],
+            },
+            {
+              type: "prose",
+              paragraphs: [
+                "The look changed a lot between them, but all three treated lessons as a catalogue. The student still had to choose where to begin. The final home screen answers that question for them.",
+              ],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: "brand",
+      index: "03",
+      label: "The brand",
+      sections: [
+        {
+          id: "creating-the-brand",
+          label: "Creating the brand",
+          heading: "From a letter M to a hummingbird in a graduation cap.",
+          blocks: [
+            {
+              type: "prose",
+              paragraphs: [
+                "The logo had to feel empowering, professional and ready for work. I led the brand design alongside the app, so each idea could be tried on real screens.",
+              ],
+            },
+            {
+              type: "figure",
+              src: "/images/projects/megathil-logo-steps.webp",
+              width: 1600,
+              height: 560,
+              alt: "Three Megathil logos in order. First, a script letter M inside an open red diamond. Second, a navy graduate reaching for a red star. Third, the final hummingbird in violet, teal, lime and pink, wearing a graduation cap, with the tagline AI-powered career launchpad.",
+              label: "Two earlier logos and the final one",
+              caption: "The graduate carried the idea of study. The final bird keeps the cap and adds movement.",
+              annotations: [],
+            },
+            {
+              type: "prose",
+              paragraphs: [
+                "The final mark joins two pictures: a hummingbird and a graduation cap. The name is set in Amaranth, a typeface with soft curves that suit the wings. The final logo is dated 22 June 2024.",
+              ],
+            },
+            {
+              type: "figure",
+              src: "/images/projects/megathil-logo-use.webp",
+              width: 1600,
+              height: 440,
+              alt: "The final logo in three uses: the full logo with a navy name on white, the same logo with a white name on the app's purple header, and the hummingbird alone as an icon.",
+              caption: "Full colour on white, a white name on purple, and the bird alone when space is small.",
               annotations: [],
             },
           ],
         },
-        {
-          id: "challenge",
-          index: "02",
-          label: "The challenge",
-          heading:
-            "Students have access to learning. Turning it into career readiness is harder.",
-          blocks: [
-            {
-              type: "prose",
-              paragraphs: [
-                "Students often have access to educational content but struggle to convert learning into measurable career readiness. The product needed to connect several fragmented activities:",
-              ],
-            },
-            {
-              type: "list",
-              items: [
-                "Learning new skills",
-                "Understanding skill gaps",
-                "Practicing interview scenarios",
-                "Improving communication",
-                "Receiving feedback",
-                "Tracking progress",
-                "Building confidence",
-                "Preparing for professional situations",
-                "Maintaining motivation through learning progress and gamification",
-              ],
-            },
-            {
-              type: "prose",
-              paragraphs: [
-                "The UX challenge was therefore not simply to build another learning application. The larger challenge was:",
-              ],
-            },
-            {
-              type: "callout",
-              text: "How might we create a career-development experience that continuously connects learning, assessment, practice, feedback, and measurable progress?",
-            },
-            {
-              type: "prose",
-              paragraphs: ["The experience needed to balance:"],
-            },
-            {
-              type: "table",
-              caption: "What each part of the experience needed to provide",
-              columns: ["Area", "What it needed to provide"],
-              rows: [
-                ["Career guidance", "Relevant recommendations and next steps"],
-                ["Learning", "Structured skill development"],
-                ["Assessment", "Understanding current capability"],
-                ["Practice", "Interview and communication preparation"],
-                ["Feedback", "Actionable improvement areas"],
-                ["Progress", "Visible evidence of development"],
-                [
-                  "Engagement",
-                  "Gamification without making the experience feel like a game",
-                ],
-              ],
-            },
-          ],
-        },
-        {
-          id: "users-goals",
-          index: "03",
-          label: "Users and goals",
-          heading:
-            "Built for students preparing for internships, placements and interviews.",
-          blocks: [
-            {
-              type: "prose",
-              paragraphs: [
-                "The primary audience was students preparing for internships, placements, interviews, and professional careers. They needed to:",
-              ],
-            },
-            {
-              type: "list",
-              items: [
-                "Understand their current skill level",
-                "Identify areas that need improvement",
-                "Learn relevant skills",
-                "Practice interview scenarios",
-                "Improve communication",
-                "Receive useful feedback",
-                "Track development",
-                "Follow a structured learning path",
-                "Stay motivated",
-                "Prepare for real-world professional situations",
-              ],
-            },
-            {
-              type: "prose",
-              paragraphs: [
-                "The product experience was designed around five connected outcomes:",
-              ],
-            },
-            {
-              type: "table",
-              caption: "Megathil's five product goals",
-              columns: ["Goal", "What it means"],
-              rows: [
-                [
-                  "Career readiness",
-                  "Help learners move from passive learning toward practical preparation for interviews and professional situations.",
-                ],
-                [
-                  "Personalized development",
-                  "Use assessments, activity, skills, and recommendations to create a more relevant learning journey.",
-                ],
-                [
-                  "Continuous feedback",
-                  "Give users feedback that helps them understand what to improve rather than only showing a score.",
-                ],
-                [
-                  "Structured learning",
-                  "Connect skills and learning content into clearer development paths.",
-                ],
-                [
-                  "Engagement",
-                  "Use progress, achievements, and gamification to encourage continued participation.",
-                ],
-              ],
-            },
-          ],
-        },
       ],
     },
     {
-      id: "experience",
+      id: "path",
       index: "04",
-      label: "Experience",
+      label: "One path",
       sections: [
         {
-          id: "loop",
-          index: "04",
-          label: "UX strategy",
-          heading: "More than an LMS: a continuous loop.",
-          blocks: [
-            {
-              type: "flow",
-              label: "The learner loop",
-              caption:
-                "The learner repeatedly moves between knowing what they need, learning it, applying it, receiving feedback, and understanding what to do next.",
-              steps: [
-                { text: "Discover" },
-                { text: "Assess" },
-                { text: "Understand gaps" },
-                { text: "Learn" },
-                { text: "Practice" },
-                { text: "Receive feedback" },
-                { text: "Track progress" },
-                {
-                  text: "Reassess",
-                  branch: { when: "Then", path: ["The loop repeats"] },
-                },
-              ],
-            },
-          ],
-        },
-        {
-          id: "mobile-ai",
-          index: "05",
-          label: "Mobile app and AI",
-          heading: "AI where it helps the learner, not on every screen.",
+          id: "path-not-list",
+          label: "Decision: a path, not a course list",
+          heading: "The home screen shows where you are and what comes next.",
+          variant: "decision",
           blocks: [
             {
               type: "prose",
               paragraphs: [
-                "The mobile app was the primary learner-facing experience and the part of the ecosystem where AI functionality was integrated. Its home dashboard should communicate the learner's current state quickly.",
-                "AI was intentionally positioned within the learner-facing mobile experience rather than treating every administrative workflow as an AI interface. The AI layer supported career-development experiences such as:",
+                "Lessons sit on one path, grouped into units such as Interview readiness, Organisation and you, and Your resume. Finished lessons are green, the next one is yellow, and later units stay locked.",
               ],
             },
             {
-              type: "list",
-              items: [
-                "Personalized guidance",
-                "Recommendations",
-                "Skill-related insights",
-                "Interview preparation",
-                "AI-generated feedback",
-                "Career-oriented learning support",
+              type: "figure",
+              src: "/images/projects/megathil-path.webp",
+              width: 1600,
+              height: 1097,
+              alt: "Three final Megathil screens. Home shows the Interview readiness unit with three lessons ticked, Tell me about yourself marked as next, and two locked units below. A Dress to impress lesson shows a tip about wearing a classic watch, with five progress squares on top. A quiz asks the student to sort a hairstyle into Appropriate or Inappropriate and replies Nicely done.",
+              label: "Product UI \u00b7 sample data",
+              caption: "From the path, into a short lesson, then a quiz on the same topic.",
+              annotations: [
+                { text: "One yellow step marks the next lesson.", x: 24.6, y: 40.3 },
+                { text: "Squares show how much of the lesson is left.", x: 54.5, y: 21.2 },
+                { text: "Sorting outfits checks the lesson without more reading.", x: 88.4, y: 71 },
               ],
             },
             {
               type: "prose",
               paragraphs: [
-                "One of the important product directions was helping users prepare for interviews through practice and feedback.",
-              ],
-            },
-          ],
-        },
-        {
-          id: "assessment-learning",
-          index: "06",
-          label: "Assessment and learning",
-          heading: "An assessment should answer: what should I do with this result?",
-          blocks: [
-            {
-              type: "prose",
-              paragraphs: [
-                "Skill assessment creates the bridge between a learner's current capability and their recommended development path. It should not feel like an isolated test. The result experience should connect scores or observations with skills, learning recommendations, next actions, and progress.",
-                "Personalization was used to make the learning journey more relevant to the learner's goals and skill gaps, and the learning experience supports structured skill development.",
-                "Gamification was used as an engagement layer around learning and career development. The goal is not to turn career preparation into a game: the gamification layer should reinforce meaningful behaviours such as completing learning, practicing, improving skills, and maintaining momentum.",
-                "The platform also focused on capabilities that extend beyond technical knowledge:",
-              ],
-            },
-            {
-              type: "list",
-              items: [
-                "Communication",
-                "Critical thinking",
-                "Interview etiquette",
-                "Professional behaviour",
-                "Interview readiness",
+                "The trade-off is freedom. Someone with an interview tomorrow may want one lesson from a locked unit, and a path makes that harder to reach.",
               ],
             },
           ],
@@ -332,294 +222,118 @@ export const megathilCaseStudy: StoryCaseStudy = {
       ],
     },
     {
-      id: "decisions",
+      id: "answers",
+      index: "05",
+      label: "Wrong answers",
+      sections: [
+        {
+          id: "wrong-answers-teach",
+          label: "Decision: wrong answers teach",
+          heading: "\u201cNot quite yet\u201d comes with another try.",
+          variant: "decision",
+          blocks: [
+            {
+              type: "prose",
+              paragraphs: [
+                "Quizzes have three replies, not two. A wrong answer and a partly right answer look different, and both lead to Try again. The student sees which choices were off before moving on.",
+              ],
+            },
+            {
+              type: "figure",
+              src: "/images/projects/megathil-answers.webp",
+              width: 1600,
+              height: 1092,
+              alt: "Three quiz screens from the Dress to impress lesson. A wrong choice is red with the message Not quite yet, you can do it, keep trying. A partly right answer shows three green choices and one red with You're almost there, try again. A right answer shows four green choices with There you go and a Continue button.",
+              label: "Earlier teal version",
+              caption: "Wrong, almost and right each have their own message and next step.",
+              annotations: [],
+            },
+            {
+              type: "prose",
+              paragraphs: [
+                "Each reply uses words and an icon as well as colour, so the result does not depend on telling red from green.",
+              ],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: "practice",
+      index: "06",
+      label: "Practice",
+      sections: [
+        {
+          id: "practise-aloud",
+          label: "Decision: practise out loud",
+          heading: "Record an answer, then see what to work on.",
+          variant: "decision",
+          blocks: [
+            {
+              type: "prose",
+              paragraphs: [
+                "\u201cTell me about yourself\u201d is a speaking exercise. The flow first asks for consent to use the recording. Then the student picks video or audio, records, and can retry before submitting.",
+              ],
+            },
+            {
+              type: "figure",
+              src: "/images/projects/megathil-practice.webp",
+              width: 1600,
+              height: 1092,
+              alt: "Three speaking practice screens. The first offers video, which also checks body language, or audio, which checks the voice only. The second asks whether to retry or submit a 45 second recording. The third is a detailed analysis with an overall score and separate results for fluency, emotion, speech rate, vocabulary and content relevance.",
+              label: "Product UI \u00b7 sample data",
+              caption: "Choose how to answer, check the recording, then read the feedback.",
+              annotations: [],
+            },
+            {
+              type: "prose",
+              paragraphs: [
+                "One score would not tell a student what to change. The analysis separates fluency, speech rate, vocabulary and content relevance, with an explanation and tips for each part.",
+              ],
+            },
+          ],
+        },
+        {
+          id: "mock-interviews-rewards",
+          label: "Mock interviews and rewards",
+          heading: "Practice with a person, paid for with gems.",
+          blocks: [
+            {
+              type: "prose",
+              paragraphs: [
+                "After practising alone, students can book a 30-minute mock interview. They choose an interviewer, a date and a time, and the interviewer\u2019s feedback appears in the app afterwards.",
+                "In this design a booking costs gems. Students earn gems and points through lessons and quizzes, or buy gems in the app. Badges and a leaderboard by college and department sit alongside.",
+              ],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: "beyond",
       index: "07",
-      label: "Decisions",
+      label: "Beyond the app",
       sections: [
         {
-          id: "decision-roles",
-          index: "07",
-          label: "Decision 01",
-          heading: "Separate product experiences by role.",
+          id: "website-and-flyer",
+          label: "Website and flyer",
+          heading: "The same brand, off the phone.",
           blocks: [
             {
               type: "prose",
               paragraphs: [
-                "Rather than forcing learners and administrators into one interface, the ecosystem uses dedicated experiences. Different users have different goals:",
+                "I carried the brand to the website and a flyer. Both lead with the logo, the purple and real app screens, so what people see first matches what they download.",
               ],
             },
             {
-              type: "list",
-              items: [
-                "Learners need guidance and motivation.",
-                "Administrators need efficiency and control.",
-                "LMS operators need content-management workflows.",
-              ],
-            },
-            {
-              type: "prose",
-              paragraphs: [
-                "**The trade-off:** more interfaces increase design and maintenance complexity, but can reduce cognitive load when role boundaries are strong.",
-              ],
-            },
-          ],
-        },
-        {
-          id: "decision-progress",
-          index: "08",
-          label: "Decision 02",
-          heading: "Make progress actionable.",
-          blocks: [
-            {
-              type: "prose",
-              paragraphs: [
-                "Progress should not only be represented as a percentage. A useful progress state should answer three questions:",
-              ],
-            },
-            {
-              type: "list",
-              items: [
-                "What have I completed?",
-                "What am I improving?",
-                "What should I do next?",
-              ],
-            },
-          ],
-        },
-        {
-          id: "decision-assessment",
-          index: "09",
-          label: "Decision 03",
-          heading: "Connect assessment to action.",
-          blocks: [
-            {
-              type: "prose",
-              paragraphs: [
-                "Assessment results should lead naturally into recommendations or learning:",
-              ],
-            },
-            { type: "callout", text: "Result → Insight → Recommendation → Action" },
-            {
-              type: "prose",
-              paragraphs: [
-                "This reduces the risk of assessment becoming a dead-end screen.",
-              ],
-            },
-          ],
-        },
-        {
-          id: "decision-ai",
-          index: "10",
-          label: "Decision 04",
-          heading: "Treat AI as an interaction layer.",
-          blocks: [
-            {
-              type: "prose",
-              paragraphs: [
-                "AI should be integrated where it provides meaningful value to the learner rather than appearing as decoration: in practice, feedback, recommendations, and career guidance.",
-                "**The failure mode to avoid:** an interface can look “AI-powered” while providing little additional value. The UX should make the AI's role understandable and actionable.",
-              ],
-            },
-          ],
-        },
-      ],
-    },
-    {
-      id: "platforms",
-      index: "11",
-      label: "Platforms",
-      sections: [
-        {
-          id: "admin-lms",
-          index: "11",
-          label: "Website, Admin and LMS",
-          heading: "The supporting surfaces each have a distinct job.",
-          blocks: [
-            {
-              type: "prose",
-              paragraphs: [
-                "The website acts as the public-facing layer of the product ecosystem. Its role is different from the mobile application: it explains the platform and its value, while the app delivers the learner experience.",
-                "The Admin Panel was designed as an operational interface for managing the platform.",
-                "The LMS Admin is a separate learning-management environment focused on creating and maintaining the learning ecosystem. The distinction matters: the Admin Panel manages the broader platform, while the LMS Admin manages learning operations and educational content.",
-              ],
-            },
-          ],
-        },
-        {
-          id: "form-factors",
-          index: "12",
-          label: "Platform considerations",
-          heading: "Mobile, web and admin needed different priorities.",
-          blocks: [
-            {
-              type: "table",
-              caption: "Design priorities by form factor",
-              columns: ["Surface", "Priorities"],
-              rows: [
-                [
-                  "Mobile",
-                  "Touch, short sessions, clear hierarchy, focused actions, progressive disclosure",
-                ],
-                [
-                  "Web",
-                  "Information density, navigation, content discovery, responsive layouts",
-                ],
-                [
-                  "Admin / LMS",
-                  "Productivity, tables, search, filtering, bulk operations, clear states, efficient navigation",
-                ],
-              ],
-            },
-          ],
-        },
-      ],
-    },
-    {
-      id: "process",
-      index: "13",
-      label: "Process",
-      sections: [
-        {
-          id: "design-process",
-          index: "13",
-          label: "Process",
-          heading: "Structure and flows were settled before detailed UI.",
-          blocks: [
-            {
-              type: "prose",
-              paragraphs: ["Discovery covered:"],
-            },
-            {
-              type: "list",
-              items: [
-                "Understanding the product vision",
-                "Understanding learner problems",
-                "Identifying platform roles",
-                "Mapping business and product requirements",
-                "Defining core journeys",
-              ],
-            },
-            {
-              type: "prose",
-              paragraphs: [
-                "The product ecosystem was separated into distinct experiences so each user type could focus on relevant tasks. Key flows were mapped before moving into detailed UI, and wireframes were used to validate information hierarchy, navigation, content structure, and task flows before visual refinement.",
-              ],
-            },
-            {
-              type: "figjam",
-              title: "Megathil UX Process & Multi-Surface Flow Mapping",
-              caption:
-                "FigJam mapping across four connected products (Mobile App, Web, Admin Panel, LMS Admin) before UI design.",
-              phases: [
-                {
-                  phase: "Discovery & Roles",
-                  notes: [
-                    "Identified 3 distinct roles: Learner, Admin, LMS Content Team",
-                    "Mapped learner drop-off between courses and interview prep",
-                    "Defined career-readiness loop: Assess → Learn → Practise",
-                  ],
-                },
-                {
-                  phase: "Information Architecture",
-                  notes: [
-                    "Separated Learner Mobile/Web from Admin & LMS Admin",
-                    "Unified skill assessment, learning path & mock interviews",
-                    "Placed AI Career Coach as an interaction layer in mobile",
-                  ],
-                  accent: "cobalt",
-                },
-                {
-                  phase: "User Flows & Wireframes",
-                  notes: [
-                    "Mapped onboarding assessment → personalized path flow",
-                    "Wireframed 4-step web path & mobile coach home",
-                    "Validated content hierarchy & progress indicators",
-                  ],
-                },
-                {
-                  phase: "MVP Delivery",
-                  notes: [
-                    "Built shared design system across web & mobile",
-                    "Partnered with engineering on LMS & AI integration",
-                    "Shipped live MVP at megathil.com",
-                  ],
-                },
-              ],
-              flowTitle: "Learner Career-Readiness User Flow",
-              flowNodes: [
-                { label: "Skill assessment", kind: "start" },
-                { label: "Personalized path", kind: "step" },
-                { label: "AI coach & practice", kind: "decision", branch: "Low score? Recommend module" },
-                { label: "Mock interview", kind: "step" },
-                { label: "Interview-ready", kind: "end" },
-              ],
-            },
-            {
-              type: "tree",
-              root: "Megathil 4-Product Information Architecture",
-              items: [
-                "Learner Mobile App · Home, AI Career Coach, Continue Learning, Interview Prep, Gamification",
-                "Learner Web Platform · 4-Step Learning Path, Course Catalog, Progress Tracker",
-                "Admin Panel · User Management, Cohort Analytics, Platform Operations",
-                "LMS Admin · Curriculum Builder, Assessments, Content Publishing",
-              ],
-              caption:
-                "Information architecture separating learner-facing experiences from administrative and LMS content operations.",
-            },
-            {
-              type: "wireframe",
-              title: "Structural Wireframes — Learner Web & Mobile Coach",
-              caption:
-                "Low-fidelity wireframe structure validating the 4-step readiness path on desktop and AI coach focus on mobile.",
-              frames: [
-                {
-                  name: "Learner Web Dashboard",
-                  role: "Student / Early-Career",
-                  zones: [
-                    { label: "4-Step Path Header", detail: "Assess → Learn → Practise → Interview progress bar", span: "full" },
-                    { label: "Recommended Courses", detail: "Skill-gap matched modules with completion status", span: "half" },
-                    { label: "Upcoming Milestones", detail: "Scheduled mock interviews & readiness score", span: "half" },
-                  ],
-                },
-                {
-                  name: "Learner Mobile Home",
-                  role: "Student / Early-Career",
-                  zones: [
-                    { label: "AI Career Coach", detail: "Contextual prompt card for daily study & interview prep", span: "full" },
-                    { label: "Continue Learning", detail: "Resume active module + streak / XP indicator", span: "full" },
-                  ],
-                },
-              ],
-            },
-          ],
-        },
-        {
-          id: "collaboration",
-          index: "14",
-          label: "Collaboration",
-          heading: "Built as one system across design, engineering and AI.",
-          blocks: [
-            {
-              type: "prose",
-              paragraphs: [
-                "The product was developed as an end-to-end system involving frontend, backend, API, AI, and data layers. The project involved collaboration across:",
-              ],
-            },
-            {
-              type: "list",
-              items: [
-                "Product requirements",
-                "UX/UI design",
-                "Frontend development",
-                "Backend development",
-                "API integration",
-                "AI functionality",
-                "LMS workflows",
-                "Admin workflows",
-                "QA / testing",
-                "Deployment",
-                "Iterative improvements",
-              ],
+              type: "figure",
+              src: "/images/projects/megathil-flyer.webp",
+              width: 1600,
+              height: 1297,
+              alt: "Top part of the Megathil flyer. A phone showing the lesson path sits on a purple curve, beside the logo and the line Unlock your careers with Megathil, your AI powered interview preparation app.",
+              label: "Flyer, top part",
+              caption: "The lesson path from the app is the main picture on the flyer.",
+              annotations: [],
             },
           ],
         },
@@ -627,75 +341,45 @@ export const megathilCaseStudy: StoryCaseStudy = {
     },
     {
       id: "outcome",
-      index: "15",
+      index: "08",
       label: "Outcome",
       sections: [
         {
-          id: "result",
-          index: "15",
+          id: "outcome-reflection",
           label: "Outcome",
-          heading:
-            "A career-development ecosystem, not a standalone learning interface.",
+          heading: "It is live and people use it. The learning still needs proof.",
           blocks: [
             {
-              type: "flow",
-              label: "What the product connected",
-              caption:
-                "The supporting Admin and LMS environments enabled the platform to operate beyond the learner-facing application.",
-              steps: [
-                { text: "Career goals" },
-                { text: "Skill assessment" },
-                { text: "Personalized development" },
-                { text: "Learning" },
-                { text: "Practice" },
-                { text: "AI-assisted feedback" },
-                { text: "Progress" },
-                { text: "Career readiness" },
+              type: "stats",
+              caption: "Public store numbers, checked on 24 December 2026.",
+              items: [
+                {
+                  value: "1K+",
+                  label: "downloads on Google Play",
+                  note: "Google shows a range, not an exact count. Downloads are not active users.",
+                },
+                {
+                  value: "5.0",
+                  label: "rating on Google Play",
+                  note: "From 21 reviews.",
+                },
+                {
+                  value: "4.3",
+                  label: "rating on the App Store in India",
+                  note: "From 6 ratings, so it is only an early signal.",
+                },
+                {
+                  value: "1.7",
+                  label: "latest iPhone version",
+                  note: "Released in June 2026. Version 1.0 came out in September 2024.",
+                },
               ],
             },
             {
               type: "prose",
               paragraphs: [
-                "Verified usage and outcome metrics are not available, so none are shown here.",
-              ],
-            },
-          ],
-        },
-        {
-          id: "contribution",
-          index: "16",
-          label: "My contribution",
-          heading: "What I worked on",
-          blocks: [
-            {
-              type: "prose",
-              paragraphs: [
-                "I worked across all four products: the Megathil Mobile App, Website, Admin Panel, and LMS Admin.",
-              ],
-            },
-            {
-              type: "table",
-              caption: "My contribution by area",
-              columns: ["Area", "What I did"],
-              rows: [
-                [
-                  "Product / UX",
-                  "Requirement analysis, information architecture, user flows, wireframes, interaction design",
-                ],
-                [
-                  "UI & design system",
-                  "Visual design, components, typography and colour tokens, prototyping",
-                ],
-                [
-                  "AI & backend collaboration",
-                  "Working with the AI and backend teams on how AI features behave in the product",
-                ],
-              ],
-            },
-            {
-              type: "prose",
-              paragraphs: [
-                "Development, testing, and deployment were part of Shenll's end-to-end delivery of the product.",
+                "These numbers show the app is out and still being updated. They do not show whether students interview better. I don\u2019t have data on lesson completion, repeat practice or job offers.",
+                "The first thing I would check is whether a student\u2019s second recording improves on the first, and whether they can say what they changed.",
               ],
             },
           ],
@@ -703,6 +387,135 @@ export const megathilCaseStudy: StoryCaseStudy = {
       ],
     },
   ],
+
+  process: {
+    label: "See the full process",
+    description: "Information architecture, UX journey, product flow, one lesson screen by screen, and who did what.",
+    sections: [
+      {
+        id: "information-architecture",
+        label: "Information architecture",
+        heading: "Four tabs, with the lesson path first.",
+        blocks: [
+          {
+            type: "prose",
+            paragraphs: [
+              "Home holds the lessons, grouped into five units. Library, Leaderboard and Profile support them, so a student who only wants the next lesson never has to leave Home.",
+            ],
+          },
+          {
+            type: "figure",
+            src: "/images/projects/megathil-information-architecture.webp",
+            width: 1600,
+            height: 1419,
+            alt: "Information architecture of the Megathil app. After the first visit, four tabs open. Home holds Interview readiness, Organisation and you, Your resume, and units 4 and 5, each with its lessons. Library holds videos and posts. Leaderboard ranks overall, by college and by department. Profile holds gems, activity, settings and invite friends. Mock interviews are a separate flow, and the website, Admin Panel and LMS Admin are connected products.",
+            label: "Drawn in FigJam",
+            caption: "The structure of the app, taken from its own screens.",
+            annotations: [],
+          },
+        ],
+      },
+      {
+        id: "ux-journey",
+        label: "UX journey",
+        heading: "From first login to a better answer.",
+        blocks: [
+          {
+            type: "prose",
+            paragraphs: [
+              "The journey has seven stages. For each one I set what the student needs beside what the app does. The needs are my design assumptions, because I have no student interviews to support them.",
+            ],
+          },
+          {
+            type: "figure",
+            src: "/images/projects/megathil-journey.webp",
+            width: 1600,
+            height: 1266,
+            alt: "Student journey in seven stages, each with a need and what the app does. Get started: log in with a mobile number and code. Find the next lesson: one path with the next step in yellow. Learn: small steps. Check: right, almost or not yet, with another try. Speak: consent, record, retry. Improve: separate results for fluency, speech rate, vocabulary and content relevance. Meet an interviewer: a 30-minute mock interview booked with gems.",
+            label: "Drawn in FigJam",
+            caption: "Each stage answers one need before the next begins.",
+            annotations: [],
+          },
+        ],
+      },
+      {
+        id: "product-flow",
+        label: "Product flow",
+        heading: "Four paths that all lead back to Home.",
+        blocks: [
+          {
+            type: "prose",
+            paragraphs: [
+              "Start runs once. Learn repeats for every lesson, Speak adds the recorded answer, and the mock interview brings in a person. The two dashed loops are where a student can try again.",
+            ],
+          },
+          {
+            type: "figure",
+            src: "/images/projects/megathil-product-flow.webp",
+            width: 1600,
+            height: 1248,
+            alt: "Product flow in four rows. Start: splash, intro screens, mobile number, one-time code, basic profile, optional referral code, Home path. Learn: open a lesson, read short steps, answer a question, try again if wrong, lesson complete, timed quiz, result and review. Speak: consent, video or audio, record, record again if not happy, processing, level complete, detailed analysis. Meet a person: choose an interviewer, read their profile, pick a time, pay with gems, booking confirmed, 30-minute interview, read the feedback.",
+            label: "Drawn in FigJam",
+            caption: "The full product flow, from first launch to interviewer feedback.",
+            annotations: [],
+          },
+        ],
+      },
+      {
+        id: "lesson-flow",
+        label: "Lesson flow",
+        heading: "One lesson, mapped to the last screen.",
+        blocks: [
+          {
+            type: "prose",
+            paragraphs: [
+              "Dress to impress has three versions: all, male and female. The flow maps every screen for each one, including wrong answers, the timed quiz and the result summary.",
+            ],
+          },
+          {
+            type: "figure",
+            src: "/images/projects/megathil-lesson-flow.webp",
+            width: 2400,
+            height: 1484,
+            alt: "User flow for the Dress to impress lesson in three rows: all, male and female. Each row runs from choosing a guide, through lesson steps and questions with right and wrong states, to lesson complete, a timed sorting quiz, the quiz result and a result summary.",
+            label: "From the design file",
+            caption: "Three versions of one lesson, connected screen by screen.",
+            annotations: [],
+          },
+        ],
+      },
+      {
+        id: "team-and-role",
+        label: "Team and role",
+        heading: "Four products, one wider team.",
+        blocks: [
+          {
+            type: "prose",
+            paragraphs: [
+              "Megathil is four connected products: the mobile app, the website, an Admin Panel and an LMS for managing lessons. I worked across all four. This page shows the app and the brand.",
+            ],
+          },
+          {
+            type: "table",
+            caption: "My part in the work.",
+            columns: ["Area", "What I did"],
+            rows: [
+              ["Brand", "Led the logo, colour and type, and their use on the app, website and flyer"],
+              ["Product and UX", "Requirement analysis, structure, user flows, wireframes and interaction design"],
+              ["UI and design system", "Visual design, components, type and colour tokens, and prototypes"],
+              ["AI and backend", "Worked with both teams on how the AI features behave in the product"],
+            ],
+          },
+          {
+            type: "prose",
+            paragraphs: [
+              "Shenll\u2019s wider team handled development, testing and release.",
+            ],
+          },
+        ],
+      },
+    ],
+  },
 
   previousProject: {
     slug: "dopamint",
@@ -717,8 +530,8 @@ export const megathilCaseStudy: StoryCaseStudy = {
   },
 
   metadata: {
-    title: "Megathil: AI career platform case study",
+    title: "Megathil: interview practice app case study",
     description:
-      "How Naveen Kumar approached product UX, UI and the design system for Megathil, an AI-powered career platform for students and early-career learners.",
+      "How Naveen Kumar designed the brand and app for Megathil, which helps final-year students practise campus interviews. Live on Android and iPhone.",
   },
 }

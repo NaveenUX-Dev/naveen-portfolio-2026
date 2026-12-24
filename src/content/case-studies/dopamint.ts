@@ -847,7 +847,7 @@ export const dopamintCaseStudy: StoryCaseStudy = {
   nextProject: {
     slug: "megathil",
     title: "Megathil",
-    line: "Connecting learning, practice and feedback into career readiness",
+    line: "Practise the interview before the interview",
   },
 
   metadata: {
