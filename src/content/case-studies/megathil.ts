@@ -705,9 +705,9 @@ export const megathilCaseStudy: StoryCaseStudy = {
   ],
 
   previousProject: {
-    slug: "care-search",
-    title: "Care Search",
-    line: "Healthcare search that can find, answer and act",
+    slug: "dopamint",
+    title: "Dopamint",
+    line: "Making AI-led crypto actions reviewable before anything moves",
   },
 
   nextProject: {

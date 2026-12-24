@@ -16,7 +16,6 @@ import {
   WireframeBlueprint,
 } from "@/features/case-study/components/case-study-primitives"
 import { RecoveryDemo } from "@/features/case-study/components/recovery-demo"
-import { SearchDemo } from "@/features/case-study/components/search-demo"
 import {
   Cascade,
   Clusters,
@@ -148,8 +147,6 @@ export function StoryBlockView({ block }: { block: StoryBlock }) {
       return <ResponsibilityFlow flow={block} />
     case "recovery-demo":
       return <RecoveryDemo demo={block.demo} />
-    case "search-demo":
-      return <SearchDemo demo={block.demo} />
     case "cascade":
       return <Cascade block={block} />
     case "states":

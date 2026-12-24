@@ -78,11 +78,10 @@ export const profile = {
     {
       question: "What kind of products do you design?",
       answer:
-        "Enterprise SaaS, AI-powered products, conversational interfaces, and mobile apps. My flagship case study is Dopamint, alongside Shenll HRMS (including its AI knowledge and report assistants), Care Search, Megathil, and MG Living Solutions.",
+        "Enterprise SaaS, AI-powered products, conversational interfaces, and mobile apps. My flagship case study is Dopamint, alongside Shenll HRMS (including its AI knowledge and report assistants), Megathil, and MG Living Solutions.",
       evidence: [
         { label: "Shenll HRMS", href: "/work/shenll-hrms" },
         { label: "Dopamint", href: "/work/dopamint" },
-        { label: "Care Search", href: "/work/care-search" },
         { label: "Megathil", href: "/work/megathil" },
         { label: "MG Living Solutions", href: "/work/mg-living-solutions" },
       ],
@@ -92,7 +91,6 @@ export const profile = {
       answer:
         "Both. I design conversational UX, trust boundaries, and state flows in Figma, and implement React/Next.js chat interfaces, LLM API integrations, and RAG pipelines (PDF extraction, chunking, embeddings, vector retrieval, and context injection).",
       evidence: [
-        { label: "Care Search: AI explains, systems supply the facts", href: "/work/care-search#sources" },
         { label: "Dopamint: from intent to controlled action", href: "/work/dopamint#intent-to-action" },
       ],
     },

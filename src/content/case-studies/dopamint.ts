@@ -845,9 +845,9 @@ export const dopamintCaseStudy: StoryCaseStudy = {
   },
 
   nextProject: {
-    slug: "care-search",
-    title: "Care Search",
-    line: "Healthcare search that can find, answer and act",
+    slug: "megathil",
+    title: "Megathil",
+    line: "Connecting learning, practice and feedback into career readiness",
   },
 
   metadata: {

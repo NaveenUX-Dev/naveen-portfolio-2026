@@ -1,6 +1,5 @@
 import { agentWorkflowCaseStudy } from "@/content/case-studies/agent-workflow"
 import { assuranceCaseStudy } from "@/content/case-studies/assurance"
-import { careSearchCaseStudy } from "@/content/case-studies/care-search"
 import { dopamintCaseStudy } from "@/content/case-studies/dopamint"
 import { hrmsCaseStudy } from "@/content/case-studies/hrms"
 import { megathilCaseStudy } from "@/content/case-studies/megathil"
@@ -18,7 +17,6 @@ export const caseStudies: Record<string, StoryCaseStudy> = {
   [dopamintCaseStudy.slug]: dopamintCaseStudy,
   [megathilCaseStudy.slug]: megathilCaseStudy,
   [mglivingCaseStudy.slug]: mglivingCaseStudy,
-  [careSearchCaseStudy.slug]: careSearchCaseStudy,
   [assuranceCaseStudy.slug]: assuranceCaseStudy,
   [referralCaseStudy.slug]: referralCaseStudy,
   [agentWorkflowCaseStudy.slug]: agentWorkflowCaseStudy,

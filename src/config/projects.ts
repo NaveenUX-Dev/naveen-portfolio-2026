@@ -36,19 +36,6 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    slug: "care-search",
-    title: "Care Search",
-    headline: "Healthcare search that can find, answer and act",
-    description:
-      "One search box that moves from keyword results to sourced AI answers to an agent that books a doctor, and stops for consent before it acts.",
-    role: "Product Designer & Prototype Engineer",
-    technologies: ["Figma", "React", "Agentic UX", "Conversational Search"],
-    proof: "Client project at Shenll · Interactive walkthrough in the case study",
-    statement: "Find. Ask. Delegate, with consent.",
-    industries: ["Healthcare", "AI", "Search"],
-    featured: true,
-  },
-  {
     slug: "megathil",
     title: "Megathil",
     headline: "Connecting learning, practice and feedback into career readiness",
