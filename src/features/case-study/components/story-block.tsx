@@ -109,7 +109,7 @@ export function StoryBlockView({ block }: { block: StoryBlock }) {
               <tr key={label} className="border-b border-border-subtle">
                 <th
                   scope="row"
-                  className="py-1.5 pr-3 align-top font-normal text-text-primary"
+                  className="w-1/3 wrap-break-word py-1.5 pr-2 align-top font-normal text-text-primary sm:w-auto sm:pr-3"
                 >
                   {label}
                 </th>
