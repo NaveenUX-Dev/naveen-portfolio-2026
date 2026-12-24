@@ -74,38 +74,6 @@ export const profile = {
       "Separately, I use AI tools in my own design and prototyping workflow, including Claude Code, Antigravity, ChatGPT and Figma AI, and I build AI-powered MVPs with Claude Code, OpenRouter, Supabase and Python.",
   },
 
-  faq: [
-    {
-      question: "What kind of products do you design?",
-      answer:
-        "Enterprise SaaS, AI-powered products, conversational interfaces, and mobile apps. My flagship case study is Dopamint, alongside Shenll HRMS (including its AI knowledge and report assistants), Megathil, and MG Living Solutions.",
-      evidence: [
-        { label: "Shenll HRMS", href: "/work/shenll-hrms" },
-        { label: "Dopamint", href: "/work/dopamint" },
-        { label: "Megathil", href: "/work/megathil" },
-        { label: "MG Living Solutions", href: "/work/mg-living-solutions" },
-      ],
-    },
-    {
-      question: "Do you design AI features, or build them in code?",
-      answer:
-        "Both. I design conversational UX, trust boundaries, and state flows in Figma, and implement React/Next.js chat interfaces, LLM API integrations, and RAG pipelines (PDF extraction, chunking, embeddings, vector retrieval, and context injection).",
-      evidence: [
-        { label: "Dopamint: from intent to controlled action", href: "/work/dopamint#intent-to-action" },
-      ],
-    },
-    {
-      question: "How do you work with engineering?",
-      answer:
-        "Through the build, not just at handoff: delivering live prototypes and React/Next.js UI modules, defining validation, permissions, loading and failure states, and partnering on API integration.",
-      evidence: [
-        { label: "Shenll HRMS: development handoff", href: "/work/shenll-hrms#handoff" },
-        { label: "Dopamint: connecting design to implementation", href: "/work/dopamint#working-frontend" },
-        { label: "Directing an AI agent to build and fix UI", href: "/work/ai-agent-workflow" },
-      ],
-    },
-  ],
-
   education: [
     {
       name: "B.Tech, Mechatronics",

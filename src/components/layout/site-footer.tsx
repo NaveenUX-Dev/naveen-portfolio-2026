@@ -1,6 +1,6 @@
-import Image from "next/image"
 import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
+import { FooterPortrait } from "@/components/layout/footer-portrait"
 import { mainNavigation } from "@/config/navigation"
 import { siteConfig, socialLinks } from "@/config/site"
 
@@ -66,20 +66,7 @@ export function SiteFooter() {
               </ul>
             </div>
 
-            <figure className="flex w-full max-w-[240px] flex-col gap-1">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-lg bg-surface-sunken">
-                <Image
-                  src="/images/naveen-portrait.webp"
-                  alt={`Portrait of ${siteConfig.name}`}
-                  fill
-                  sizes="240px"
-                  className="object-cover"
-                />
-              </div>
-              <figcaption className="text-xs text-text-muted">
-                {siteConfig.name} · {siteConfig.role}
-              </figcaption>
-            </figure>
+            <FooterPortrait />
           </div>
 
           <p className="border-t border-border-subtle px-3 py-1.5 text-xs text-text-muted sm:px-5 lg:px-8">
