@@ -280,6 +280,16 @@ export const referralCaseStudy: StoryCaseStudy = {
               ],
             },
             {
+              type: "figure",
+              src: "/images/projects/ref-information-architecture.webp",
+              width: 1600,
+              height: 1408,
+              alt: "Information architecture of the referral platform as a tree with three portals. Referrer: overview, referrals by status, new referral by open or directed route, referral details with info, queries and bids, payment history, profile. Specialist: overview, referrals split into open and directed, status filters, referral details, preferences, payment settings, payment history. Patient: active referrals, past referrals, referral details with cancel, transaction history, profile.",
+              label: "Verified · redrawn in FigJam from the hi-fi design",
+              caption: "Information architecture: the three portals and the screens in each.",
+              annotations: [],
+            },
+            {
               type: "clusters",
               caption: "Verified: what each portal holds in the hi-fi design.",
               groups: [

@@ -443,6 +443,29 @@ export const hrmsCaseStudy: StoryCaseStudy = {
       label: "Journeys",
       sections: [
         {
+          id: "journey-overview",
+          label: "UX journey",
+          heading: "One employee, from joining to getting paid",
+          blocks: [
+            {
+              type: "prose",
+              paragraphs: [
+                "This is the whole journey on one board. The four flows after it look closely at leave, tasks, devices and support.",
+              ],
+            },
+            {
+              type: "figure",
+              src: "/images/projects/hrms-ux-journey.webp",
+              width: 1600,
+              height: 848,
+              alt: "Employee journey map for Shenll HRMS with six stages, each showing the need, what the HRMS does and who else is involved. Join: give details once in clear steps; the HRMS sends a profile link and passes it to HR for review. Take leave: know the balance and where the request is; it records the request, tells the approver and updates the balance. Do the work: see tasks and deadlines; it keeps status, comments and files on each task, with the manager and team leader. Get a device: know who acts next; it creates a request ID and moves it to HR and IT. Get support: report a problem and follow it; it creates a ticket and keeps a record of the fix. Get paid: find the payslip without asking; it keeps payslips inside My profile.",
+              label: "Drawn in FigJam",
+              caption: "Six stages of an employee's time in the product. The needs are design assumptions, because no employee survey was run.",
+              annotations: [],
+            },
+          ],
+        },
+        {
           id: "journey-leave",
           label: "Journey 1",
           heading: "Employee leave request",
@@ -658,16 +681,14 @@ export const hrmsCaseStudy: StoryCaseStudy = {
               ],
             },
             {
-              type: "tree",
-              root: "Shenll HRMS",
-              items: [
-                "Dashboard",
-                "Employee management",
-                "Work management",
-                "Asset and support",
-                "Administration",
-              ],
-              caption: "Information architecture: five navigation groups.",
+              type: "figure",
+              src: "/images/projects/hrms-information-architecture.webp",
+              width: 1600,
+              height: 1018,
+              alt: "Information architecture of Shenll HRMS, Admin and HR view, as a tree with five groups. Dashboard: dashboards for Admin, Staff and Team Lead, and Finance; project progress; notifications. Employee management: candidates, employees, attendance and leave, payroll, and performance, which is still in design. Work management: clients and vendors, projects, tasks, invoices, reports. Asset and support: assets, tickets. Administration: organization with roles, departments and designations; policies with leave types, holidays and employee status; configuration. A note says employees see a smaller menu built from the same groups.",
+              label: "Drawn in FigJam · modules taken from the final design file",
+              caption: "The five navigation groups and the modules each one holds.",
+              annotations: [],
             },
             {
               type: "table",
@@ -684,15 +705,27 @@ export const hrmsCaseStudy: StoryCaseStudy = {
                 ["Administration", "Departments, roles and permissions, settings."],
               ],
             },
+          ],
+        },
+        {
+          id: "product-flow",
+          label: "Product flow",
+          heading: "Five flows, each ending with a clear result",
+          blocks: [
+            {
+              type: "prose",
+              paragraphs: [
+                "Every request has an owner at each step and a set path when the answer is no.",
+              ],
+            },
             {
               type: "figure",
-              src: "/images/projects/hrms-information-architecture.webp",
+              src: "/images/projects/hrms-product-flow.webp",
               width: 1600,
-              height: 947,
-              alt: "Information architecture of Shenll HRMS. The root, Shenll HRMS, branches into five navigation groups. Dashboard: dashboards for Admin, Staff and Team Lead, and Finance; project progress; notifications. Employee management: candidates, employees, attendance and leave, payroll, performance. Work management: clients and vendors, projects, tasks, invoices, reports. Asset and support: assets, tickets. Administration: organization, policies, configuration. A note says employees see a reduced set of these.",
-              label: "Admin / HR view · modules taken from the final design file",
-              caption:
-                "The five navigation groups and the modules each one holds. Employees get a smaller menu built from the same groups.",
+              height: 1040,
+              alt: "Product flow of Shenll HRMS in five rows. Onboarding: HR creates the record, self-service invite or HR enters the full profile, employee completes the profile, HR approves or sends it back to edit, employee activated. Leave: choose type, dates and reason, request recorded, approver notified, approver reviews, approved or the employee is told the decision, leave balance updated. Tasks: manager creates a task, assigned to a team member, work in progress, team leader reviews, accepted or changes requested, counts in project progress. Assets: pick a device and give a reason, request ID created, manager or HR reviews, in stock or procurement and waiting, IT allocates the device, employee confirms receipt. Tickets: raise a ticket, ticket ID created, IT assigns support, support investigates, resolved or back to support, ticket closed with a record.",
+              label: "Drawn in FigJam",
+              caption: "Yellow starts a flow, purple is a decision, green is the result. Dashed lines show what happens when the answer is no.",
               annotations: [],
             },
           ],

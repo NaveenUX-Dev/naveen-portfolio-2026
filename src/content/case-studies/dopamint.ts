@@ -409,7 +409,7 @@ export const dopamintCaseStudy: StoryCaseStudy = {
   process: {
     label: "See the full process",
     description:
-      "Principles, discovery plan, information architecture, journey map, wireframe, visual system and validation plan.",
+      "Principles, discovery plan, information architecture, journey map, product flow, wireframe, visual system and validation plan.",
     sections: [
       {
         id: "complexity-to-solve",
@@ -529,11 +529,10 @@ export const dopamintCaseStudy: StoryCaseStudy = {
             type: "figure",
             src: "/images/projects/dopamint-information-architecture.webp",
             width: 1600,
-            height: 1078,
-            alt: "Information architecture diagram. Dopamint sits above a persistent account context bar: signed-in account and connected wallet, credits and saved conversations stay available in every area. Six groups branch from it. Workspace: Dashboard (AI chat home and saved conversations), Institution (AI roundtable), Paper Trading. Trade: Hyperliquid perpetuals, Coinbase, Aster perpetuals, Lighter Binary Options. AI Messaging: iMessage, WhatsApp (soon), Telegram (soon). Ecosystem: x402 Marketplace, Agent Tools (automations), Webhooks. Rewards: Leaderboard, Refer and Earn, Points and XP, Spin and Earn. Account: Subscription, Buy Credits, Portfolio (wallet details), Settings. Dashed items are behind a feature flag or marked Soon.",
+            height: 872,
+            alt: "Information architecture of Dopamint as a tree. Opening Dopamint leads to the account, wallet and credits, which stay available in every area. Six groups follow. Workspace: AI chat dashboard, Institution, Paper Trading. Trade: Hyperliquid, Coinbase, Aster, Lighter Binary Options. AI Messaging: iMessage, WhatsApp, Telegram. Ecosystem: x402 Marketplace, Agent Tools, Webhooks. Rewards: Leaderboard, Refer and Earn, Points and XP, Spin and Earn. Account: Subscription, Buy Credits, Portfolio, Settings. Paper Trading, Aster, Lighter, WhatsApp, Telegram, Webhooks and all Rewards items are dashed: behind a feature flag or marked Soon.",
             label: "Drawn in FigJam · current navigation",
-            caption:
-              "The current structure, taken from the product\u2019s primary navigation. Account context stays constant while the workspace changes with the task.",
+            caption: "The current structure, taken from the product\u2019s primary navigation. Account context stays constant while the workspace changes with the task.",
             annotations: [],
           },
         ],
@@ -547,11 +546,10 @@ export const dopamintCaseStudy: StoryCaseStudy = {
             type: "figure",
             src: "/images/projects/dopamint-journey-map.webp",
             width: 1600,
-            height: 1274,
-            alt: "Journey map titled From intent to controlled action, with three columns: step, what the user needs, and what the interface communicates. 1 Express intent: a natural way to describe the task; the request was received and nothing has executed. 2 Interpret: confidence the assistant understood; a concise interpretation and one focused question if something is missing. 3 Verify context: confidence the right account and data are used; wallet, network, asset and data source. 4 Preview: a chance to inspect exact parameters; asset, side, amount, order type, wallet, network and costs. 5 Approve or reject: control over whether the action proceeds; clear Approve, Edit and Reject, no implied consent. A dashed Edit loop returns from step 5 to step 4. A red execution boundary follows: nothing runs until the user approves. 6 Track outcome: pending, confirmed, failed or unknown, with a next step and a reference.",
+            height: 818,
+            alt: "Journey map titled From intent to controlled action, with six steps, what the user needs and what the interface shows. 1 Express intent: a natural way to describe the task; the request was received and nothing has run. 2 Interpret: confidence that the assistant understood; a short reading of the request and one question if something is missing. 3 Verify context: the right account and market data; wallet, network, asset and data source. 4 Preview: a chance to check the exact details; asset, side, amount, order type, wallet, network and costs. 5 Approve or reject: control over whether it goes ahead; clear Approve, Edit and Reject choices, with a dashed Edit loop back to step 4. A red dashed line follows: nothing runs until the user approves. 6 Track outcome: the truth about what happened; pending, confirmed, failed or unknown, with a next step.",
             label: "Drawn in FigJam",
-            caption:
-              "I separated interpretation, review, approval and execution so conversational convenience would not remove user control.",
+            caption: "I separated interpretation, review, approval and execution so conversational convenience would not remove user control.",
             annotations: [],
           },
           {
@@ -563,6 +561,29 @@ export const dopamintCaseStudy: StoryCaseStudy = {
             label: "Drawn in FigJam · structural wireframe",
             caption:
               "Structure before style: numbers match the journey steps, so each decision point has a fixed place in the workspace.",
+            annotations: [],
+          },
+        ],
+      },
+      {
+        id: "product-flow",
+        label: "Product flow",
+        heading: "Asking is quick. Moving money has more stops.",
+        blocks: [
+          {
+            type: "prose",
+            paragraphs: [
+              "A market question goes straight to an answer. A swap stops for a balance check, a review card and a confirmation.",
+            ],
+          },
+          {
+            type: "figure",
+            src: "/images/projects/dopamint-product-flow.webp",
+            width: 1600,
+            height: 924,
+            alt: "Product flow of Dopamint in four rows. Ask: ask a market question, AI reads the request, if unclear it asks one question, AI picks a card, app draws the card, answer with source and time. Swap: ask to swap, AI reads the request, enough balance or go to Add funds, review card, confirm or cancel with the choice kept on the card, swap submitted. Add funds, marked concept: not enough USDC, press Deposit USDC, scan the code or use the address, funds received or keep waiting, review a new quote, confirm or cancel. Track result, marked proposed: submitted, pending, result known or check with the service first, confirmed or failed, show the result and next step.",
+            label: "Drawn in FigJam",
+            caption: "Yellow starts a flow, purple is a decision, green is the result. Add funds is a concept and Track result is a proposal.",
             annotations: [],
           },
         ],

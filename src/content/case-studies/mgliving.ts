@@ -184,11 +184,14 @@ export const mglivingCaseStudy: StoryCaseStudy = {
                 "Staff who can't help say so instead of staying silent; staff who need outside help escalate to the 24/7 monitoring center.",
             },
             {
-              type: "tree",
-              root: "MGLiving staff app",
-              items: ["Home", "New Alert", "Alert History", "Event History", "Residents"],
-              caption:
-                "The app's main screens, the same on iOS and Android: urgency counts on Home, who and where on New Alert, every alert and its record in the histories, and each resident's location, contact, device and medical information.",
+              type: "figure",
+              src: "/images/projects/mgliving-information-architecture.webp",
+              width: 1600,
+              height: 852,
+              alt: "Information architecture of the MGLiving staff app as a tree with five main screens. Home: emergency counts, assistance requests, recent notifications. New Alert: resident's location, On My Way, Unavailable to Assist. Alert History: alert totals and alert list. Event History: event details with staff, resolution, status and Monitoring Center. Residents: resident list, and resident details with location, emergency contact, assigned device and medical information.",
+              label: "Drawn in FigJam from the shipped app",
+              caption: "The app's main screens, the same on iOS and Android: urgency counts on Home, who and where on New Alert, every alert and its record in the histories, and each resident's details.",
+              annotations: [],
             },
             {
               type: "figjam",
