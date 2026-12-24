@@ -6,7 +6,7 @@ import { aboutGraph } from "@/lib/structured-data"
 export const metadata = pageMetadata({
   title: "About",
   description:
-    "Naveen Kumar, Product Designer in Chennai, India, at Shenll Technology Solutions since 2022: how I work, my tools, what inspires me, experience and education.",
+    "Naveen Kumar, Product Designer in Chennai, India, at Shenll Technology Solutions since 2022: experience, education, how I work and what inspires me.",
   path: "/about/",
   type: "profile",
   image: "about.png",
