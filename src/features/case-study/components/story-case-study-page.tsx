@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react"
+import { ArrowRight, ChevronDown } from "lucide-react"
 import { ContentContainer } from "@/components/common/content-container"
 import { hasCaseStudy } from "@/content/case-studies"
 import {
@@ -65,6 +65,8 @@ export function StoryCaseStudyPage({ study }: { study: StoryCaseStudy }) {
             </div>
           ))}
 
+          {study.process ? <FullProcess process={study.process} /> : null}
+
           {study.closingNote ? (
             <aside
               aria-labelledby="closing-note"
@@ -109,6 +111,33 @@ function StorySectionView({
         ))}
       </div>
     </Chapter>
+  )
+}
+
+/**
+ * The longer working material. A native disclosure: it needs no JavaScript,
+ * and the content stays in the page for search and find-in-page.
+ */
+function FullProcess({ process }: { process: NonNullable<StoryCaseStudy["process"]> }) {
+  return (
+    <details className="group border-t border-border-subtle pt-4">
+      <summary className="flex w-fit cursor-pointer list-none items-center gap-1 rounded-md border border-border-strong bg-surface px-2 py-1 text-base text-text-primary transition-standard hover:bg-surface-elevated focus-ring [&::-webkit-details-marker]:hidden">
+        {process.label}
+        <ChevronDown
+          aria-hidden
+          className="size-2 group-open:rotate-180"
+          strokeWidth={1.5}
+        />
+      </summary>
+      <p className="mt-2 max-w-[56ch] text-sm leading-relaxed text-text-secondary">
+        {process.description}
+      </p>
+      <div className="mt-5 flex flex-col gap-10 sm:gap-14">
+        {process.sections.map((section) => (
+          <StorySectionView key={section.id} section={section} />
+        ))}
+      </div>
+    </details>
   )
 }
 
@@ -158,7 +187,16 @@ function StoryHero({ study }: { study: StoryCaseStudy }) {
         </Callout>
       ) : null}
 
-      <ProjectOverview facts={study.facts} />
+      {study.factsHeading ? (
+        <section aria-labelledby="in-short" className="flex flex-col gap-2">
+          <h2 id="in-short" className="font-sans text-sm text-text-secondary">
+            {study.factsHeading}
+          </h2>
+          <ProjectOverview facts={study.facts} />
+        </section>
+      ) : (
+        <ProjectOverview facts={study.facts} />
+      )}
 
       {/* The one-minute scan path: each decision jumps to its section. */}
       <section aria-labelledby="key-decisions" className="flex flex-col gap-2">

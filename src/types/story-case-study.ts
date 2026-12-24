@@ -10,12 +10,16 @@ export interface StoryCaseStudy {
   intro: string[]
   /** The framing design question, set under the introduction. */
   question?: { label: string; text: string }
+  /** Shown above the facts when they work as a summary, e.g. "In short". */
+  factsHeading?: string
   /** The opening "at a glance" summary. `wide` rows span the full grid. */
   facts: { label: string; value: string; wide?: boolean }[]
   /** Headline decisions, each linking to the section that explains it. */
   keyDecisions: { heading: string; items: { text: string; target: string }[] }
   /** Rail entries. Each group wraps one or more sections. */
   groups: StoryGroup[]
+  /** Longer working material, closed by default so the main story stays short. */
+  process?: { label: string; description: string; sections: StorySection[] }
   closingNote?: { heading: string; body: string }
   previousProject?: { slug: string; title: string; line: string }
   nextProject: { slug: string; title: string; line: string }
