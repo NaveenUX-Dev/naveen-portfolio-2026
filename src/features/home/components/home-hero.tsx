@@ -1,8 +1,10 @@
+import Image from "next/image"
 import Link from "next/link"
+import { ArrowUpRight } from "lucide-react"
 
 /**
  * A quiet opening screen: one sentence about who I am, one about where I
- * work, and the site's ✱ mark as the way down to the work.
+ * work, the 3D studio, and the site's ✱ mark as the way down to the work.
  */
 export function HomeHero() {
   return (
@@ -16,17 +18,18 @@ export function HomeHero() {
       >
         I&apos;m Naveen, a product designer who builds what he designs.
       </h1>
-      <p className="max-w-[56ch] text-base leading-relaxed text-text-secondary sm:text-xl sm:leading-relaxed">
-        4+ years designing enterprise, healthcare and AI products, with hands-on React and Next.js work.
-        At Shenll Technology in Chennai, I lead product design for{" "}
+      <p className="max-w-[60ch] text-balance text-base leading-relaxed text-text-secondary sm:text-xl sm:leading-relaxed">
+        4+ years designing enterprise, healthcare and AI products, from conversational interfaces to design
+        systems, with hands-on React and Next.js work. At Shenll Technology in Chennai, I lead product design for{" "}
         <Link
           href="/work/shenll-hrms"
-          className="text-text-primary underline decoration-border-strong underline-offset-4 transition-standard hover:decoration-current focus-ring"
+          className="whitespace-nowrap text-text-primary underline decoration-border-strong underline-offset-4 transition-standard hover:decoration-current focus-ring"
         >
           an HR platform
         </Link>
         .
       </p>
+      <StudioEntry />
       <Link
         href="/#work"
         className="group mt-3 flex flex-col items-center gap-1.5 text-sm font-medium text-text-secondary transition-standard hover:text-text-primary focus-ring"
@@ -35,6 +38,22 @@ export function HomeHero() {
         See the work
       </Link>
     </section>
+  )
+}
+
+/** The personal signature: the 3D studio, where the monitor opens the work. */
+function StudioEntry() {
+  return (
+    <a
+      href="/studio/"
+      className="mt-1 inline-flex h-5 items-center gap-1 rounded-full border border-border-subtle bg-surface pl-0.5 pr-2 text-sm font-medium text-text-primary transition-standard hover:border-border-strong focus-ring"
+    >
+      <span className="relative block h-4 w-6 overflow-hidden rounded-full bg-surface-sunken">
+        <Image src="/studio/assets/room.webp" alt="" fill sizes="48px" className="object-cover" />
+      </span>
+      Step into my 3D studio
+      <ArrowUpRight aria-hidden className="size-2 text-text-secondary" strokeWidth={1.75} />
+    </a>
   )
 }
 
