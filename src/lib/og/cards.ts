@@ -24,13 +24,6 @@ export function ogCards(): Record<string, OgCardSpec> {
       footer: "Portfolio · Enterprise SaaS · AI products · Design systems",
       alt: `Naveen Kumar, ${siteConfig.role}: ${siteConfig.headline}`,
     },
-    "about.png": {
-      kicker: "About",
-      title: `${profile.name}, ${profile.role}`,
-      subtitle: `Based in ${profile.location.city}, ${profile.location.country}. Enterprise SaaS, AI-powered products and design systems.`,
-      footer: "Experience · Specialisms · Contact",
-      alt: `About ${profile.name}, ${profile.role} based in ${profile.location.city}, ${profile.location.country}`,
-    },
     "resume.png": {
       kicker: "Resume",
       title: `${profile.name}, ${profile.role}`,

@@ -16,7 +16,7 @@ export const ids = {
   website: `${siteUrl}/#website`,
 }
 
-/** The full Person entity; published once, on the About page. */
+/** The full Person entity; published once, on Home. */
 export function personEntity(): JsonLd {
   const current = profile.employer.roles[0]
 
@@ -25,7 +25,7 @@ export function personEntity(): JsonLd {
     "@id": ids.person,
     name: profile.name,
     jobTitle: profile.role,
-    url: absoluteUrl("/about/"),
+    url: absoluteUrl("/"),
     email: `mailto:${profile.email}`,
     address: {
       "@type": "PostalAddress",
@@ -51,7 +51,7 @@ export function personEntity(): JsonLd {
 
 /** A light reference to the Person, for pages that are not the profile. */
 function personRef(): JsonLd {
-  return { "@type": "Person", "@id": ids.person, name: profile.name, url: absoluteUrl("/about/") }
+  return { "@type": "Person", "@id": ids.person, name: profile.name, url: absoluteUrl("/") }
 }
 
 export function homeGraph(): JsonLd {
@@ -67,23 +67,7 @@ export function homeGraph(): JsonLd {
         author: personRef(),
         publisher: personRef(),
       },
-    ],
-  }
-}
-
-export function aboutGraph(): JsonLd {
-  return {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "ProfilePage",
-        "@id": `${absoluteUrl("/about/")}#profilepage`,
-        url: absoluteUrl("/about/"),
-        name: `About ${profile.name}`,
-        inLanguage: "en",
-        isPartOf: { "@id": ids.website },
-        mainEntity: personEntity(),
-      },
+      personEntity(),
     ],
   }
 }

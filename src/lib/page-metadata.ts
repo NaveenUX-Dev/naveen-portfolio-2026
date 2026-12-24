@@ -9,7 +9,7 @@ interface PageMetadataInput {
   title: string
   absolute?: boolean
   description: string
-  /** Site path, e.g. "/about/". */
+  /** Site path, e.g. "/resume/". */
   path: string
   type?: "website" | "article" | "profile"
   /** The page's social card in /og, e.g. "work-hrms.png". */

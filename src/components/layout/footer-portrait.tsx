@@ -4,9 +4,9 @@ import Image from "next/image"
 import { usePathname } from "next/navigation"
 import { siteConfig } from "@/config/site"
 
-/** The contact portrait. About opens with the same photo, so it is left out there. */
+/** The contact portrait. Home's About section has the same photo, so it is left out there. */
 export function FooterPortrait() {
-  if (usePathname().startsWith("/about")) return null
+  if (usePathname() === "/") return null
 
   return (
     <figure className="flex w-full max-w-[240px] flex-col gap-1">

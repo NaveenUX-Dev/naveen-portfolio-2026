@@ -6,5 +6,17 @@
       "source": "/google7deee7c562411902.html",
       "destination": "/google7deee7c562411902/"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/about",
+      "destination": "/#about",
+      "permanent": true
+    },
+    {
+      "source": "/about/",
+      "destination": "/#about",
+      "permanent": true
+    }
   ]
 }

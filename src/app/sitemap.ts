@@ -13,7 +13,6 @@ export const dynamic = "force-static"
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     "/",
-    "/about/",
     "/resume/",
     ...Object.keys(caseStudies).map((slug) => `/work/${slug}/`),
   ]

@@ -3,6 +3,10 @@
     "public": "out",
     "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
     "trailingSlash": true,
+    "redirects": [
+      { "source": "/about", "destination": "/#about", "type": 301 },
+      { "source": "/about/", "destination": "/#about", "type": 301 }
+    ],
     "headers": [
       {
         "source": "/_next/static/**",

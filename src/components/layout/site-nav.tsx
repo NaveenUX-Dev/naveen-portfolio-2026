@@ -9,17 +9,15 @@ import type { NavItem } from "@/types/global"
 
 /**
  * Which section the reader is in. On the home page it follows the scroll
- * (Home → Work → Contact); on a case study, Work stays current until the
+ * (Home → Work → About → Contact); on a case study, Work stays current until the
  * footer comes into view.
  */
 function useActiveHref(pathname: string) {
   const base = pathname.startsWith("/work")
     ? "/#work"
-    : pathname.startsWith("/about")
-      ? "/about"
-      : pathname.startsWith("/resume")
-        ? "/resume"
-        : "/"
+    : pathname.startsWith("/resume")
+      ? "/resume"
+      : "/"
   const [active, setActive] = useState(base)
 
   useEffect(() => {
@@ -28,11 +26,14 @@ function useActiveHref(pathname: string) {
     function measure() {
       frame = 0
       const work = document.getElementById("work")
+      const about = document.getElementById("about")
       const contact = document.getElementById("contact")
       const viewport = window.innerHeight
 
       if (contact && contact.getBoundingClientRect().top < viewport * 0.6) {
         setActive("/#contact")
+      } else if (about && about.getBoundingClientRect().top < viewport * 0.4) {
+        setActive("/#about")
       } else if (work && work.getBoundingClientRect().top < viewport * 0.4) {
         setActive("/#work")
       } else {

@@ -1,6 +1,7 @@
 import { JsonLd } from "@/components/common/json-ld"
 import { HomeHero } from "@/features/home/components/home-hero"
 import { WorkSection } from "@/features/home/components/work-section"
+import { AboutSection } from "@/features/profile/components/about-section"
 import { pageMetadata } from "@/lib/page-metadata"
 import { homeGraph } from "@/lib/structured-data"
 
@@ -19,6 +20,7 @@ export default function HomePage() {
       <JsonLd data={homeGraph()} />
       <HomeHero />
       <WorkSection />
+      <AboutSection />
     </div>
   )
 }
