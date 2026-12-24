@@ -4,7 +4,6 @@ import { useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
-import { stages } from "@/features/home/components/stages"
 import { moreWork } from "@/features/home/home-content"
 import { cn } from "@/lib/utils"
 
@@ -49,23 +48,14 @@ export function MoreWork() {
           <div
             key={slug}
             className={cn(
-              "absolute inset-0 flex items-center justify-center transition-opacity duration-200",
+              "absolute inset-0 transition-opacity duration-200",
               index === active ? "opacity-100" : "opacity-0",
             )}
           >
-            {image ? (
-              <Image src={image} alt="" fill sizes="560px" className="object-cover object-left-top" />
-            ) : (
-              <CodedPreview slug={slug} />
-            )}
+            <Image src={image} alt="" fill sizes="560px" className="object-cover object-left-top" />
           </div>
         ))}
       </div>
     </div>
   )
-}
-
-function CodedPreview({ slug }: { slug: string }) {
-  const Stage = stages[slug]
-  return <Stage step={3} />
 }

@@ -58,16 +58,10 @@ export type MoreWorkItem = {
   slug: string
   title: string
   line: string
-  /** Without an image, the preview shows the project's coded moment instead. */
-  image?: string
+  image: string
 }
 
 export const moreWork: MoreWorkItem[] = [
-  {
-    slug: "care-search",
-    title: "Care Search",
-    line: "Healthcare search that asks before it acts",
-  },
   {
     slug: "megathil",
     title: "Megathil",
