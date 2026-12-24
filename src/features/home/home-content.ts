@@ -11,6 +11,16 @@ export type WorkPanelContent = {
   image: { src: string; width: number; height: number; alt: string; zoom?: boolean }
 }
 
+/** Short strengths under the hero headline. */
+export const heroTags = [
+  "Problem solver",
+  "Creative thinker",
+  "Systems thinker",
+  "Curious about AI",
+  "Designs and codes",
+  "Guides a team",
+]
+
 export const workPanels: WorkPanelContent[] = [
   {
     slug: "dopamint",
