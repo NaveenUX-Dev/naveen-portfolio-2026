@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { ArrowRight, Orbit } from "lucide-react"
+import { ArrowRight, BrainCircuit, FileSearch, Orbit } from "lucide-react"
 import { about } from "@/content/about"
 import { profile } from "@/content/profile"
 import { toolMarks, type ToolMark } from "@/features/profile/tool-marks"
@@ -73,7 +73,7 @@ export function AboutSection() {
         <ul className="flex flex-wrap gap-x-4 gap-y-2">
           {about.tools.map((tool) => (
             <li key={tool.name} className="inline-flex items-center gap-1 text-base">
-              <ToolIcon mark={"mark" in tool ? tool.mark : undefined} />
+              {tool.mark ? <ToolIcon mark={tool.mark} /> : <ConceptIcon name={tool.icon} />}
               {tool.name}
             </li>
           ))}
@@ -83,8 +83,15 @@ export function AboutSection() {
   )
 }
 
-function ToolIcon({ mark }: { mark?: ToolMark }) {
-  if (!mark) return <Orbit aria-hidden className="size-2.5" strokeWidth={1.5} />
+/** For entries without a brand mark: Antigravity, and techniques such as RAG. */
+const conceptIcons = { orbit: Orbit, rag: FileSearch, llm: BrainCircuit }
+
+function ConceptIcon({ name }: { name: keyof typeof conceptIcons }) {
+  const Icon = conceptIcons[name]
+  return <Icon aria-hidden className="size-2.5" strokeWidth={1.5} />
+}
+
+function ToolIcon({ mark }: { mark: ToolMark }) {
   const tool = toolMarks[mark]
   return (
     <svg
