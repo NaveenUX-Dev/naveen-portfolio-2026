@@ -1,5 +1,4 @@
 import { JsonLd } from "@/components/common/json-ld"
-import { DesignToCode } from "@/features/home/components/design-to-code"
 import { HomeHero } from "@/features/home/components/home-hero"
 import { WorkSection } from "@/features/home/components/work-section"
 import { pageMetadata } from "@/lib/page-metadata"
@@ -20,9 +19,6 @@ export default function HomePage() {
       <JsonLd data={homeGraph()} />
       <HomeHero />
       <WorkSection />
-      <div className="pt-4 sm:pt-8">
-        <DesignToCode />
-      </div>
     </div>
   )
 }
