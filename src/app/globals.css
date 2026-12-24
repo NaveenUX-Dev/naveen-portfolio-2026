@@ -18,6 +18,10 @@
   --color-surface-elevated: var(--surface-elevated);
   --color-surface-sunken: var(--surface-sunken);
 
+  --color-panel-mint: var(--panel-mint);
+  --color-panel-sky: var(--panel-sky);
+  --color-panel-lilac: var(--panel-lilac);
+
   --color-text-primary: var(--text-primary);
   --color-text-secondary: var(--text-secondary);
   --color-text-muted: var(--text-muted);
@@ -108,20 +112,6 @@
   ::selection {
     background-color: color-mix(in oklab, var(--accent) 28%, transparent);
     color: var(--text-primary);
-  }
-}
-
-/* Home name strip: one copy of the list scrolls out as the next scrolls in. */
-@keyframes name-strip {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-/* Home hero mark: one turn on load. */
-@keyframes mark-turn {
-  from {
-    transform: rotate(-180deg) scale(0.6);
   }
 }
 

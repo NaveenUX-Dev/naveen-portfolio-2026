@@ -26,6 +26,11 @@
   --warning: #9a6110;
   --danger: #bf3d29;
 
+  /* Home project panels. Text on them stays text-primary/secondary. */
+  --panel-mint: #dcefe4;
+  --panel-sky: #dde8fb;
+  --panel-lilac: #e7e2f7;
+
   --glass-fill: rgba(255, 255, 255, 0.58);
   --glass-border: rgba(255, 255, 255, 0.72);
 

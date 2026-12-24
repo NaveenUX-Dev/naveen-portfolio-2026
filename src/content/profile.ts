@@ -74,34 +74,6 @@ export const profile = {
       "Separately, I use AI tools in my own design and prototyping workflow, including Claude Code, Antigravity, ChatGPT and Figma AI, and I build AI-powered MVPs with Claude Code, OpenRouter, Supabase and Python.",
   },
 
-  /** Each specialism points at the case-study section that evidences it. */
-  specialisms: [
-    {
-      name: "AI & RAG product experiences",
-      detail:
-        "Conversational AI interfaces, RAG-based knowledge assistants, and database-driven report assistants with clear trust boundaries.",
-      evidence: { label: "Care Search", href: "/work/care-search#sources" },
-    },
-    {
-      name: "Design systems & React UI",
-      detail:
-        "Reusable Figma and React/Next.js component patterns that encode product states and reduce repeated design-development decisions.",
-      evidence: { label: "Shenll HRMS", href: "/work/shenll-hrms#design-system" },
-    },
-    {
-      name: "AI interaction & consent",
-      detail:
-        "Separating what an AI suggests from what the user authorises, and designing recovery when a task cannot continue.",
-      evidence: { label: "Dopamint", href: "/work/dopamint#intent-to-action" },
-    },
-    {
-      name: "Multi-surface UX architecture",
-      detail:
-        "One product language across mobile, web, admin panels, and search workflows, delivered from concept to production.",
-      evidence: { label: "Megathil", href: "/work/megathil#contribution" },
-    },
-  ],
-
   faq: [
     {
       question: "What kind of products do you design?",
@@ -149,30 +121,6 @@ export const profile = {
     "Foundations of Project Management — Google / Coursera",
   ],
 
-
-  /** Home "How I work". Drawn from the process in the HRMS case study. */
-  process: [
-    {
-      title: "Understand the work",
-      detail:
-        "I start with the people doing the task: what triggers it, who does it, what it depends on and what goes wrong. For Shenll HRMS that meant interviews and prototype walkthroughs with HR users.",
-    },
-    {
-      title: "Model the system, then the screens",
-      detail:
-        "Before any UI, I map states, owners and exceptions. The screens come out of that model, so every record shows its status, its owner and the next step.",
-    },
-    {
-      title: "Review with users and engineering",
-      detail:
-        "I walk users and engineers through prototypes early, so confusion and feasibility questions surface while the design can still change.",
-    },
-    {
-      title: "Deliver working UI",
-      detail:
-        "I hand off live prototypes and frontend UI modules built with Figma Make and Claude Code, which engineering refines and connects to the APIs.",
-    },
-  ],
 
   email: "snaveenkumar.design@gmail.com",
   resumeUrl: "/resume",
