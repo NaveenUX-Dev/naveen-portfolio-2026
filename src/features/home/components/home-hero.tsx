@@ -9,8 +9,7 @@ export function HomeHero() {
         I design AI products people can check, and I build them.
       </h1>
       <p className="max-w-[64ch] text-base leading-relaxed text-text-secondary">
-        I&apos;m Naveen, a product designer at Shenll Technology in Chennai, with 4+ years across enterprise,
-        healthcare and AI.
+        Product designer at Shenll Technology in Chennai, with 4+ years across enterprise, healthcare and AI.
       </p>
     </section>
   )
