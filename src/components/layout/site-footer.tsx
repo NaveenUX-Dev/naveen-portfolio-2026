@@ -1,13 +1,12 @@
 import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
-import { FooterPortrait } from "@/components/layout/footer-portrait"
 import { mainNavigation } from "@/config/navigation"
 import { siteConfig, socialLinks } from "@/config/site"
 
 const pill =
   "inline-flex items-center gap-0.5 rounded-full border border-border-subtle bg-surface px-2 py-1 text-xs font-medium text-text-primary transition-standard hover:border-border-strong focus-ring"
 
-/** Contact, on every page: the email, pill links and the portrait. */
+/** Contact, on every page: the email and pill links. */
 export function SiteFooter() {
   // Contact is this footer, so it isn't linked from here.
   const pages = mainNavigation.filter((item) => item.href !== "/#contact")
@@ -16,8 +15,8 @@ export function SiteFooter() {
     <footer id="contact" className="scroll-mt-4 bg-background pb-4 sm:pb-6">
       <div className="container-page">
         <div className="overflow-hidden rounded-2xl border border-border-subtle bg-surface-elevated">
-          <div className="grid grid-cols-1 gap-4 p-3 sm:p-5 md:grid-cols-[1fr_auto] lg:p-8">
-            <div className="flex flex-col justify-between gap-5">
+          <div className="p-3 sm:p-5 lg:p-8">
+            <div className="flex flex-col gap-5">
               <div className="flex flex-col gap-2">
                 <h2 className="text-4xl font-medium leading-[1.1] tracking-[-0.025em] sm:text-5xl lg:text-6xl">
                   Let&apos;s talk
@@ -65,8 +64,6 @@ export function SiteFooter() {
                 ))}
               </ul>
             </div>
-
-            <FooterPortrait />
           </div>
 
           <p className="border-t border-border-subtle px-3 py-1.5 text-xs text-text-muted sm:px-5 lg:px-8">

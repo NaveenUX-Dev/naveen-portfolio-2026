@@ -1,4 +1,3 @@
-import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, Orbit } from "lucide-react"
 import { about } from "@/content/about"
@@ -19,31 +18,21 @@ export function AboutSection() {
       aria-labelledby="about-title"
       className="container-page flex scroll-mt-4 flex-col gap-8 pt-8 sm:gap-10 sm:pt-12"
     >
-      <div className="grid items-center gap-5 md:grid-cols-[1fr_280px] lg:grid-cols-[1fr_360px] lg:gap-8">
-        <div className="flex flex-col gap-3">
-          <h2
-            id="about-title"
-            className="max-w-[20ch] text-pretty text-4xl font-medium leading-[1.1] tracking-[-0.025em] sm:text-5xl"
-          >
-            {about.headline}
-          </h2>
-          <p className={body}>{about.intro}</p>
-          <Link
-            href={profile.resumeUrl}
-            className="inline-flex w-fit items-center gap-1 rounded-sm text-base font-medium underline decoration-border-strong underline-offset-4 transition-standard hover:decoration-current focus-ring"
-          >
-            See my resume
-            <ArrowRight aria-hidden className="size-2" strokeWidth={1.75} />
-          </Link>
-        </div>
-        <Image
-          src={about.portrait.src}
-          width={about.portrait.width}
-          height={about.portrait.height}
-          alt={about.portrait.alt}
-          sizes="(min-width: 1024px) 360px, (min-width: 768px) 280px, 100vw"
-          className="aspect-[4/5] w-full rounded-xl object-cover"
-        />
+      <div className="flex flex-col gap-3">
+        <h2
+          id="about-title"
+          className="max-w-[34ch] text-balance text-4xl font-medium leading-[1.1] tracking-[-0.025em] sm:text-5xl"
+        >
+          {about.headline}
+        </h2>
+        <p className={body}>{about.intro}</p>
+        <Link
+          href={profile.resumeUrl}
+          className="inline-flex w-fit items-center gap-1 rounded-sm text-base font-medium underline decoration-border-strong underline-offset-4 transition-standard hover:decoration-current focus-ring"
+        >
+          See my resume
+          <ArrowRight aria-hidden className="size-2" strokeWidth={1.75} />
+        </Link>
       </div>
 
       <div className="flex flex-col gap-4 border-t border-border-subtle pt-5">
