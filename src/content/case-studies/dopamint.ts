@@ -409,7 +409,7 @@ export const dopamintCaseStudy: StoryCaseStudy = {
   process: {
     label: "See the full process",
     description:
-      "Principles, discovery plan, information architecture, journey map, product flow, wireframe, visual system and validation plan.",
+      "Principles, discovery plan, information architecture, intent map, journey map, product flow, wireframe, visual system and validation plan.",
     sections: [
       {
         id: "complexity-to-solve",
@@ -533,6 +533,30 @@ export const dopamintCaseStudy: StoryCaseStudy = {
             alt: "Information architecture of Dopamint as a tree. Opening Dopamint leads to the account, wallet and credits, which stay available in every area. Six groups follow. Workspace: AI chat dashboard, Institution, Paper Trading. Trade: Hyperliquid, Coinbase, Aster, Lighter Binary Options. AI Messaging: iMessage, WhatsApp, Telegram. Ecosystem: x402 Marketplace, Agent Tools, Webhooks. Rewards: Leaderboard, Refer and Earn, Points and XP, Spin and Earn. Account: Subscription, Buy Credits, Portfolio, Settings. Paper Trading, Aster, Lighter, WhatsApp, Telegram, Webhooks and all Rewards items are dashed: behind a feature flag or marked Soon.",
             label: "Drawn in FigJam · current navigation",
             caption: "The current structure, taken from the product\u2019s primary navigation. Account context stays constant while the workspace changes with the task.",
+            annotations: [],
+          },
+        ],
+      },
+      {
+        id: "intent-map",
+        label: "Intent map",
+        heading: "Start from what people want, not from screens.",
+        blocks: [
+          {
+            type: "prose",
+            paragraphs: [
+              "In a chat, people don\u2019t move through fixed screens. They say what they want done. So this map starts from the request, then shows what the AI does, which apps and data it uses, and where the person decides.",
+            ],
+          },
+          {
+            type: "figure",
+            src: "/images/projects/dopamint-intent-map.webp",
+            width: 1600,
+            height: 904,
+            alt: "Intent map for the Dopamint AI chat with four intents. Know how a coin is doing: the user types How has ETH done this week, the AI picks a chart card, it uses CoinGecko prices and the user's ETH balance, no approval is needed, and the card shows its source and time. Swap one coin for another: Swap 100 USDC to ETH, the AI fills a review card with amounts, route and fees, using the wallet, Relay and the Base network; the user presses Confirm or Cancel, and the AI asks one question if a detail is missing. Split money into two coins: Swap 200 USDC into ETH and cbBTC, half each, becomes two swaps on one card, confirmed once; all go through or none do. Swap more than the wallet has: Swap 500 USDC to ETH, the AI shows what is short; the user deposits more or tries a smaller amount, and nothing moves meanwhile.",
+            label: "Drawn in FigJam \u00b7 requests from the product screens",
+            caption:
+              "Four requests shown on this page, mapped from intent to decision. Only the first needs no approval, because nothing moves.",
             annotations: [],
           },
         ],
