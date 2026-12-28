@@ -19,7 +19,7 @@ export const profile = {
     "My work combines product strategy, UX research, UX architecture, interaction design, LLM API integration, RAG-based knowledge assistants, design systems, and React/Next.js frontend implementation.",
   ],
 
-  /** Shown as capability tags and as structured-data `knowsAbout`. */
+  /** Capability phrases kept for reuse; not shown on the site today. */
   skills: [
     "Product strategy & UX research",
     "UX architecture & interaction design",

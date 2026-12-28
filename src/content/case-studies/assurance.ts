@@ -1245,6 +1245,8 @@ export const assuranceCaseStudy: StoryCaseStudy = {
     line: "Routing a GP's referral to the right specialist, by name or in the open",
   },
 
+  published: "2026-12-15",
+  updated: "2026-12-24",
   metadata: {
     title: "Hospital Affirmative Assurance System: enterprise audit software case study",
     description:

@@ -24,6 +24,10 @@ export interface StoryCaseStudy {
   previousProject?: { slug: string; title: string; line: string }
   nextProject: { slug: string; title: string; line: string }
   cover?: { src: string; alt: string; label?: string }
+  /** ISO date the case study first went into the site. */
+  published: string
+  /** ISO date of the last substantial content change. Never bump it for small edits. */
+  updated?: string
   metadata: { title: string; description: string }
 }
 

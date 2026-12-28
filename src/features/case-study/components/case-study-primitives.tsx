@@ -100,6 +100,16 @@ export function SectionHeading({
   )
 }
 
+/** "2026-12-24" as "24 December 2026", the same on every machine. */
+function formatDate(iso: string) {
+  return new Date(iso).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  })
+}
+
 export function CaseStudyHero({
   eyebrow,
   title,
@@ -108,6 +118,8 @@ export function CaseStudyHero({
   coverImage,
   coverAlt,
   coverLabel,
+  published,
+  updated,
 }: {
   eyebrow: string
   title: string
@@ -116,6 +128,8 @@ export function CaseStudyHero({
   coverImage?: string
   coverAlt?: string
   coverLabel?: string
+  published: string
+  updated?: string
 }) {
   return (
     <div className="flex flex-col gap-4">
@@ -135,6 +149,24 @@ export function CaseStudyHero({
           <p key={paragraph}>{paragraph}</p>
         ))}
       </div>
+
+      <p className="text-sm leading-relaxed text-text-muted">
+        By{" "}
+        <Link
+          href="/#about"
+          rel="author"
+          className="rounded-sm text-text-primary underline decoration-border-strong underline-offset-4 transition-standard hover:decoration-current focus-ring"
+        >
+          {siteConfig.name}
+        </Link>
+        . Published <time dateTime={published}>{formatDate(published)}</time>
+        {updated ? (
+          <>
+            , updated <time dateTime={updated}>{formatDate(updated)}</time>
+          </>
+        ) : null}
+        .
+      </p>
 
       {coverImage ? (
         <ImageShowcase

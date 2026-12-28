@@ -529,6 +529,8 @@ export const megathilCaseStudy: StoryCaseStudy = {
     line: "Getting the nearest caregiver to a resident's alert",
   },
 
+  published: "2026-10-08",
+  updated: "2026-12-24",
   metadata: {
     title: "Megathil: interview practice app case study",
     description:

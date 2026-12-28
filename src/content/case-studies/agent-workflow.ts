@@ -316,6 +316,7 @@ export const agentWorkflowCaseStudy: StoryCaseStudy = {
     line: "Building a customizable HR platform & AI knowledge experiences",
   },
 
+  published: "2026-12-19",
   metadata: {
     title: "Directing an AI agent to build and fix UI: Claude Code workflow",
     description:

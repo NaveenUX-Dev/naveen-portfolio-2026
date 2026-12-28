@@ -1,5 +1,6 @@
 import { absoluteUrl, siteUrl } from "@/config/site-url"
 import { siteConfig } from "@/config/site"
+import { about } from "@/content/about"
 import { profile } from "@/content/profile"
 import type { StoryCaseStudy } from "@/types/story-case-study"
 
@@ -27,11 +28,6 @@ export function personEntity(): JsonLd {
     jobTitle: profile.role,
     url: absoluteUrl("/"),
     email: `mailto:${profile.email}`,
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: profile.location.city,
-      addressCountry: profile.location.countryCode,
-    },
     worksFor: {
       "@type": "Organization",
       name: profile.employer.name,
@@ -44,7 +40,7 @@ export function personEntity(): JsonLd {
       "@type": "CollegeOrUniversity",
       name: item.institution,
     })),
-    knowsAbout: [...profile.skills],
+    knowsAbout: about.tools.map((tool) => tool.name),
     sameAs: profile.profiles.map((item) => item.url),
   }
 }
@@ -67,7 +63,15 @@ export function homeGraph(): JsonLd {
         author: personRef(),
         publisher: personRef(),
       },
-      personEntity(),
+      {
+        "@type": "ProfilePage",
+        "@id": `${siteUrl}/#profile`,
+        url: absoluteUrl("/"),
+        name: `${siteConfig.name} — ${siteConfig.role}`,
+        inLanguage: "en",
+        isPartOf: { "@id": ids.website },
+        mainEntity: personEntity(),
+      },
     ],
   }
 }
@@ -88,6 +92,8 @@ export function caseStudyGraph(study: StoryCaseStudy, image?: string): JsonLd {
         description: study.metadata.description,
         inLanguage: "en",
         genre: "Product design case study",
+        datePublished: study.published,
+        dateModified: study.updated ?? study.published,
         about: { "@type": "Thing", name: study.eyebrow.split(" · ")[0] },
         author: personRef(),
         isPartOf: { "@id": ids.website },

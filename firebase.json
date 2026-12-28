@@ -1,11 +1,43 @@
 {
   "hosting": {
     "public": "out",
-    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
     "trailingSlash": true,
     "redirects": [
-      { "source": "/about", "destination": "/#about", "type": 301 },
-      { "source": "/about/", "destination": "/#about", "type": 301 }
+      {
+        "regex": "^/$",
+        "destination": "https://naveenkumar-designs.vercel.app/",
+        "type": 301
+      },
+      {
+        "regex": "^/about/?$",
+        "destination": "https://naveenkumar-designs.vercel.app/#about",
+        "type": 301
+      },
+      {
+        "regex": "^/work/hrms/?$",
+        "destination": "https://naveenkumar-designs.vercel.app/work/shenll-hrms/",
+        "type": 301
+      },
+      {
+        "regex": "^/work/mgliving/?$",
+        "destination": "https://naveenkumar-designs.vercel.app/work/mg-living-solutions/",
+        "type": 301
+      },
+      {
+        "regex": "^/((?:work/)?[^/.]+)/?$",
+        "destination": "https://naveenkumar-designs.vercel.app/:1/",
+        "type": 301
+      },
+      {
+        "regex": "^/(.+)$",
+        "destination": "https://naveenkumar-designs.vercel.app/:1",
+        "type": 301
+      }
     ],
     "headers": [
       {

@@ -176,6 +176,8 @@ function StoryHero({ study }: { study: StoryCaseStudy }) {
         coverImage={study.cover?.src}
         coverAlt={study.cover?.alt}
         coverLabel={study.cover?.label}
+        published={study.published}
+        updated={study.updated}
       />
 
       {study.question ? (

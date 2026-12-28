@@ -526,6 +526,8 @@ export const mglivingCaseStudy: StoryCaseStudy = {
     line: "Moving hospital auditors from spreadsheets to one consistent workflow",
   },
 
+  published: "2026-12-04",
+  updated: "2026-12-24",
   metadata: {
     title: "MG Living Solutions: emergency alert app case study",
     description:

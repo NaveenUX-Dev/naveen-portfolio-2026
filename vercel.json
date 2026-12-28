@@ -9,6 +9,16 @@
   ],
   "redirects": [
     {
+      "source": "/work/hrms/",
+      "destination": "/work/shenll-hrms/",
+      "permanent": true
+    },
+    {
+      "source": "/work/mgliving/",
+      "destination": "/work/mg-living-solutions/",
+      "permanent": true
+    },
+    {
       "source": "/about",
       "destination": "/#about",
       "permanent": true

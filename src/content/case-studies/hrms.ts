@@ -1213,6 +1213,8 @@ export const hrmsCaseStudy: StoryCaseStudy = {
     line: "Making AI-led crypto actions reviewable before anything moves",
   },
 
+  published: "2026-09-08",
+  updated: "2026-12-24",
   metadata: {
     title: "Shenll HRMS — Product Design Case Study",
     description:

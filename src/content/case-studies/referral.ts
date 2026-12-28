@@ -744,6 +744,8 @@ export const referralCaseStudy: StoryCaseStudy = {
     line: "One real fix on this site, from bug report to live, with Claude Code",
   },
 
+  published: "2026-12-18",
+  updated: "2026-12-24",
   metadata: {
     title: "Healthcare Referral Platform: GP-to-specialist referral case study",
     description:

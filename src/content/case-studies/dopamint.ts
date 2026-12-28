@@ -945,6 +945,8 @@ export const dopamintCaseStudy: StoryCaseStudy = {
     line: "Practise the interview before the interview",
   },
 
+  published: "2026-10-08",
+  updated: "2026-12-24",
   metadata: {
     title: "Dopamint: product design & frontend engineering case study",
     description:
