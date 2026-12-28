@@ -6,7 +6,7 @@
 @import "../styles/linear.css";
 @import "../styles/utilities.css";
 
-@custom-variant dark (&:where(.dark, .dark *, html:has([data-theme="linear"]) *));
+@custom-variant dark (&:where(.dark, .dark *));
 
 /* Expose tokens as Tailwind utilities. Tailwind's default spacing scale is
    replaced entirely so every utility resolves to an 8px multiple. */

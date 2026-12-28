@@ -1,10 +1,28 @@
 /* Linear — applied to case-study pages only (from agents/awesome-design-md,
-   design-md/linear.app/DESIGN.md). Always dark: near-black canvas, a charcoal
-   surface ladder, hairline borders, one lavender accent, no shadows.
+   design-md/linear.app/DESIGN.md): tight radii, hairline borders, no shadows.
+   Follows the theme switch. Light uses the site's own colours (light.css);
+   dark uses Linear's near-black canvas, charcoal surfaces and lavender accent.
    Activated by any element with data-theme="linear" on the page, so the
    header and footer switch with it. */
 
 html:has([data-theme="linear"]) {
+  /* Depth comes from the surface ladder and hairlines, not shadows. */
+  --shadow-sm: 0 0 #0000;
+  --shadow-md: 0 0 #0000;
+  --shadow-lg: 0 0 #0000;
+
+  /* 6 / 8 / 12 / 16: tags, buttons, cards, screenshot panels. */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 16px;
+
+  /* Inter is the substitute Linear's DESIGN.md names for its display face. */
+  --font-heading: var(--font-neutral);
+}
+
+html.dark:has([data-theme="linear"]) {
   --background: #010102;
   --background-alt: #0f1011;
   --foreground: #f7f8f8;
@@ -34,24 +52,6 @@ html:has([data-theme="linear"]) {
 
   --glass-fill: rgba(255, 255, 255, 0.04);
   --glass-border: rgba(255, 255, 255, 0.08);
-
-  /* Depth comes from the surface ladder and hairlines, not shadows. */
-  --shadow-sm: 0 0 #0000;
-  --shadow-md: 0 0 #0000;
-  --shadow-lg: 0 0 #0000;
-
-  /* 6 / 8 / 12 / 16: tags, buttons, cards, screenshot panels. */
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
-  --radius-2xl: 16px;
-
-  /* Inter is the substitute Linear's DESIGN.md names for its display face. */
-  --font-heading: var(--font-neutral);
-
-  /* next-themes writes color-scheme inline on <html>. */
-  color-scheme: dark !important;
 }
 
 html:has([data-theme="linear"]) :is(h1, h2) {
