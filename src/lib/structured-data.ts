@@ -26,6 +26,7 @@ export function personEntity(): JsonLd {
     "@id": ids.person,
     name: profile.name,
     jobTitle: profile.role,
+    description: `${profile.name} is an ${siteConfig.summary}`,
     url: absoluteUrl("/"),
     email: `mailto:${profile.email}`,
     worksFor: {
