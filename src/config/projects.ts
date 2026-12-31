@@ -27,7 +27,7 @@ export const projects: Project[] = [
       "A modern HRMS platform simplifying employee management, payroll, attendance, leave, recruitment, performance, and AI-assisted knowledge & report workflows.",
     role: "Lead Product Designer & Frontend Developer",
     technologies: ["Angular", "Java", "Python", "RAG"],
-    proof: "In production, 100+ customers · −35% admin steps · +22% HR task completion",
+    proof: "In production, 100+ customers · est. −35% admin steps · est. +22% HR task completion",
     statement: "Designing complexity out of everyday HR operations",
     industries: ["SaaS", "HR Technology", "AI"],
     coverImage: "/images/projects/shenll-hrms-dashboard.webp",
