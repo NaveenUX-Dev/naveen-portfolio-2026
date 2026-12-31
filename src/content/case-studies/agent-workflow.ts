@@ -306,9 +306,9 @@ export const agentWorkflowCaseStudy: StoryCaseStudy = {
   },
 
   previousProject: {
-    slug: "healthcare-referral",
-    title: "Healthcare Referral Platform",
-    line: "Routing a GP's referral to the right specialist, by name or in the open",
+    slug: "leadlens",
+    title: "LeadLens",
+    line: "Know what to pitch before you write the first email",
   },
   nextProject: {
     slug: "shenll-hrms",

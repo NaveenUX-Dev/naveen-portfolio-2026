@@ -739,9 +739,9 @@ export const referralCaseStudy: StoryCaseStudy = {
   },
 
   nextProject: {
-    slug: "ai-agent-workflow",
-    title: "Directing an AI agent to build and fix UI",
-    line: "One real fix on this site, from bug report to live, with Claude Code",
+    slug: "leadlens",
+    title: "LeadLens",
+    line: "Know what to pitch before you write the first email",
   },
 
   published: "2026-12-18",

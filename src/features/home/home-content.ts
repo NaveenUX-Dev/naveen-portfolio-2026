@@ -73,6 +73,12 @@ export type MoreWorkItem = {
 
 export const moreWork: MoreWorkItem[] = [
   {
+    slug: "leadlens",
+    title: "LeadLens",
+    line: "An AI prototype that researches a sales lead",
+    image: "/images/projects/leadlens-dashboard.webp",
+  },
+  {
     slug: "megathil",
     title: "Megathil",
     line: "Brand and app for practising campus interviews",

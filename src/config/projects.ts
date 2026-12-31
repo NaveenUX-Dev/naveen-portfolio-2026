@@ -102,6 +102,23 @@ export const projects: Project[] = [
     coverLabel: "Hi-fi design · sample data",
     featured: true,
   },
+  {
+    slug: "leadlens",
+    title: "LeadLens",
+    headline: "Know what to pitch before you write the first email",
+    description:
+      "An AI prototype that reads a company's website, matches it to saved products, and drafts a score and an outreach plan.",
+    role: "Product Designer & Builder",
+    technologies: ["React", "FastAPI", "Supabase", "LLM"],
+    proof: "Working prototype",
+    statement: "Research. Match. Draft.",
+    industries: ["AI", "Sales"],
+    coverImage: "/images/projects/leadlens-dashboard.webp",
+    coverAlt:
+      "LeadLens dashboard for a made-up company: company facts on the left, a score of 68 in the centre, and fit assumptions with a drafted LinkedIn message on the right.",
+    coverLabel: "Real interface · made-up company",
+    featured: true,
+  },
 ]
 
 export const featuredProjects = projects.filter((project) => project.featured)
